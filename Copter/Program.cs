@@ -1,21 +1,43 @@
-﻿using Avalonia;
-using System;
+﻿using System;
+using System.IO;
+using Avalonia;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Copter.Services;
 
 namespace Copter;
 
-sealed class Program
+public static class Program
 {
-    // Initialization code. Don't use any Avalonia, third-party APIs or any
-    // SynchronizationContext-reliant code before AppMain is called: things aren't initialized
-    // yet and stuff might break.
-    [STAThread]
-    public static void Main(string[] args) => BuildAvaloniaApp()
-        .StartWithClassicDesktopLifetime(args);
+    public static IConfiguration Configuration { get; private set; }
 
-    // Avalonia configuration, don't remove; also used by visual designer.
+    public static void Main(string[] args)
+    {
+        String settingsPath = Path.Combine(Directory.GetCurrentDirectory(), "appsettings.json");
+        
+        Configuration = new ConfigurationBuilder()
+            .AddJsonFile(settingsPath, optional: false)
+            .AddEnvironmentVariables()
+            .Build();
+
+        BuildAvaloniaApp()
+            .StartWithClassicDesktopLifetime(args);
+    }
+
     public static AppBuilder BuildAvaloniaApp()
         => AppBuilder.Configure<App>()
             .UsePlatformDetect()
             .WithInterFont()
-            .LogToTrace();
+            .LogToTrace()
+            .AfterSetup(AfterSetupCallback);
+
+    private static void AfterSetupCallback(AppBuilder builder)
+    {
+        var services = new ServiceCollection();
+        services.AddSingleton(Configuration);
+        services.AddSupabaseServices(Configuration);
+        var serviceProvider = services.BuildServiceProvider();
+
+        App.Services = serviceProvider;
+    }
 }

@@ -1,3 +1,4 @@
+using System;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Data.Core;
@@ -11,6 +12,7 @@ namespace Copter;
 
 public partial class App : Application
 {
+    public static IServiceProvider Services { get; set; } = null!;
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);

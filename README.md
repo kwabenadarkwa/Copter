@@ -49,7 +49,7 @@ project progress.
 - [x] Create Database Diagram
 - [x] Set up database in supabase
 - [x] Create tables on Supabase
-- [ ] Figure out how to connect project to supabase and add the keys
+- [x] Figure out how to connect project to supabase and add the keys
 - [ ] Write queries that would be needed for supabase tables
 
 
