@@ -47,6 +47,10 @@ project progress.
 - [x] Create Use Case Diagram
 - [x] Create Class Diagram
 - [x] Create Database Diagram
+- [x] Set up database in supabase
+- [x] Create tables on Supabase
+- [ ] Figure out how to connect project to supabase and add the keys
+- [ ] Write queries that would be needed for supabase tables
 
 
 ## Questions
