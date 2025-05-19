@@ -1,11 +1,18 @@
 namespace Copter.Models;
 
-public class ProjectEmployee
-{
-    public int ProjectEmployeeId { get; set; }
-    public int EmployeeId { get; set; }
-    public int ProjectId { get; set; }
+using Supabase.Postgrest.Models;
+using System.Text.Json.Serialization;
 
-    public Employee? Employee { get; set; }
-    public Project? Project { get; set; }
+public class ProjectEmployee : BaseModel
+{
+    [JsonPropertyName("projectEmployeeId")]
+    public int ProjectEmployeeId { get; set; }
+
+    [JsonPropertyName("employeeId")] public int EmployeeId { get; set; }
+
+    [JsonPropertyName("projectId")] public int ProjectId { get; set; }
+
+    [JsonIgnore] public Employee? Employee { get; set; }
+
+    [JsonIgnore] public Project? Project { get; set; }
 }

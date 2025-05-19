@@ -1,0 +1,62 @@
+namespace Copter.Services;
+
+using System.Linq;
+using Supabase.Postgrest;
+using Supabase.Postgrest.Responses;
+using Models;
+using System.Threading.Tasks;
+
+public class ProjectService : IProjectService
+{
+    private readonly Supabase.Client _supabaseClient;
+
+    public ProjectService(Supabase.Client supabaseClient)
+    {
+        _supabaseClient = supabaseClient;
+    }
+
+    public async Task<ModeledResponse<Project>> GetAllProjectsAsync()
+    {
+        return await _supabaseClient
+            .From<Project>()
+            .Get();
+    }
+
+    public async Task<Project?> GetProjectByIdAsync(int projectId)
+    {
+        var result = await _supabaseClient
+            .From<Project>()
+            .Filter("projectId", Constants.Operator.Equals, projectId)
+            .Get();
+
+        return result.Models.FirstOrDefault();
+    }
+
+    public async Task<Project> CreateProjectAsync(Project project)
+    {
+        var response = await _supabaseClient
+            .From<Project>()
+            .Insert(project);
+
+        return response.Models.First();
+    }
+
+    public async Task<Project> UpdateProjectAsync(Project project)
+    {
+        var response = await _supabaseClient
+            .From<Project>()
+            .Filter("projectId", Constants.Operator.Equals, project.ProjectId).Update(project);
+
+        return response.Models.First();
+    }
+
+    public async Task<bool> DeleteProjectAsync(int projectId)
+    {
+        await _supabaseClient
+            .From<Project>()
+            .Filter("projectId", Constants.Operator.Equals, projectId)
+            .Delete();
+
+        return true;
+    }
+}

@@ -1,12 +1,14 @@
 namespace Copter.Models;
 
 using System.Collections.Generic;
+using Supabase.Postgrest.Models;
+using System.Text.Json.Serialization;
 
-public class EmployeeRole
+public class EmployeeRole : BaseModel
 {
-    public int RoleId { get; set; }
-    public string RoleName { get; set; } = string.Empty;
+    [JsonPropertyName("roleId")] public int RoleId { get; set; }
 
+    [JsonPropertyName("roleName")] public string RoleName { get; set; } = string.Empty;
 
-    public ICollection<Employee> Employees { get; set; } = new List<Employee>();
+    [JsonIgnore] public ICollection<Employee> Employees { get; set; } = new List<Employee>();
 }

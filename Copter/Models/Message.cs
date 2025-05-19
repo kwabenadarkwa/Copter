@@ -1,13 +1,18 @@
 namespace Copter.Models;
 
 using System;
+using Supabase.Postgrest.Models;
+using System.Text.Json.Serialization;
 
-public class Message
+public class Message : BaseModel
 {
-    public int MessageId { get; set; }
-    public string MessageText { get; set; } = string.Empty;
-    public DateTime SendDate { get; set; }
-    public int TaskId { get; set; }
+    [JsonPropertyName("messageId")] public int MessageId { get; set; }
 
-    public Task? Task { get; set; }
+    [JsonPropertyName("messageText")] public string MessageText { get; set; } = string.Empty;
+
+    [JsonPropertyName("sendDate")] public DateTime SendDate { get; set; }
+
+    [JsonPropertyName("taskId")] public int TaskId { get; set; }
+
+    [JsonIgnore] public Task? Task { get; set; }
 }

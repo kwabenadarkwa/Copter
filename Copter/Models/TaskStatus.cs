@@ -1,11 +1,14 @@
 namespace Copter.Models;
 
 using System.Collections.Generic;
+using Supabase.Postgrest.Models;
+using System.Text.Json.Serialization;
 
-public class TaskStatus
+public class TaskStatus : BaseModel
 {
-    public int StatusId { get; set; }
-    public string StatusName { get; set; } = string.Empty;
+    [JsonPropertyName("statusId")] public int StatusId { get; set; }
 
-    public ICollection<Task> Tasks { get; set; } = new List<Task>();
+    [JsonPropertyName("statusName")] public string StatusName { get; set; } = string.Empty;
+
+    [JsonIgnore] public ICollection<Task> Tasks { get; set; } = new List<Task>();
 }

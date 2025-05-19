@@ -1,0 +1,75 @@
+using System.Linq;
+using Supabase.Postgrest.Responses;
+
+namespace Copter.Services;
+
+using Supabase.Postgrest;
+using Models;
+using System.Threading.Tasks;
+
+public class EmployeeService : IEmployeeService
+{
+    private readonly Supabase.Client _supabaseClient;
+
+    public EmployeeService(Supabase.Client supabaseClient)
+    {
+        _supabaseClient = supabaseClient;
+    }
+
+    public async Task<ModeledResponse<Employee>> GetAllEmployeesAsync()
+    {
+        return await _supabaseClient
+            .From<Employee>()
+            .Get();
+    }
+
+    public async Task<Employee?> GetEmployeeByIdAsync(int employeeId)
+    {
+        var result = await _supabaseClient
+            .From<Employee>()
+            .Filter("employeeId", Constants.Operator.Equals, employeeId)
+            .Get();
+
+        return result.Models.FirstOrDefault();
+    }
+
+    public async Task<Employee?> GetEmployeeByEmailAsync(string email)
+    {
+        var result = await _supabaseClient
+            .From<Employee>()
+            .Filter("email", Constants.Operator.Equals, email)
+            .Get();
+
+        return result.Models.FirstOrDefault();
+    }
+
+    public async Task<Employee> CreateEmployeeAsync(Employee employee)
+    {
+        var response = await _supabaseClient
+            .From<Employee>()
+            .Insert(employee);
+
+        return response.Models.First();
+    }
+
+    public async Task<Employee> UpdateEmployeeAsync(Employee employee)
+    {
+        var response = await _supabaseClient
+                .From<Employee>()
+                .Filter("employeeId", Constants.Operator.Equals, employee.EmployeeId)
+                .Update(employee)
+            ;
+
+        return response.Models.First();
+    }
+
+    public async Task<bool> DeleteEmployeeAsync(int employeeId)
+    {
+        await _supabaseClient
+            .From<Employee>()
+            .Filter("employeeId", Constants.Operator.Equals, employeeId)
+            .Delete();
+
+        return true;
+    }
+}
