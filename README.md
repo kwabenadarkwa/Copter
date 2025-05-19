@@ -32,7 +32,7 @@ project progress.
 
 ## Project Deliverables
 
-- [ ] A single Use case diagram
+- [x] A single Use case diagram
 - [ ] The Class diagram. This must reflect your chosen design pattern.
   - [ ] Include all attributes, operations and associations derived from the above design.
 - [ ] A Sequence diagram for ONE use case/scenario of interest, or a State diagram for ONE class.
@@ -46,7 +46,7 @@ project progress.
 
 - [x] Create Use Case Diagram
 - [x] Create Class Diagram
-- [ ] Create Database Diagram
+- [x] Create Database Diagram
 
 
 ## Questions
