@@ -1,3 +1,5 @@
+using Supabase.Postgrest.Attributes;
+
 namespace Copter.Models;
 
 using System;
@@ -5,22 +7,23 @@ using System.Collections.Generic;
 using Supabase.Postgrest.Models;
 using System.Text.Json.Serialization;
 
+[Table("Project")]
 public class Project : BaseModel
 {
-    [JsonPropertyName("projectId")] public int ProjectId { get; set; }
+    [PrimaryKey("projectId")] public int ProjectId { get; set; }
 
-    [JsonPropertyName("title")] public string Title { get; set; } = string.Empty;
+    [Column("title")] public string Title { get; set; } = string.Empty;
 
-    [JsonPropertyName("statusId")] public int StatusId { get; set; }
+    [Column("statusId")] public int StatusId { get; set; }
 
-    [JsonPropertyName("percentageComplete")]
+    [Column("percentageComplete")]
     public int PercentageComplete { get; set; }
 
-    [JsonPropertyName("description")] public string? Description { get; set; }
+    [Column("description")] public string? Description { get; set; }
 
-    [JsonPropertyName("startDate")] public DateTime? StartDate { get; set; }
+    [Column("startDate")] public DateTime? StartDate { get; set; }
 
-    [JsonPropertyName("completionDate")] public DateTime? CompletionDate { get; set; }
+    [Column("completionDate")] public DateTime? CompletionDate { get; set; }
 
     [JsonIgnore] public ProjectStatus? Status { get; set; }
 
