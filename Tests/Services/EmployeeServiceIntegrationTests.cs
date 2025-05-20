@@ -30,7 +30,7 @@ public class EmployeeServiceIntegrationTests
     }
 
     [Fact]
-    public async Task ListEmployees()
+    public async Task ListEmployeesTest_ReturnsAllEmployees()
     {
         var allEmployees = await _employeeService.GetAllEmployeesAsync();
         Assert.NotNull(allEmployees);
@@ -38,7 +38,34 @@ public class EmployeeServiceIntegrationTests
     }
 
     [Fact]
-    public async Task CreateAndGetEmployee()
+    public async Task UpdateEmployeeTest_UpdatesEmployee()
+    {
+        var newEmployee = new Employee
+        {
+            FirstName = "Test",
+            LastName = "User",
+            Email = $"test{Guid.NewGuid()}@example.com",
+            RoleId = 1,
+            Password = "<PASSWORD>"
+        };
+
+        // Act
+        var createdEmployee = await _employeeService.CreateEmployeeAsync(newEmployee);
+        createdEmployee.FirstName = "Updated";
+        var updatedEmployee = await _employeeService.UpdateEmployeeAsync(createdEmployee);
+        
+        // Assert
+        Assert.NotNull(updatedEmployee);
+        Assert.Equal(updatedEmployee.FirstName, "Updated");
+        Assert.Equal(updatedEmployee.Email, createdEmployee.Email);
+        
+        // Cleanup 
+        await _employeeService.DeleteEmployeeAsync(createdEmployee.EmployeeId);
+        
+
+    }
+    [Fact]
+    public async Task CreateAndGetEmployee_CreatesAndRetrievesEmployee()
     {
         var newEmployee = new Employee
         {
