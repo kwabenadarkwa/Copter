@@ -18,4 +18,8 @@
         <Using Include="Xunit"/>
     </ItemGroup>
 
+    <ItemGroup>
+        <ProjectReference Include="..\Copter\Copter.csproj"/>
+    </ItemGroup>
+
 </Project>
