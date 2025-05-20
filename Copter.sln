@@ -4,6 +4,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Copter", "Copter\Copter.csp
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IntegrationTests", "IntegrationTests\IntegrationTests.csproj", "{80EBF411-4A77-4578-881B-EBE2DFFB424C}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UnitTests", "UnitTests\UnitTests.csproj", "{DE7278ED-16B1-46AB-8433-816B8DB0F7C8}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -18,5 +20,9 @@ Global
 		{80EBF411-4A77-4578-881B-EBE2DFFB424C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{80EBF411-4A77-4578-881B-EBE2DFFB424C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{80EBF411-4A77-4578-881B-EBE2DFFB424C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DE7278ED-16B1-46AB-8433-816B8DB0F7C8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DE7278ED-16B1-46AB-8433-816B8DB0F7C8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DE7278ED-16B1-46AB-8433-816B8DB0F7C8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DE7278ED-16B1-46AB-8433-816B8DB0F7C8}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
