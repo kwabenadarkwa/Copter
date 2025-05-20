@@ -6,7 +6,6 @@ project progress.
 
 ## Requirements
 
-
 - Everyone can see the status of the projects (Not Started, In-Progress or Completed).
 - The system _must_ show members working on the project, the tasks assigned to
   them, and percentage completion of the entire project.
@@ -19,9 +18,9 @@ project progress.
   progression messages posted by the project team members (in the form of
   short comments) displayed on a timeline.
 - The log in _should_ be an authorisation feature with at least two roles (admins,superadmins and teamMembers).
-- There _could_ be two levels of admins, one for admin and then one for super admin and the super admin should be above the admin and be the one to add on new members of staff to the thing 
+- There _could_ be two levels of admins, one for admin and then one for super admin and the super admin should be above the admin and be the one to add on new members of staff to the thing
 - Users _could_ receive emails when they are assigned to projects and when a task is complete
-- Once a project is completed, the *admin* _should_ be able to mark the project as closed.
+- Once a project is completed, the _admin_ _should_ be able to mark the project as closed.
 - Members working on a project _could_ be able to communicate on the project timeline
 - The communication logs between members _should_ be saved. All the data _must_
   be saved to persistent storage.
@@ -50,9 +49,11 @@ project progress.
 - [x] Set up database in supabase
 - [x] Create tables on Supabase
 - [x] Figure out how to connect project to supabase and add the keys
-- [ ] Write queries that would be needed for supabase tables
-
-
+- [x] Write queries that would be needed for supabase tables
+- [ ] Write tests for the services that you've written so far
+- [ ] Write the rest of the services and write tests for them
+- [ ] Start planning the UI of the application
+ 
 ## Questions
-- Who signs the SuperAdmin in? 
 
+- Who signs the SuperAdmin in?

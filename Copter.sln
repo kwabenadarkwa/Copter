@@ -1,6 +1,8 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Copter", "Copter.csproj", "{7A698D85-5215-41A5-8980-BDF7280CC664}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Copter", "Copter\Copter.csproj", "{7A698D85-5215-41A5-8980-BDF7280CC664}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tests", "Tests\Tests.csproj", "{80EBF411-4A77-4578-881B-EBE2DFFB424C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -12,5 +14,9 @@ Global
 		{7A698D85-5215-41A5-8980-BDF7280CC664}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7A698D85-5215-41A5-8980-BDF7280CC664}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7A698D85-5215-41A5-8980-BDF7280CC664}.Release|Any CPU.Build.0 = Release|Any CPU
+		{80EBF411-4A77-4578-881B-EBE2DFFB424C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{80EBF411-4A77-4578-881B-EBE2DFFB424C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{80EBF411-4A77-4578-881B-EBE2DFFB424C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{80EBF411-4A77-4578-881B-EBE2DFFB424C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

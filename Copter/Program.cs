@@ -36,6 +36,8 @@ public static class Program
         var services = new ServiceCollection();
         services.AddSingleton(Configuration);
         services.AddSupabaseServices(Configuration);
+        services.AddSingleton<IEmployeeService, EmployeeService>();
+        services.AddSingleton<IProjectService, ProjectService>();
         var serviceProvider = services.BuildServiceProvider();
 
         App.Services = serviceProvider;
