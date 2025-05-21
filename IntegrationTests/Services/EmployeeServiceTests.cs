@@ -7,7 +7,6 @@ using Task = System.Threading.Tasks.Task;
 
 namespace IntegrationTests.Services;
 
-//git tracking
 public class EmployeeServiceIntegrationTests
 {
     private readonly ITestOutputHelper _testOutputHelper;

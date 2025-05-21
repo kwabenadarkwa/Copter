@@ -46,12 +46,9 @@ public class Project : BaseModel
     [JsonProperty("completionDate")]
     public DateTime? CompletionDate { get; set; }
 
-    [JsonIgnore]
-    public ProjectStatus? Status { get; set; }
+    [JsonIgnore] public ProjectStatus? Status { get; set; }
 
-    [JsonIgnore]
-    public ICollection<ProjectEmployee> ProjectEmployees { get; set; } = new List<ProjectEmployee>();
+    [JsonIgnore] public ICollection<ProjectEmployee> ProjectEmployees { get; set; } = new List<ProjectEmployee>();
 
-    [JsonIgnore]
-    public ICollection<Task> Tasks { get; set; } = new List<Task>();
+    [JsonIgnore] public ICollection<Task> Tasks { get; set; } = new List<Task>();
 }
