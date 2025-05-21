@@ -1,4 +1,4 @@
-namespace UnitTests.Services;
+namespace UnitTests.Models;
 
 using System.ComponentModel.DataAnnotations;
 using Copter.Models;
