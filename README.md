@@ -50,8 +50,9 @@ project progress.
 - [x] Create tables on Supabase
 - [x] Figure out how to connect project to supabase and add the keys
 - [x] Write queries that would be needed for supabase tables
-- [ ] Write tests for the services that you've written so far
+- [x] Write tests for the services that you've written so far
 - [ ] Write the rest of the services and write tests for them
+- [ ] Write unit tests and add data annotation for validation to models
 - [ ] Start planning the UI of the application
  
 ## Questions
