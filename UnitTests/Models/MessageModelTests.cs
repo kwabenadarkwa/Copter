@@ -33,7 +33,7 @@ public class MessageModelValidationTests
 
     [Theory]
     [InlineData("", "Message text is required")]
-    [InlineData("a", "Message text must be between 1 and 1000 characters")]
+    [InlineData("a", "Message text must be between 2 and 1000 characters")]
     public void MessageText_InvalidData_FailsValidation(string messageText, string expectedError)
     {
         // Arrange

@@ -35,7 +35,7 @@ public class ProjectModelValidationTests
 
     [Theory]
     [InlineData("", "Project title is required")]
-    [InlineData("a", "Title must be between 1 and 200 characters")]
+    [InlineData("a", "Title must be between 2 and 200 characters")]
     public void Title_InvalidData_FailsValidation(string title, string expectedError)
     {
         // Arrange
