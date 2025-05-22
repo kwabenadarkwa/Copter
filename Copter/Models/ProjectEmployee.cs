@@ -17,14 +17,14 @@ public class ProjectEmployee : BaseModel
 
     [Required(ErrorMessage = "Employee ID is required")]
     [Range(1, int.MaxValue, ErrorMessage = "Employee ID is required")]
-    [Column("employeeId")]
     [JsonProperty("employeeId")]
+    [Column("employeeId")]
     public int EmployeeId { get; set; }
 
     [Required(ErrorMessage = "Project ID is required")]
     [Range(1, int.MaxValue, ErrorMessage = "Project ID is required")]
-    [Column("projectId")]
     [JsonProperty("projectId")]
+    [Column("projectId")]
     public int ProjectId { get; set; }
 
     [JsonIgnore]
