@@ -12,6 +12,7 @@ public class EmployeeServiceIntegrationTests
     private readonly ITestOutputHelper _testOutputHelper;
     private readonly IEmployeeService _employeeService;
 
+
     public EmployeeServiceIntegrationTests(ITestOutputHelper testOutputHelper)
     {
         _testOutputHelper = testOutputHelper;
@@ -86,6 +87,64 @@ public class EmployeeServiceIntegrationTests
         Assert.Equal(newEmployee.FirstName, retrievedEmployee.FirstName);
 
         // Cleanup 
+        await _employeeService.DeleteEmployeeAsync(createdEmployee.EmployeeId);
+    }
+
+    [Fact]
+    public async Task LoginAsync_WithValidCredentials_ReturnsEmployee()
+    {
+        // Arrange
+        string email = "test@example.com";
+        string password = "password123";
+
+        var newEmployee = new Employee
+        {
+            FirstName = "Test",
+            LastName = "User",
+            Email = email,
+            RoleId = 1,
+            Password = password
+        };
+
+        var createdEmployee = await _employeeService.CreateEmployeeAsync(newEmployee);
+
+        // Act
+        var result = await _employeeService.LoginAsync(email, password);
+
+        _testOutputHelper.WriteLine($"Login result: {result}");
+        // Assert
+        Assert.NotNull(result);
+        Assert.Equal(email, result.Email);
+        Assert.Equal(createdEmployee.EmployeeId, result.EmployeeId);
+
+        // Cleanup
+        await _employeeService.DeleteEmployeeAsync(createdEmployee.EmployeeId);
+    }
+
+    [Fact]
+    public async Task LoginAsync_WithInvalidCredentials_ReturnsNull()
+    {
+        // Arrange
+        var newEmployee = new Employee
+        {
+            FirstName = "Test",
+            LastName = "User",
+            Email = $"test{Guid.NewGuid()}@example.com",
+            RoleId = 1,
+            Password = "correctpassword"
+        };
+
+        var createdEmployee = await _employeeService.CreateEmployeeAsync(newEmployee);
+        string email = createdEmployee.Email;
+        string password = "wrongpassword";
+
+        // Act
+        var result = await _employeeService.LoginAsync(email, password);
+
+        // Assert
+        Assert.Null(result);
+
+        // Cleanup
         await _employeeService.DeleteEmployeeAsync(createdEmployee.EmployeeId);
     }
 }
