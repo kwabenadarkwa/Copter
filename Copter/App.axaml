@@ -2,7 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="Copter.App"
              xmlns:local="using:Copter"
-             RequestedThemeVariant="Default">
+             RequestedThemeVariant="Light">
     <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
 
     <Application.DataTemplates>
@@ -11,6 +11,7 @@
 
     <Application.Styles>
         <FluentTheme />
+        <StyleInclude Source="Styles/AppDefaultStyles.axaml"></StyleInclude>
     </Application.Styles>
 
     <Application.Resources>
@@ -29,7 +30,11 @@
         <FontFamily x:Key="RobotoRegular">avares://Copter/Assets/Fonts/Roboto-Regular.ttf#Roboto</FontFamily>
         <FontFamily x:Key="RobotoMedium">avares://Copter/Assets/Fonts/Roboto-Medium.ttf#Roboto</FontFamily>
         <FontFamily x:Key="RobotoSemiBold">avares://Copter/Assets/Fonts/Roboto-SemiBold.ttf#Roboto</FontFamily>
-    </Application.Resources>
 
+        <SolidColorBrush x:Key="PrimaryColor">#ffffff</SolidColorBrush>
+        <SolidColorBrush x:Key="SecondaryColor">#fa8029</SolidColorBrush>
+        <SolidColorBrush x:Key="TertiaryColor">#1f2124</SolidColorBrush>
+        <SolidColorBrush x:Key="LoginBackground">#FEE8E7</SolidColorBrush>
+    </Application.Resources>
 
 </Application>
