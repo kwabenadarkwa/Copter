@@ -14,7 +14,7 @@ public static class Program
     public static void Main(string[] args)
     {
         String settingsPath = Path.Combine(Directory.GetCurrentDirectory(), "appsettings.json");
-        
+
         Configuration = new ConfigurationBuilder()
             .AddJsonFile(settingsPath, optional: false)
             .AddEnvironmentVariables()
@@ -36,9 +36,6 @@ public static class Program
         var services = new ServiceCollection();
         services.AddSingleton(Configuration);
         services.AddSupabaseServices(Configuration);
-        services.AddSingleton<IEmployeeService, EmployeeService>();
-        services.AddSingleton<IProjectService, ProjectService>();
-        services.AddSingleton<IProjectEmployeeService, ProjectEmployeeService>();
         var serviceProvider = services.BuildServiceProvider();
 
         App.Services = serviceProvider;

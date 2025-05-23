@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-
 namespace Copter.Services;
 using Supabase.Postgrest.Responses;
 

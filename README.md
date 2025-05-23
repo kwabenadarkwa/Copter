@@ -51,9 +51,11 @@ project progress.
 - [x] Figure out how to connect project to supabase and add the keys
 - [x] Write queries that would be needed for supabase tables
 - [x] Write tests for the services that you've written so far
-- [ ] Write the rest of the services and write tests for them
+- [x] Write the rest of the services and write tests for them
 - [x] Write unit tests and add data annotation for validation to models
-- [ ] Start planning the UI of the application
+- [x] Start planning the UI of the application
+- [x] Add fonts
+- [ ] Create Login Screen
  
 ## Questions
 

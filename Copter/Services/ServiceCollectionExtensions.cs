@@ -2,7 +2,7 @@ namespace Copter.Services;
 
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Configuration;
-using Copter.Models.Configuration;
+using Models.Configuration;
 
 public static class ServiceCollectionExtensions
 {
@@ -13,6 +13,11 @@ public static class ServiceCollectionExtensions
         var supabaseSettings = configuration.GetSection("Supabase");
         services.Configure<SupabaseSettings>(supabaseSettings);
         services.AddSingleton<ISupabaseService, SupabaseService>();
+        services.AddScoped<ITaskService, TaskService>();
+        services.AddScoped<IProjectService, ProjectService>();
+        services.AddScoped<IEmployeeService, EmployeeService>();
+        services.AddScoped<IProjectEmployeeService, ProjectEmployeeService>();
+
         return services;
     }
 }
