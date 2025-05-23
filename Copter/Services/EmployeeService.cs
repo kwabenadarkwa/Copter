@@ -11,9 +11,9 @@ public class EmployeeService : IEmployeeService
 {
     private readonly Supabase.Client _supabaseClient;
 
-    public EmployeeService(Supabase.Client supabaseClient)
+    public EmployeeService(ISupabaseService supabaseService)
     {
-        _supabaseClient = supabaseClient;
+        _supabaseClient = supabaseService.GetClient();
     }
 
     public async Task<ModeledResponse<Employee>> GetAllEmployeesAsync()
@@ -71,5 +71,12 @@ public class EmployeeService : IEmployeeService
             .Delete();
 
         return true;
+    }
+
+    public async Task<Employee?> LoginAsync(string email, string password)
+    {
+        var employee = await _supabaseClient.From<Employee>().Filter("email", Constants.Operator.Equals, email)
+            .Filter("password", Constants.Operator.Equals, password).Single();
+        return employee;
     }
 }

@@ -1,4 +1,5 @@
 using Copter.Models;
+using Copter.Models.Configuration;
 using Copter.Services;
 using Microsoft.Extensions.Configuration;
 using Supabase;
@@ -15,17 +16,17 @@ public class ProjectServiceIntegrationTests
     public ProjectServiceIntegrationTests(ITestOutputHelper testOutputHelper)
     {
         _testOutputHelper = testOutputHelper;
+
         var configuration = new ConfigurationBuilder()
-            .SetBasePath(Directory.GetCurrentDirectory())
             .AddJsonFile("appsettings.json")
             .Build();
 
-        var url = configuration["Supabase:Url"] ?? string.Empty;
-        var key = configuration["Supabase:Key"] ?? string.Empty;
+        var supabaseSettings = configuration
+            .GetSection("Supabase")
+            .Get<SupabaseSettings>();
 
-        var supabaseClient = new Client(url, key);
-
-        _projectService = new ProjectService(supabaseClient);
+        var supabaseService = new SupabaseService(Microsoft.Extensions.Options.Options.Create(supabaseSettings));
+        _projectService = new ProjectService(supabaseService);
     }
 
     [Fact]
@@ -107,15 +108,14 @@ public class ProjectServiceIntegrationTests
         if (projects != null && projects.Models.Any())
         {
             var projectId = projects.Models.First().ProjectId;
-            
+
             // Act
             var projectEmployees = await _projectService.GetProjectEmployeesAsync(projectId);
-            
+
             // Assert
             Assert.NotNull(projectEmployees);
             _testOutputHelper.WriteLine($"Found {projectEmployees.Models.Count} employees for project {projectId}");
             _testOutputHelper.WriteLine(projectEmployees.Content);
-            
         }
         else
         {

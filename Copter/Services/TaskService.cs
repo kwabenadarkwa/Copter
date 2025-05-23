@@ -10,9 +10,9 @@ public class TaskService : ITaskService
 
     private const int CompletedStatusId = 3;
 
-    public TaskService(Supabase.Client supabaseClient)
+    public TaskService(ISupabaseService supabaseService)
     {
-        _supabaseClient = supabaseClient;
+        _supabaseClient = supabaseService.GetClient();
     }
 
     public async Task<Models.Task?> GetTaskByIdAsync(int taskId)

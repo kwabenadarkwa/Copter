@@ -35,6 +35,7 @@
         <SolidColorBrush x:Key="SecondaryColor">#fa8029</SolidColorBrush>
         <SolidColorBrush x:Key="TertiaryColor">#1f2124</SolidColorBrush>
         <SolidColorBrush x:Key="LoginBackground">#FEE8E7</SolidColorBrush>
+        <SolidColorBrush x:Key="Error">#FF5A5C</SolidColorBrush>
     </Application.Resources>
 
 </Application>

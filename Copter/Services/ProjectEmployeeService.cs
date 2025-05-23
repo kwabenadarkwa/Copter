@@ -11,9 +11,9 @@ public class ProjectEmployeeService : IProjectEmployeeService
 {
     private readonly Client _supabaseClient;
 
-    public ProjectEmployeeService(Client supabaseClient)
+    public ProjectEmployeeService(ISupabaseService supabaseService)
     {
-        _supabaseClient = supabaseClient ?? throw new ArgumentNullException(nameof(supabaseClient));
+        _supabaseClient = supabaseService.GetClient();
     }
 
     public async Task<IEnumerable<ProjectEmployee>> GetEmployeesByProjectId(int projectId)

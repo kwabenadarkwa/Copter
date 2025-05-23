@@ -1,4 +1,5 @@
 using Copter.Models;
+using Copter.Models.Configuration;
 using Copter.Services;
 using Microsoft.Extensions.Configuration;
 using Supabase;
@@ -16,18 +17,17 @@ public class EmployeeServiceIntegrationTests
     public EmployeeServiceIntegrationTests(ITestOutputHelper testOutputHelper)
     {
         _testOutputHelper = testOutputHelper;
+
         var configuration = new ConfigurationBuilder()
-            .SetBasePath(Directory.GetCurrentDirectory())
             .AddJsonFile("appsettings.json")
             .Build();
 
-        var url = configuration["Supabase:Url"] ?? string.Empty;
-        var key = configuration["Supabase:Key"] ?? string.Empty;
+        var supabaseSettings = configuration
+            .GetSection("Supabase")
+            .Get<SupabaseSettings>();
 
-
-        var supabaseClient = new Client(url, key);
-
-        _employeeService = new EmployeeService(supabaseClient);
+        var supabaseService = new SupabaseService(Microsoft.Extensions.Options.Options.Create(supabaseSettings));
+        _employeeService = new EmployeeService(supabaseService);
     }
 
     [Fact]

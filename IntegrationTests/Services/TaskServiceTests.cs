@@ -1,6 +1,6 @@
+using Copter.Models.Configuration;
 using Copter.Services;
 using Microsoft.Extensions.Configuration;
-using Supabase;
 using Xunit.Abstractions;
 using Task = System.Threading.Tasks.Task;
 
@@ -14,16 +14,17 @@ public class TaskServiceIntegrationTests
     public TaskServiceIntegrationTests(ITestOutputHelper testOutputHelper)
     {
         _testOutputHelper = testOutputHelper;
+
         var configuration = new ConfigurationBuilder()
-            .SetBasePath(Directory.GetCurrentDirectory())
             .AddJsonFile("appsettings.json")
             .Build();
 
-        var url = configuration["Supabase:Url"] ?? string.Empty;
-        var key = configuration["Supabase:Key"] ?? string.Empty;
+        var supabaseSettings = configuration
+            .GetSection("Supabase")
+            .Get<SupabaseSettings>();
 
-        var supabaseClient = new Client(url, key);
-        _taskService = new TaskService(supabaseClient);
+        var supabaseService = new SupabaseService(Microsoft.Extensions.Options.Options.Create(supabaseSettings));
+        _taskService = new TaskService(supabaseService);
     }
 
     [Fact]
@@ -138,7 +139,7 @@ public class TaskServiceIntegrationTests
 
         // Assert
         Assert.NotNull(completedTask);
-        Assert.Equal(3, completedTask.StatusId); 
+        Assert.Equal(3, completedTask.StatusId);
         Assert.NotNull(completedTask.CompletionDate);
 
         // Cleanup

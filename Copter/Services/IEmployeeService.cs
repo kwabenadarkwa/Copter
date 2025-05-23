@@ -1,9 +1,7 @@
 namespace Copter.Services;
+
 using Supabase.Postgrest.Responses;
-
-
 using Models;
-using System.Collections.Generic;
 using System.Threading.Tasks;
 
 public interface IEmployeeService
@@ -14,4 +12,5 @@ public interface IEmployeeService
     Task<Employee> CreateEmployeeAsync(Employee employee);
     Task<Employee> UpdateEmployeeAsync(Employee employee);
     Task<bool> DeleteEmployeeAsync(int employeeId);
+    Task<Employee?> LoginAsync(string email, string password);
 }

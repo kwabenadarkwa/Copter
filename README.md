@@ -54,8 +54,8 @@ project progress.
 - [x] Write the rest of the services and write tests for them
 - [x] Write unit tests and add data annotation for validation to models
 - [x] Start planning the UI of the application
-- [x] Add fonts
-- [ ] Create Login Screen
+- [x] Add fontsFlow
+- [x] Create Login Screen
  
 ## Questions
 

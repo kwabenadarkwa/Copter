@@ -11,9 +11,9 @@ public class ProjectService : IProjectService
 {
     private readonly Supabase.Client _supabaseClient;
 
-    public ProjectService(Supabase.Client supabaseClient)
+    public ProjectService(ISupabaseService supabaseService)
     {
-        _supabaseClient = supabaseClient;
+        _supabaseClient = supabaseService.GetClient();
     }
 
     public async Task<ModeledResponse<Project>> GetAllProjectsAsync()
