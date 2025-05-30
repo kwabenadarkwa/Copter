@@ -2,6 +2,7 @@
 using System.IO;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.ReactiveUI;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Copter.Services;
@@ -35,6 +36,7 @@ public static class Program
             .UsePlatformDetect()
             .WithInterFont()
             .LogToTrace()
+            .UseReactiveUI()
             .AfterSetup(AfterSetupCallback);
 
     private static void AfterSetupCallback(AppBuilder builder)

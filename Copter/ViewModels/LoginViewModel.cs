@@ -1,25 +1,30 @@
 using System;
-using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
+using ReactiveUI.Fody.Helpers;
 using System.Threading.Tasks;
 using Microsoft.Extensions.DependencyInjection;
-using System.Windows.Input;
+using System.Reactive;
+using System.Reactive.Linq;
 using Copter.Services.Interfaces;
+using ReactiveUI;
 
 namespace Copter.ViewModels;
 
-public partial class LoginViewModel : ViewModelBase
+public class LoginViewModel : ViewModelBase
 {
-    [ObservableProperty] private string? _email;
-    [ObservableProperty] private string? _password;
-    [ObservableProperty] private string? _message;
-    [ObservableProperty] private bool _hasMessage;
+    [Reactive] public string? Email { get; set; }
+    [Reactive] public string? Password { get; set; }
+    [Reactive] public string? Message { get; set; }
+    [Reactive] public bool HasMessage { get; set; }
 
-    public ICommand LoginCommand { get; }
+    public ReactiveCommand<Unit, Unit> LoginCommand { get; }
 
     public LoginViewModel()
     {
-        LoginCommand = new AsyncRelayCommand(ExecuteLoginAsync);
+        LoginCommand = ReactiveCommand.CreateFromTask(ExecuteLoginAsync);
+
+        this.WhenAnyValue(x => x.Message)
+            .ObserveOn(RxApp.MainThreadScheduler)
+            .Subscribe(message => HasMessage = !string.IsNullOrEmpty(message));
     }
 
     private async Task ExecuteLoginAsync()
@@ -34,6 +39,7 @@ public partial class LoginViewModel : ViewModelBase
         {
             var employeeService = App.Services.GetRequiredService<IEmployeeService>();
             var employee = await employeeService.LoginAsync(Email, Password);
+
 
             if (employee != null)
             {
@@ -50,10 +56,5 @@ public partial class LoginViewModel : ViewModelBase
             Message = "Login failed";
             Console.WriteLine(ex.Message);
         }
-    }
-
-    partial void OnMessageChanged(string? value)
-    {
-        HasMessage = !string.IsNullOrEmpty(value);
     }
 }
