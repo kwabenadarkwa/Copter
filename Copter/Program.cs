@@ -6,6 +6,9 @@ using Avalonia.ReactiveUI;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Copter.Services;
+using Copter.ViewModels;
+using Copter.Views;
+using ReactiveUI;
 
 namespace Copter;
 
@@ -47,6 +50,13 @@ public static class Program
         {
             services.AddSingleton(Configuration);
             services.AddSupabaseServices(Configuration);
+
+            services.AddSingleton<IScreen, MainViewModel>();
+            services.AddTransient<LoginViewModel>();
+            services.AddTransient<DashboardViewModel>();
+
+            Splat.Locator.CurrentMutable.Register(() => new LoginView(), typeof(IViewFor<LoginViewModel>));
+            Splat.Locator.CurrentMutable.Register(() => new DashboardView(), typeof(IViewFor<DashboardViewModel>));
             var serviceProvider = services.BuildServiceProvider();
             App.Services = serviceProvider;
         }

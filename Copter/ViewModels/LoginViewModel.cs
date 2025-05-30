@@ -1,3 +1,4 @@
+
 using System;
 using ReactiveUI.Fody.Helpers;
 using System.Threading.Tasks;
@@ -9,8 +10,12 @@ using ReactiveUI;
 
 namespace Copter.ViewModels;
 
-public class LoginViewModel : ViewModelBase
+public class LoginViewModel : ViewModelBase, IRoutableViewModel
 {
+    public string? UrlPathSegment => "login";
+    
+    public IScreen HostScreen { get; }
+
     [Reactive] public string? Email { get; set; }
     [Reactive] public string? Password { get; set; }
     [Reactive] public string? Message { get; set; }
@@ -18,8 +23,9 @@ public class LoginViewModel : ViewModelBase
 
     public ReactiveCommand<Unit, Unit> LoginCommand { get; }
 
-    public LoginViewModel()
+    public LoginViewModel(IScreen screen)
     {
+        HostScreen = screen;
         LoginCommand = ReactiveCommand.CreateFromTask(ExecuteLoginAsync);
 
         this.WhenAnyValue(x => x.Message)
@@ -40,10 +46,10 @@ public class LoginViewModel : ViewModelBase
             var employeeService = App.Services.GetRequiredService<IEmployeeService>();
             var employee = await employeeService.LoginAsync(Email, Password);
 
-
             if (employee != null)
             {
-                // Handle navigation or set current user
+                // Navigate to Dashboard
+                await HostScreen.Router.Navigate.Execute(new DashboardViewModel(HostScreen));
                 Message = "Login successful!";
             }
             else

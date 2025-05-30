@@ -1,0 +1,9 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Copter.ViewModels"
+        xmlns:rxui="clr-namespace:Avalonia.ReactiveUI;assembly=Avalonia.ReactiveUI"
+        x:DataType="vm:MainViewModel"
+        Title="Copter"
+        x:Class="Copter.Views.MainView">
+    <rxui:RoutedViewHost Router="{Binding Router}" />
+</Window>

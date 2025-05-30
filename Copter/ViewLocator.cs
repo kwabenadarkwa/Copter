@@ -5,7 +5,7 @@ using Copter.ViewModels;
 
 namespace Copter;
 
-public class ViewLocator : IDataTemplate
+public class ViewLocator : IDataTemplate 
 {
     public Control? Build(object? param)
     {
