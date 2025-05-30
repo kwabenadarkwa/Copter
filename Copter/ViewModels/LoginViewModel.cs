@@ -1,4 +1,3 @@
-
 using System;
 using ReactiveUI.Fody.Helpers;
 using System.Threading.Tasks;
@@ -6,14 +5,16 @@ using Microsoft.Extensions.DependencyInjection;
 using System.Reactive;
 using System.Reactive.Linq;
 using Copter.Services.Interfaces;
+using Copter.ViewModels.Dashboards;
 using ReactiveUI;
+using static Copter.Services.Enums.EmployeeRoleEnum;
 
 namespace Copter.ViewModels;
 
 public class LoginViewModel : ViewModelBase, IRoutableViewModel
 {
     public string? UrlPathSegment => "login";
-    
+
     public IScreen HostScreen { get; }
 
     [Reactive] public string? Email { get; set; }
@@ -48,8 +49,8 @@ public class LoginViewModel : ViewModelBase, IRoutableViewModel
 
             if (employee != null)
             {
-                // Navigate to Dashboard
-                await HostScreen.Router.Navigate.Execute(new DashboardViewModel(HostScreen));
+                RouteBasedOnRoleId(employee.RoleId);
+                // await HostScreen.Router.Navigate.Execute(new DashboardViewModel(HostScreen));
                 Message = "Login successful!";
             }
             else
@@ -61,6 +62,35 @@ public class LoginViewModel : ViewModelBase, IRoutableViewModel
         {
             Message = "Login failed";
             Console.WriteLine(ex.Message);
+        }
+    }
+
+    private async void RouteBasedOnRoleId(int roleId)
+    {
+        try
+        {
+            switch ((EmployeeRole)roleId)
+            {
+                case EmployeeRole.Admin:
+                    Console.WriteLine("Routing to Admin");
+                    await HostScreen.Router.Navigate.Execute(new AdminDashboardViewModel(HostScreen));
+                    break;
+                case EmployeeRole.ProjectManager:
+                    Console.WriteLine("Project Manager");
+                    await HostScreen.Router.Navigate.Execute(new ProjectManagerDashboardViewModel(HostScreen));
+                    break;
+                case EmployeeRole.Employee:
+                    Console.WriteLine("Employee");
+                    await HostScreen.Router.Navigate.Execute(new EmployeeDashboardViewModel(HostScreen));
+                    break;
+                default:
+                    await HostScreen.Router.Navigate.Execute(new EmployeeDashboardViewModel(HostScreen));
+                    break;
+            }
+        }
+        catch (Exception e)
+        {
+            throw; // TODO handle exception
         }
     }
 }

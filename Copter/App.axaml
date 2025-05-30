@@ -2,11 +2,32 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="Copter.App"
              xmlns:local="using:Copter"
+             xmlns:viewModels="clr-namespace:Copter.ViewModels"
+             xmlns:views="clr-namespace:Copter.Views"
+             xmlns:dashboards="clr-namespace:Copter.ViewModels.Dashboards"
+             xmlns:views1="clr-namespace:Copter.Views.Dashboards"
              RequestedThemeVariant="Light">
     <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
 
-    <Application.DataTemplates>
+    <!--<Application.DataTemplates>
         <local:ViewLocator />
+    </Application.DataTemplates>-->
+    <Application.DataTemplates>
+        <DataTemplate DataType="{x:Type viewModels:LoginViewModel}">
+            <views:LoginView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type dashboards:EmployeeDashboardViewModel}">
+            <views1:EmployeeDashboardView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type dashboards:AdminDashboardViewModel}">
+            <views1:AdminDashboardView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewModels:DashboardViewModel}">
+            <views:DashboardView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type dashboards:ProjectManagerDashboardViewModel}">
+            <views1:ProjectManagerDashboardView />
+        </DataTemplate>
     </Application.DataTemplates>
 
     <Application.Styles>

@@ -1,0 +1,17 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             xmlns:viewModels="clr-namespace:Copter.ViewModels.Dashboards"
+             x:DataType="viewModels:AdminDashboardViewModel"
+             x:Class="Copter.Views.Dashboards.AdminDashboardView">
+
+    <StackPanel Background="Aqua">
+        <TextBlock Text="Welcome to Avalonia Admin Dashboard" />
+        <TextBlock
+            Text="this should be working man I don't know why it is not showing it doesn't make any sense at all" />
+    </StackPanel>
+
+</UserControl>
+
