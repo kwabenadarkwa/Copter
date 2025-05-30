@@ -2,9 +2,9 @@ using System;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Threading.Tasks;
-using Copter.Services;
 using Microsoft.Extensions.DependencyInjection;
 using System.Windows.Input;
+using Copter.Services.Interfaces;
 
 namespace Copter.ViewModels;
 
@@ -12,8 +12,8 @@ public partial class LoginViewModel : ViewModelBase
 {
     [ObservableProperty] private string? _email;
     [ObservableProperty] private string? _password;
-    [ObservableProperty] private string? _errorMessage;
-    [ObservableProperty] private bool _hasErrorMessage;
+    [ObservableProperty] private string? _message;
+    [ObservableProperty] private bool _hasMessage;
 
     public ICommand LoginCommand { get; }
 
@@ -22,11 +22,11 @@ public partial class LoginViewModel : ViewModelBase
         LoginCommand = new AsyncRelayCommand(ExecuteLoginAsync);
     }
 
-    public async Task ExecuteLoginAsync()
+    private async Task ExecuteLoginAsync()
     {
         if (string.IsNullOrWhiteSpace(Email) || string.IsNullOrWhiteSpace(Password))
         {
-            ErrorMessage = "Please enter both email and password";
+            Message = "Please enter both email and password";
             return;
         }
 
@@ -38,22 +38,22 @@ public partial class LoginViewModel : ViewModelBase
             if (employee != null)
             {
                 // Handle navigation or set current user
-                ErrorMessage = "Login successful!";
+                Message = "Login successful!";
             }
             else
             {
-                ErrorMessage = "Invalid email or password";
+                Message = "Invalid email or password";
             }
         }
-        catch (System.Exception ex)
+        catch (Exception ex)
         {
-            ErrorMessage = "Login failed";
+            Message = "Login failed";
             Console.WriteLine(ex.Message);
         }
     }
 
-    partial void OnErrorMessageChanged(string? value)
+    partial void OnMessageChanged(string? value)
     {
-        HasErrorMessage = !string.IsNullOrEmpty(value);
+        HasMessage = !string.IsNullOrEmpty(value);
     }
 }

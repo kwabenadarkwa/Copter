@@ -56,7 +56,19 @@ project progress.
 - [x] Start planning the UI of the application
 - [x] Add fontsFlow
 - [x] Create Login Screen
- 
+- [ ] Create Admin Section
+    - [ ] Route from login flow to admin page based on user role
+    - [ ] Create left side pane Control
+    - [ ] Create main pages for the admin page based on controls
+- [ ] Create ProjectManager Section
+    - [ ] Route from login flow to ProjectManager section based on user role
+    - [ ] Create left side pane Control
+    - [ ] Create main pages for the projectmanager page
+- [ ] Create Employee Section
+    - [ ] Route from login flow to Employee section based on user role
+    - [ ] Create left side pane Control
+    - [ ] Create main pages for the projectmanager page
+  
 ## Questions
 
 - Who signs the SuperAdmin in?

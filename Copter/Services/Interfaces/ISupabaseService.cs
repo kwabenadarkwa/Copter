@@ -1,6 +1,6 @@
-namespace Copter.Services;
-
 using Supabase;
+
+namespace Copter.Services.Interfaces;
 
 public interface ISupabaseService
 {

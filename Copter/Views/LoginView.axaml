@@ -74,12 +74,12 @@
                         CornerRadius="4" />
 
                 <!-- New Error Message Section -->
-                <TextBlock Text="{Binding ErrorMessage}"
+                <TextBlock Text="{Binding Message}"
                            Foreground="{DynamicResource Error}"
                            FontFamily="{DynamicResource JetBrainsMonoMedium}"
                            HorizontalAlignment="Center"
                            TextWrapping="Wrap"
-                           IsVisible="{Binding HasErrorMessage}"
+                           IsVisible="{Binding HasMessage}"
                            Margin="0,10,0,0" />
             </StackPanel>
         </Border>

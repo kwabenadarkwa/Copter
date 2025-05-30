@@ -1,4 +1,5 @@
 using System.Threading.Tasks;
+using Copter.Services.Interfaces;
 using Supabase.Postgrest;
 using Supabase.Postgrest.Responses;
 

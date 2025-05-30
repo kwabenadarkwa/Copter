@@ -1,9 +1,8 @@
-namespace Copter.Services;
+using System.Threading.Tasks;
+using Copter.Models;
 using Supabase.Postgrest.Responses;
 
-
-using Models;
-using System.Threading.Tasks;
+namespace Copter.Services.Interfaces;
 
 public interface IProjectService
 {

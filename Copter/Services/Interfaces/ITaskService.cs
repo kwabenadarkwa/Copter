@@ -1,7 +1,7 @@
-namespace Copter.Services;
-
-using Supabase.Postgrest.Responses;
 using System.Threading.Tasks;
+using Supabase.Postgrest.Responses;
+
+namespace Copter.Services.Interfaces;
 
 public interface ITaskService
 {

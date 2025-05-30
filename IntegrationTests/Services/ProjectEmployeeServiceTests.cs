@@ -1,21 +1,22 @@
 using Copter.Models;
 using Copter.Models.Configuration;
 using Copter.Services;
+using Copter.Services.Interfaces;
 using Microsoft.Extensions.Configuration;
-using Supabase;
-using Xunit.Abstractions;
+// using Xunit.Abstractions;
 using Task = System.Threading.Tasks.Task;
 
 namespace IntegrationTests.Services;
 
 public class ProjectEmployeeServiceIntegrationTests
 {
-    private readonly ITestOutputHelper _testOutputHelper;
+    // private readonly ITestOutputHelper _testOutputHelper;
     private readonly IProjectEmployeeService _projectEmployeeService;
 
-    public ProjectEmployeeServiceIntegrationTests(ITestOutputHelper testOutputHelper)
+    // public ProjectEmployeeServiceIntegrationTests(ITestOutputHelper testOutputHelper)
+    public ProjectEmployeeServiceIntegrationTests()
     {
-        _testOutputHelper = testOutputHelper;
+        // _testOutputHelper = testOutputHelper;
 
         var configuration = new ConfigurationBuilder()
             .AddJsonFile("appsettings.json")
@@ -23,7 +24,7 @@ public class ProjectEmployeeServiceIntegrationTests
 
         var supabaseSettings = configuration
             .GetSection("Supabase")
-            .Get<SupabaseSettings>();
+            .Get<SupabaseSettings>()!;
 
         var supabaseService = new SupabaseService(Microsoft.Extensions.Options.Options.Create(supabaseSettings));
         _projectEmployeeService = new ProjectEmployeeService(supabaseService);

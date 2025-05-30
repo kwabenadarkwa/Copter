@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Copter.Models;
 
-namespace Copter.Services;
+namespace Copter.Services.Interfaces;
 
 public interface IProjectEmployeeService
 {

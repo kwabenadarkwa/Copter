@@ -1,5 +1,7 @@
 // Services/SupabaseService.cs
 
+using Copter.Services.Interfaces;
+
 namespace Copter.Services;
 
 using Microsoft.Extensions.Options;

@@ -1,4 +1,5 @@
 using System.Linq;
+using Copter.Services.Interfaces;
 using Supabase.Postgrest.Responses;
 
 namespace Copter.Services;

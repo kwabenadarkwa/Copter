@@ -1,8 +1,8 @@
 using Copter.Models;
 using Copter.Models.Configuration;
 using Copter.Services;
+using Copter.Services.Interfaces;
 using Microsoft.Extensions.Configuration;
-using Supabase;
 using Xunit.Abstractions;
 using Task = System.Threading.Tasks.Task;
 
@@ -23,7 +23,7 @@ public class ProjectServiceIntegrationTests
 
         var supabaseSettings = configuration
             .GetSection("Supabase")
-            .Get<SupabaseSettings>();
+            .Get<SupabaseSettings>()!;
 
         var supabaseService = new SupabaseService(Microsoft.Extensions.Options.Options.Create(supabaseSettings));
         _projectService = new ProjectService(supabaseService);
@@ -105,7 +105,7 @@ public class ProjectServiceIntegrationTests
     public async Task GetProjectEmployeesAsync_ReturnsEmployeesAssociatedWithProject()
     {
         var projects = await _projectService.GetAllProjectsAsync();
-        if (projects != null && projects.Models.Any())
+        if (projects.Models.Any())
         {
             var projectId = projects.Models.First().ProjectId;
 

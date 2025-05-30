@@ -1,8 +1,8 @@
 using Copter.Models;
 using Copter.Models.Configuration;
 using Copter.Services;
+using Copter.Services.Interfaces;
 using Microsoft.Extensions.Configuration;
-using Supabase;
 using Xunit.Abstractions;
 using Task = System.Threading.Tasks.Task;
 
@@ -24,7 +24,7 @@ public class EmployeeServiceIntegrationTests
 
         var supabaseSettings = configuration
             .GetSection("Supabase")
-            .Get<SupabaseSettings>();
+            .Get<SupabaseSettings>()!;
 
         var supabaseService = new SupabaseService(Microsoft.Extensions.Options.Options.Create(supabaseSettings));
         _employeeService = new EmployeeService(supabaseService);
