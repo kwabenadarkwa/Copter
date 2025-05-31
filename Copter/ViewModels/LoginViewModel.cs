@@ -90,7 +90,8 @@ public class LoginViewModel : ViewModelBase, IRoutableViewModel
         }
         catch (Exception e)
         {
-            throw; // TODO handle exception
+            //TODO: handle exception
+            throw; 
         }
     }
 }
