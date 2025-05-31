@@ -15,13 +15,13 @@
         </Grid.ColumnDefinitions>
 
         <!-- Sidebar Panel - will be different based on user role -->
-        <!--<ContentControl Grid.Column="0"
-                        Content="{Binding SideBarViewModel}" />-->
-        <rxui:RoutedViewHost Grid.Column="0"/>
+        <ContentControl Grid.Column="0"
+                        Content="{Binding SideBarViewModel}" />
+        <!-- <rxui:RoutedViewHost Grid.Column="0" /> -->
 
         <!-- Main Content Area - changes based on navigation -->
-        <!-- <rxui:RoutedViewHost Grid.Column="1" -->
-                             <!-- Router="{Binding Router}" /> -->
-        <rxui:RoutedViewHost Grid.Column="1"/>
+        <rxui:RoutedViewHost Grid.Column="1"
+                             Router="{Binding Router}" />
+        <!-- <rxui:RoutedViewHost Grid.Column="1" /> -->
     </Grid>
 </UserControl>

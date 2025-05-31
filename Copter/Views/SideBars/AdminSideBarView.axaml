@@ -1,4 +1,3 @@
-
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -7,18 +6,18 @@
              mc:Ignorable="d" d:DesignWidth="200" d:DesignHeight="450"
              x:DataType="vm:AdminSideBarViewModel"
              x:Class="Copter.Views.SideBars.AdminSideBarView">
-    
+
     <StackPanel Background="{DynamicResource PrimaryColor}" Width="200">
         <!-- Title -->
-        <TextBlock Text="Copter" 
-                   FontSize="24" 
+        <TextBlock Text="Copter"
+                   FontSize="24"
                    FontWeight="Bold"
                    Margin="20,20,20,40"
-                   Foreground="{DynamicResource TertiaryColor}"/>
-        
+                   Foreground="{DynamicResource TertiaryColor}" />
+
         <!-- Navigation Items -->
-        <!-- <Button Command="{Binding NavigateToDashboardCommand}" -->
-        <Button 
+        <!-- <Button  -->
+        <Button Command="{Binding NavigateToDashboardCommand}"
                 HorizontalAlignment="Stretch"
                 HorizontalContentAlignment="Left"
                 Padding="20,10"
@@ -26,12 +25,12 @@
                 Foreground="{DynamicResource TertiaryColor}">
             <StackPanel Orientation="Horizontal">
                 <!-- <PathIcon Data="{StaticResource home_regular}" Margin="0,0,10,0"/> -->
-                <TextBlock Text="Dashboard"/>
+                <TextBlock Text="Dashboard" />
             </StackPanel>
         </Button>
-        
-        <!-- <Button Command="{Binding NavigateToSettingsCommand}" -->
-        <Button 
+
+        <!-- <Button  -->
+        <Button Command="{Binding NavigateToSettingsCommand}"
                 HorizontalAlignment="Stretch"
                 HorizontalContentAlignment="Left"
                 Padding="20,10"
@@ -39,7 +38,7 @@
                 Foreground="{DynamicResource TertiaryColor}">
             <StackPanel Orientation="Horizontal">
                 <!-- <PathIcon Data="{StaticResource settings_regular}" Margin="0,0,10,0"/> -->
-                <TextBlock Text="Settings"/>
+                <TextBlock Text="Settings" />
             </StackPanel>
         </Button>
     </StackPanel>

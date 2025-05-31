@@ -49,7 +49,8 @@ public class LoginViewModel : ViewModelBase, IRoutableViewModel
 
             if (employee != null)
             {
-                RouteBasedOnRoleId(employee.RoleId);
+                // RouteBasedOnRoleId(employee.RoleId);
+                await HostScreen.Router.Navigate.Execute(new AppContainerViewModel(HostScreen, employee.RoleId));
                 // await HostScreen.Router.Navigate.Execute(new DashboardViewModel(HostScreen));
                 Message = "Login successful!";
             }
