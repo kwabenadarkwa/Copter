@@ -8,8 +8,10 @@ using Microsoft.Extensions.DependencyInjection;
 using Copter.Services;
 using Copter.ViewModels;
 using Copter.ViewModels.Dashboards;
+using Copter.ViewModels.SideBars;
 using Copter.Views;
 using Copter.Views.Dashboards;
+using Copter.Views.SideBars;
 using ReactiveUI;
 
 namespace Copter;
@@ -57,14 +59,34 @@ public static class Program
             // services.AddTransient<LoginViewModel>();
             // services.AddTransient<DashboardViewModel>();
 
+
+            //TODO: should probably abstract this out to some function 
+            // Register view-viewmodel associations
             Splat.Locator.CurrentMutable.Register(() => new LoginView(), typeof(IViewFor<LoginViewModel>));
             Splat.Locator.CurrentMutable.Register(() => new DashboardView(), typeof(IViewFor<DashboardViewModel>));
+            Splat.Locator.CurrentMutable.Register(() => new SettingsView(), typeof(IViewFor<SettingsViewModel>));
+
+            // Register the new container view
+            Splat.Locator.CurrentMutable.Register(() => new AppContainerView(),
+                typeof(IViewFor<AppContainerViewModel>));
+
+            // Register sidebar views
+            Splat.Locator.CurrentMutable.Register(() => new AdminSideBarView(),
+                typeof(IViewFor<AdminSideBarViewModel>));
+            Splat.Locator.CurrentMutable.Register(() => new ProjectManagerSideBarView(),
+                typeof(IViewFor<ProjectManagerSideBarViewModel>));
+            Splat.Locator.CurrentMutable.Register(() => new EmployeeSideBarView(),
+                typeof(IViewFor<EmployeeSideBarViewModel>));
+
+            // Existing dashboard registrations
             Splat.Locator.CurrentMutable.Register(() => new AdminDashboardView(),
                 typeof(IViewFor<AdminDashboardViewModel>));
             Splat.Locator.CurrentMutable.Register(() => new EmployeeDashboardView(),
                 typeof(IViewFor<EmployeeDashboardViewModel>));
             Splat.Locator.CurrentMutable.Register(() => new ProjectManagerDashboardView(),
                 typeof(IViewFor<ProjectManagerDashboardViewModel>));
+
+
             var serviceProvider = services.BuildServiceProvider();
             App.Services = serviceProvider;
         }

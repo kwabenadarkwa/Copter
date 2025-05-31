@@ -1,10 +1,12 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
+using Avalonia.ReactiveUI;
+using Copter.ViewModels.SideBars;
 
-namespace Copter.Views.SideBar;
+namespace Copter.Views.SideBars;
 
-public partial class AdminSideBarView : UserControl
+public partial class AdminSideBarView : ReactiveUserControl<AdminSideBarViewModel>
 {
     public AdminSideBarView()
     {
