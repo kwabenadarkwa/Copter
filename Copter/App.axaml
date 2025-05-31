@@ -9,9 +9,11 @@
              RequestedThemeVariant="Light">
     <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
 
-    <!--<Application.DataTemplates>
+    <Application.DataTemplates>
         <local:ViewLocator />
-    </Application.DataTemplates>-->
+    </Application.DataTemplates>
+    
+    <!--
     <Application.DataTemplates>
         <DataTemplate DataType="{x:Type viewModels:LoginViewModel}">
             <views:LoginView />
@@ -29,6 +31,7 @@
             <views1:ProjectManagerDashboardView />
         </DataTemplate>
     </Application.DataTemplates>
+    -->
 
     <Application.Styles>
         <FluentTheme />

@@ -16,7 +16,7 @@ namespace Copter;
 
 public static class Program
 {
-    public static IConfiguration Configuration { get; private set; } = null!;
+    private static IConfiguration Configuration { get; set; } = null!;
 
     public static void Main(string[] args)
     {
