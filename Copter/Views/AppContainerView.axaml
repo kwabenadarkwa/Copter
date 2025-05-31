@@ -2,8 +2,26 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:rxui="using:Avalonia.ReactiveUI"
+             xmlns:vm="using:Copter.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:DataType="vm:AppContainerViewModel"
              x:Class="Copter.Views.AppContainerView">
-    <!--INFO:  this is the page the contains the side panel and the screens that are selected by the side panel -->
-    
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar Panel - will be different based on user role -->
+        <!--<ContentControl Grid.Column="0"
+                        Content="{Binding SideBarViewModel}" />-->
+        <rxui:RoutedViewHost Grid.Column="0"/>
+
+        <!-- Main Content Area - changes based on navigation -->
+        <!-- <rxui:RoutedViewHost Grid.Column="1" -->
+                             <!-- Router="{Binding Router}" /> -->
+        <rxui:RoutedViewHost Grid.Column="1"/>
+    </Grid>
 </UserControl>
