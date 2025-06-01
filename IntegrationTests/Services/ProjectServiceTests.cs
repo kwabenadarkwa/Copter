@@ -123,4 +123,93 @@ public class ProjectServiceIntegrationTests
             Assert.True(true, "Test skipped - no projects available for testing");
         }
     }
+
+    [Fact]
+    public async Task GetProjectsByStatusAsync_ReturnsProjectsWithSpecifiedStatus()
+    {
+        // Arrange
+        var status = Copter.Services.Enums.ProjectStatusEnum.ProjectStatus.InProgress;
+        var newProject = new Project
+        {
+            Title = "Test In Progress Project",
+            StatusId = (int)status,
+            PercentageComplete = 50,
+            Description = "This is a test project in progress"
+        };
+
+        var createdProject = await _projectService.CreateProjectAsync(newProject);
+
+        try
+        {
+            // Act
+            var projectsResponse = await _projectService.GetProjectsByStatusAsync(status);
+
+            // Assert
+            Assert.NotNull(projectsResponse);
+            Assert.True(projectsResponse.Models.Count > 0, "Should return at least one project");
+            Assert.All(projectsResponse.Models, project => Assert.Equal((int)status, project.StatusId));
+            Assert.Contains(projectsResponse.Models,
+                project => project.ProjectId == createdProject.ProjectId);
+
+            _testOutputHelper.WriteLine($"Found {projectsResponse.Models.Count} projects with status {status}");
+        }
+        finally
+        {
+            // Cleanup
+            await _projectService.DeleteProjectAsync(createdProject.ProjectId);
+        }
+    }
+
+    [Fact]
+    public async Task GetProjectCountByStatusAsync_ReturnsCorrectCount()
+    {
+        // Arrange
+        var status = Copter.Services.Enums.ProjectStatusEnum.ProjectStatus.NotStarted;
+
+        // Create a project with the specific status
+        var newProject = new Project
+        {
+            Title = "Test Not Started Project",
+            StatusId = (int)status,
+            PercentageComplete = 0,
+            Description = "This is a test project not yet started"
+        };
+
+        var createdProject = await _projectService.CreateProjectAsync(newProject);
+
+        try
+        {
+            var initialCount = await _projectService.GetProjectCountByStatusAsync(status);
+
+            var secondProject = new Project
+            {
+                Title = "Another Test Not Started Project",
+                StatusId = (int)status,
+                PercentageComplete = 0,
+                Description = "This is another test project not yet started"
+            };
+
+            var createdSecondProject = await _projectService.CreateProjectAsync(secondProject);
+
+            try
+            {
+                // Act
+                var updatedCount = await _projectService.GetProjectCountByStatusAsync(status);
+
+                // Assert
+                Assert.Equal(initialCount + 1, updatedCount);
+                _testOutputHelper.WriteLine($"Initial count: {initialCount}, Updated count: {updatedCount}");
+            }
+            finally
+            {
+                // Cleanup second project
+                await _projectService.DeleteProjectAsync(createdSecondProject.ProjectId);
+            }
+        }
+        finally
+        {
+            // Cleanup first project
+            await _projectService.DeleteProjectAsync(createdProject.ProjectId);
+        }
+    }
 }

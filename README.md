@@ -57,15 +57,23 @@ project progress.
 - [x] Add fontsFlow
 - [x] Create Login Screen
 - [ ] Create Admin Section
-    - [ ] Route from login flow to admin page based on user role
+    - [x] Route from login flow to admin page based on user role
     - [ ] Create left side pane Control
+        - [x] Create the control without the projects section
+        - [ ] Add a Projets section on the left side pane control
     - [ ] Create main pages for the admin page based on controls
+        - [ ] Create the dashboard page
+            - [ ] Create Ui for the page
+            - [ ] Write services for all actions that will take place on the page
+            - [ ] Tie services into viewmodel for the page the display actual stats
+        - [ ] Create the settings page
+        - [ ] Create the user profile 
 - [ ] Create ProjectManager Section
-    - [ ] Route from login flow to ProjectManager section based on user role
+    - [x] Route from login flow to ProjectManager section based on user role
     - [ ] Create left side pane Control
     - [ ] Create main pages for the projectmanager page
 - [ ] Create Employee Section
-    - [ ] Route from login flow to Employee section based on user role
+    - [x] Route from login flow to Employee section based on user role
     - [ ] Create left side pane Control
     - [ ] Create main pages for the projectmanager page
   

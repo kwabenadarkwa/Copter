@@ -47,7 +47,7 @@
             <Grid ColumnDefinitions="*,*,*">
                 <!-- Ongoing Projects Stat -->
                 <StackPanel Grid.Column="0" Spacing="5">
-                    <TextBlock Text="18"
+                    <TextBlock Text="{Binding OngoingProjectsCount}"
                                FontSize="32"
                                FontWeight="Bold"
                                HorizontalAlignment="Center"
@@ -59,7 +59,7 @@
 
                 <!-- Projects Completed Stat -->
                 <StackPanel Grid.Column="1" Spacing="5">
-                    <TextBlock Text="5"
+                    <TextBlock Text="{Binding CompletedProjectsCount}"
                                FontSize="32"
                                FontWeight="Bold"
                                HorizontalAlignment="Center"
@@ -71,12 +71,12 @@
 
                 <!-- Employees Number Stat -->
                 <StackPanel Grid.Column="2" Spacing="5">
-                    <TextBlock Text="18"
+                    <TextBlock Text="{Binding TotalEmployeesCount}"
                                FontSize="32"
                                FontWeight="Bold"
                                HorizontalAlignment="Center"
                                Foreground="{DynamicResource TertiaryColor}" />
-                    <TextBlock Text="Employees Number"
+                    <TextBlock Text="Total Employees"
                                HorizontalAlignment="Center"
                                Foreground="{DynamicResource TertiaryColor}" />
                 </StackPanel>

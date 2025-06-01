@@ -147,4 +147,36 @@ public class EmployeeServiceIntegrationTests
         // Cleanup
         await _employeeService.DeleteEmployeeAsync(createdEmployee.EmployeeId);
     }
+
+    [Fact]
+    public async Task GetAllEmployeeCountAsync_ReturnsCorrectCount()
+    {
+        // Arrange
+        var initialCount = await _employeeService.GetAllEmployeeCountAsync();
+
+        var testEmployee = new Employee
+        {
+            FirstName = "TestCount",
+            LastName = "User",
+            Email = $"testcount_{Guid.NewGuid()}@example.com",
+            RoleId = 1,
+            Password = "<PASSWORD>"
+        };
+
+        var createdEmployee = await _employeeService.CreateEmployeeAsync(testEmployee);
+
+        // Act
+        var updatedCount = await _employeeService.GetAllEmployeeCountAsync();
+
+        // Assert
+        Assert.Equal(initialCount + 1, updatedCount);
+        _testOutputHelper.WriteLine($"Initial count: {initialCount}, Updated count: {updatedCount}");
+
+        // Cleanup
+        await _employeeService.DeleteEmployeeAsync(createdEmployee.EmployeeId);
+
+        // Verify cleanup
+        var countAfterCleanup = await _employeeService.GetAllEmployeeCountAsync();
+        Assert.Equal(initialCount, countAfterCleanup);
+    }
 }

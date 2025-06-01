@@ -1,4 +1,5 @@
 using System.Linq;
+using Copter.Services.Enums;
 using Copter.Services.Interfaces;
 using Supabase.Postgrest.Responses;
 
@@ -85,6 +86,7 @@ public class EmployeeService : IEmployeeService
     {
         var employees = await _supabaseClient
             .From<Employee>()
+            .Filter("roleId", Constants.Operator.NotEqual, (int)EmployeeRoleEnum.EmployeeRole.Admin)
             .Get();
 
         return employees.Models.Count;
