@@ -7,10 +7,143 @@
              x:DataType="viewModels:AdminDashboardViewModel"
              x:Class="Copter.Views.Dashboards.AdminDashboardView">
 
-    <StackPanel Background="{DynamicResource PrimaryColor}">
-        <TextBlock Text="Welcome to Avalonia Admin Dashboard" />
-        <TextBlock
-            Text="this is making sense now" />
-    </StackPanel>
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto" Background="{DynamicResource PrimaryColor}" Margin="20">
+        <!-- Header Row -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,20">
+            <TextBlock Grid.Column="0"
+                       Text="Dashboard"
+                       FontSize="24"
+                       FontFamily="{DynamicResource MontserratRegular}"
+                       FontWeight="SemiBold"
+                       Foreground="#1f2124" />
+        </Grid>
 
+        <!-- Statistics Section -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="0,0,0,20">
+            <TextBlock Grid.Column="0"
+                       Text="Statistics"
+                       FontSize="18"
+                       FontFamily="{DynamicResource JetBrainsMonoBold}"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource SecondaryColor}" />
+
+            <Button Grid.Column="1"
+                    Content="Create Employee ➕"
+                    Foreground="{DynamicResource SecondaryColor}"
+                    Background="Transparent"
+                    FontFamily="{DynamicResource JetBrainsMonoRegular}"
+                    BorderThickness="0"
+                    Padding="10,5"
+                    Cursor="Hand" />
+        </Grid>
+
+        <!-- Statistics Cards -->
+        <Border Grid.Row="2"
+                BorderBrush="#e0e0e0"
+                BorderThickness="2"
+                CornerRadius="8"
+                Padding="20,50"
+                Margin="0,0,0,20">
+            <Grid ColumnDefinitions="*,*,*">
+                <!-- Ongoing Projects Stat -->
+                <StackPanel Grid.Column="0" Spacing="5">
+                    <TextBlock Text="18"
+                               FontSize="32"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               Foreground="{DynamicResource TertiaryColor}" />
+                    <TextBlock Text="Ongoing Projects"
+                               HorizontalAlignment="Center"
+                               Foreground="{DynamicResource TertiaryColor}" />
+                </StackPanel>
+
+                <!-- Projects Completed Stat -->
+                <StackPanel Grid.Column="1" Spacing="5">
+                    <TextBlock Text="5"
+                               FontSize="32"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               Foreground="{DynamicResource TertiaryColor}" />
+                    <TextBlock Text="Projects Completed"
+                               HorizontalAlignment="Center"
+                               Foreground="{DynamicResource TertiaryColor}" />
+                </StackPanel>
+
+                <!-- Employees Number Stat -->
+                <StackPanel Grid.Column="2" Spacing="5">
+                    <TextBlock Text="18"
+                               FontSize="32"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               Foreground="{DynamicResource TertiaryColor}" />
+                    <TextBlock Text="Employees Number"
+                               HorizontalAlignment="Center"
+                               Foreground="{DynamicResource TertiaryColor}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Ongoing Projects Section -->
+        <StackPanel Grid.Row="3" Spacing="15">
+            <TextBlock Text="Ongoing Projects"
+                       FontSize="18"
+                       FontWeight="SemiBold"
+                       FontFamily="{DynamicResource JetBrainsMonoBold}"
+                       Foreground="{DynamicResource SecondaryColor}"
+                       Margin="0,0,0,10" />
+
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="15">
+                <!-- First Project Card -->
+                <Border Grid.Column="0"
+                        BorderBrush="#e0e0e0"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="15">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="First Project"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"
+                                   Foreground="#1f2124" />
+                        <TextBlock Text="This is the first project that we are doing."
+                                   TextWrapping="Wrap"
+                                   Foreground="#1f2124" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Second Project Card -->
+                <Border Grid.Column="1"
+                        BorderBrush="#e0e0e0"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="15">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Second Project"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"
+                                   Foreground="#1f2124" />
+                        <TextBlock Text="This is the first project that we are doing."
+                                   TextWrapping="Wrap"
+                                   Foreground="#1f2124" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Third Project Card -->
+                <Border Grid.Column="2"
+                        BorderBrush="#e0e0e0"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="15">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Third Project"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"
+                                   Foreground="#1f2124" />
+                        <TextBlock Text="This is the first project that we are doing."
+                                   TextWrapping="Wrap"
+                                   Foreground="#1f2124" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </Grid>
 </UserControl>

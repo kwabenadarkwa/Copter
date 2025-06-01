@@ -8,27 +8,27 @@
              x:Class="Copter.Views.SideBars.AdminSideBarView">
 
     <UserControl.Resources>
-        <SolidColorBrush x:Key="TransparentBrush" Color="Transparent"/>
+        <SolidColorBrush x:Key="TransparentBrush" Color="Transparent" />
     </UserControl.Resources>
 
     <UserControl.Styles>
         <Style Selector="Border.menuItem[Tag=true]">
-            <Setter Property="BorderThickness" Value="4,0,0,0"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource SecondaryColor}"/>
+            <Setter Property="BorderThickness" Value="4,0,0,0" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SecondaryColor}" />
         </Style>
         <Style Selector="Border.menuItem[Tag=false]">
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="BorderBrush" Value="{StaticResource TransparentBrush}"/>
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="BorderBrush" Value="{StaticResource TransparentBrush}" />
         </Style>
         <Style Selector="TextBlock.menuText[Tag=true]">
-            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontWeight" Value="Bold" />
         </Style>
         <Style Selector="TextBlock.menuText[Tag=false]">
-            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="FontWeight" Value="Normal" />
         </Style>
     </UserControl.Styles>
 
-    <Border CornerRadius="15" ClipToBounds="True" Margin="10">
+    <Border CornerRadius="10" ClipToBounds="True" Margin="8">
         <StackPanel Background="{DynamicResource TertiaryColor}" Width="300">
             <!-- Title -->
             <StackPanel Orientation="Horizontal" Margin="20,20,20,40">
@@ -52,11 +52,11 @@
                         Background="{StaticResource TransparentBrush}">
                     <StackPanel Orientation="Horizontal">
                         <Svg Path="avares://Copter/Assets/Images/house_line_bold.svg" />
-                        <TextBlock Text="Dashboard" 
-                                  Classes="menuText"
-                                  Tag="{Binding IsDashboardSelected}"
-                                  Foreground="{DynamicResource PrimaryColor}" 
-                                  Margin="10" />
+                        <TextBlock Text="Dashboard"
+                                   Classes="menuText"
+                                   Tag="{Binding IsDashboardSelected}"
+                                   Foreground="{DynamicResource PrimaryColor}"
+                                   Margin="10" />
                     </StackPanel>
                 </Button>
             </Border>
@@ -70,11 +70,11 @@
                         Background="{StaticResource TransparentBrush}">
                     <StackPanel Orientation="Horizontal">
                         <Svg Path="avares://Copter/Assets/Images/bold_gear_icon.svg" />
-                        <TextBlock Text="Settings" 
-                                  Classes="menuText"
-                                  Tag="{Binding IsSettingsSelected}"
-                                  Foreground="{DynamicResource PrimaryColor}" 
-                                  Margin="10" />
+                        <TextBlock Text="Settings"
+                                   Classes="menuText"
+                                   Tag="{Binding IsSettingsSelected}"
+                                   Foreground="{DynamicResource PrimaryColor}"
+                                   Margin="10" />
                     </StackPanel>
                 </Button>
             </Border>
