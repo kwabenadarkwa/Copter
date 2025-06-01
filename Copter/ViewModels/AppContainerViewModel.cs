@@ -18,7 +18,6 @@ public class AppContainerViewModel : ViewModelBase, IRoutableViewModel, IScreen
         HostScreen = screen;
         SideBarViewModel = CreateSideBarViewModel(roleId);
         DisplayRoleBasedDashboard(roleId);
-        // Router.Navigate.Execute(new DashboardViewModel(this));
     }
 
     private ViewModelBase CreateSideBarViewModel(int roleId)

@@ -3,43 +3,49 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:Copter.ViewModels.SideBars"
-             mc:Ignorable="d" d:DesignWidth="200" d:DesignHeight="450"
+             mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="550"
              x:DataType="vm:AdminSideBarViewModel"
              x:Class="Copter.Views.SideBars.AdminSideBarView">
 
-    <StackPanel Background="{DynamicResource PrimaryColor}" Width="200">
-        <!-- Title -->
-        <TextBlock Text="Copter"
-                   FontSize="24"
-                   FontWeight="Bold"
-                   Margin="20,20,20,40"
-                   Foreground="{DynamicResource TertiaryColor}" />
+    <Border CornerRadius="15" ClipToBounds="True" Margin="10">
+        <StackPanel Background="{DynamicResource TertiaryColor}" Width="300">
+            <!-- Title -->
 
-        <!-- Navigation Items -->
-        <!-- <Button  -->
-        <Button Command="{Binding NavigateToDashboardCommand}"
-                HorizontalAlignment="Stretch"
-                HorizontalContentAlignment="Left"
-                Padding="20,10"
-                Background="Transparent"
-                Foreground="{DynamicResource TertiaryColor}">
-            <StackPanel Orientation="Horizontal">
-                <!-- <PathIcon Data="{StaticResource home_regular}" Margin="0,0,10,0"/> -->
-                <TextBlock Text="Dashboard" />
+            <StackPanel Orientation="Horizontal" Margin="20,20,20,40">
+                <Svg Path="avares://Copter/Assets/Images/app_logo.svg"
+                     Width="24"
+                     Height="24"
+                     Margin="0,0,10,0" />
+                <TextBlock Text="Copter"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           FontFamily="{DynamicResource MontserratRegular}"
+                           Foreground="{DynamicResource SecondaryColor}" />
             </StackPanel>
-        </Button>
 
-        <!-- <Button  -->
-        <Button Command="{Binding NavigateToSettingsCommand}"
-                HorizontalAlignment="Stretch"
-                HorizontalContentAlignment="Left"
-                Padding="20,10"
-                Background="Transparent"
-                Foreground="{DynamicResource TertiaryColor}">
-            <StackPanel Orientation="Horizontal">
-                <!-- <PathIcon Data="{StaticResource settings_regular}" Margin="0,0,10,0"/> -->
-                <TextBlock Text="Settings" />
-            </StackPanel>
-        </Button>
-    </StackPanel>
+            <!-- Navigation Items -->
+            <Button Command="{Binding NavigateToDashboardCommand}"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Left"
+                    Padding="20,10"
+                    Background="Transparent"
+                    Foreground="{DynamicResource PrimaryColor}">
+                <StackPanel Orientation="Horizontal">
+                    <Svg Path="avares://Copter/Assets/Images/house_line_bold.svg" />
+                    <TextBlock Text="Dashboard" Foreground="{DynamicResource PrimaryColor}" Margin="10" />
+                </StackPanel>
+            </Button>
+
+            <!-- <Button  -->
+            <Button Command="{Binding NavigateToSettingsCommand}"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Left"
+                    Padding="20,10">
+                <StackPanel Orientation="Horizontal">
+                    <Svg Path="avares://Copter/Assets/Images/bold_gear_icon.svg" />
+                    <TextBlock Text="Settings" Foreground="{DynamicResource PrimaryColor}" Margin="10" />
+                </StackPanel>
+            </Button>
+        </StackPanel>
+    </Border>
 </UserControl>

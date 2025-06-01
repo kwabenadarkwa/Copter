@@ -7,11 +7,10 @@
              x:DataType="viewModels:AdminDashboardViewModel"
              x:Class="Copter.Views.Dashboards.AdminDashboardView">
 
-    <StackPanel Background="Aqua">
+    <StackPanel Background="{DynamicResource PrimaryColor}">
         <TextBlock Text="Welcome to Avalonia Admin Dashboard" />
         <TextBlock
-            Text="this should be working man I don't know why it is not showing it doesn't make any sense at all" />
+            Text="this is making sense now" />
     </StackPanel>
 
 </UserControl>
-
