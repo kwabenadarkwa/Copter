@@ -80,4 +80,13 @@ public class EmployeeService : IEmployeeService
             .Filter("password", Constants.Operator.Equals, password).Single();
         return employee;
     }
+
+    public async Task<int> GetAllEmployeeCountAsync()
+    {
+        var employees = await _supabaseClient
+            .From<Employee>()
+            .Get();
+
+        return employees.Models.Count;
+    }
 }

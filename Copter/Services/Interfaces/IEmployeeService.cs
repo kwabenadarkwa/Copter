@@ -13,4 +13,5 @@ public interface IEmployeeService
     Task<Employee> UpdateEmployeeAsync(Employee employee);
     Task<bool> DeleteEmployeeAsync(int employeeId);
     Task<Employee?> LoginAsync(string email, string password);
+    Task<int> GetAllEmployeeCountAsync();
 }

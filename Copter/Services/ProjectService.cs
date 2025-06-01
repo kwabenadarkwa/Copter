@@ -1,3 +1,4 @@
+using Copter.Services.Enums;
 using Copter.Services.Interfaces;
 
 namespace Copter.Services;
@@ -62,20 +63,37 @@ public class ProjectService : IProjectService
 
         return true;
     }
-    
+
     public async Task<ModeledResponse<Employee>> GetProjectEmployeesAsync(int projectId)
     {
         var projectEmployees = await _supabaseClient
             .From<ProjectEmployee>()
             .Filter("projectId", Constants.Operator.Equals, projectId)
             .Get();
-    
+
         var employeeIds = projectEmployees.Models.Select(pe => pe.EmployeeId).ToList();
-        
-       return await _supabaseClient
+
+        return await _supabaseClient
             .From<Employee>()
             .Filter("employeeId", Constants.Operator.In, employeeIds)
             .Get();
+    }
+
+    public async Task<ModeledResponse<Project>> GetProjectsByStatusAsync(ProjectStatusEnum.ProjectStatus status)
+    {
+        return await _supabaseClient
+            .From<Project>()
+            .Filter("statusId", Constants.Operator.Equals, (int)status)
+            .Get();
+    }
     
+    public async Task<int> GetProjectCountByStatusAsync(ProjectStatusEnum.ProjectStatus status)
+    {
+        var response = await _supabaseClient
+            .From<Project>()
+            .Filter("statusId", Constants.Operator.Equals, (int)status)
+            .Get();
+    
+        return response.Models.Count;
     }
 }

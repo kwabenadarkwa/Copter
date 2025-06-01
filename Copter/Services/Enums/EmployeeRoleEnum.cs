@@ -1,6 +1,6 @@
 namespace Copter.Services.Enums;
 
-public class EmployeeRoleEnum
+public abstract class EmployeeRoleEnum
 {
     public enum EmployeeRole
     {
