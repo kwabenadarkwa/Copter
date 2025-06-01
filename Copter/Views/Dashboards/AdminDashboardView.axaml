@@ -30,6 +30,7 @@
 
             <Button Grid.Column="1"
                     Content="Create Employee ➕"
+                    Name="CreateEmployeeButton"
                     Foreground="{DynamicResource SecondaryColor}"
                     Background="Transparent"
                     FontFamily="{DynamicResource JetBrainsMonoRegular}"
