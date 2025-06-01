@@ -63,8 +63,8 @@ project progress.
         - [ ] Add a Projets section on the left side pane control
     - [ ] Create main pages for the admin page based on controls
         - [ ] Create the dashboard page
-            - [ ] Create Ui for the page
-            - [ ] Write services for all actions that will take place on the page
+            - [x] Create Ui for the page
+            - [x] Write services for all actions that will take place on the page
             - [ ] Tie services into viewmodel for the page the display actual stats
         - [ ] Create the settings page
         - [ ] Create the user profile 

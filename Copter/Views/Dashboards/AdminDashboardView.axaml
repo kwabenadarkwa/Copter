@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              xmlns:viewModels="clr-namespace:Copter.ViewModels.Dashboards"
+             xmlns:models="clr-namespace:Copter.Models"
              x:DataType="viewModels:AdminDashboardViewModel"
              x:Class="Copter.Views.Dashboards.AdminDashboardView">
 
@@ -92,58 +93,36 @@
                        Foreground="{DynamicResource SecondaryColor}"
                        Margin="0,0,0,10" />
 
-            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="15">
-                <!-- First Project Card -->
-                <Border Grid.Column="0"
-                        BorderBrush="#e0e0e0"
-                        BorderThickness="1"
-                        CornerRadius="8"
-                        Padding="15">
-                    <StackPanel Spacing="8">
-                        <TextBlock Text="First Project"
-                                   FontSize="16"
-                                   FontWeight="SemiBold"
-                                   Foreground="#1f2124" />
-                        <TextBlock Text="This is the first project that we are doing."
-                                   TextWrapping="Wrap"
-                                   Foreground="#1f2124" />
-                    </StackPanel>
-                </Border>
+            <ItemsControl ItemsSource="{Binding OngoingProjects}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="3" Rows="2" VerticalAlignment="Top" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
 
-                <!-- Second Project Card -->
-                <Border Grid.Column="1"
-                        BorderBrush="#e0e0e0"
-                        BorderThickness="1"
-                        CornerRadius="8"
-                        Padding="15">
-                    <StackPanel Spacing="8">
-                        <TextBlock Text="Second Project"
-                                   FontSize="16"
-                                   FontWeight="SemiBold"
-                                   Foreground="#1f2124" />
-                        <TextBlock Text="This is the first project that we are doing."
-                                   TextWrapping="Wrap"
-                                   Foreground="#1f2124" />
-                    </StackPanel>
-                </Border>
-
-                <!-- Third Project Card -->
-                <Border Grid.Column="2"
-                        BorderBrush="#e0e0e0"
-                        BorderThickness="1"
-                        CornerRadius="8"
-                        Padding="15">
-                    <StackPanel Spacing="8">
-                        <TextBlock Text="Third Project"
-                                   FontSize="16"
-                                   FontWeight="SemiBold"
-                                   Foreground="#1f2124" />
-                        <TextBlock Text="This is the first project that we are doing."
-                                   TextWrapping="Wrap"
-                                   Foreground="#1f2124" />
-                    </StackPanel>
-                </Border>
-            </Grid>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="models:Project">
+                        <Border BorderBrush="#e0e0e0"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Height="160"
+                                Margin="5"
+                                Padding="15">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="{Binding Title}"
+                                           FontSize="16"
+                                           FontWeight="SemiBold"
+                                           Foreground="#1f2124" />
+                                <TextBlock Text="{Binding Description}"
+                                           TextWrapping="Wrap"
+                                           Foreground="#1f2124"
+                                           MaxLines="4"
+                                           TextTrimming="WordEllipsis" />
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
         </StackPanel>
     </Grid>
 </UserControl>

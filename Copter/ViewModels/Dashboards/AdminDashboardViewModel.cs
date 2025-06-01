@@ -1,9 +1,12 @@
+using System.Collections.ObjectModel;
+using System.Linq;
 using ReactiveUI;
-using System.Threading.Tasks;
+using Copter.Models;
 using ReactiveUI.Fody.Helpers;
 using Copter.Services.Interfaces;
 using Copter.Services.Enums;
 using Microsoft.Extensions.DependencyInjection;
+using Task = System.Threading.Tasks.Task;
 
 namespace Copter.ViewModels.Dashboards;
 
@@ -12,13 +15,14 @@ public class AdminDashboardViewModel : ViewModelBase, IRoutableViewModel
     private readonly IProjectService _projectService;
     private readonly IEmployeeService _employeeService;
 
-    public string? UrlPathSegment => "admin_dashboard";
+    public string UrlPathSegment => "admin_dashboard";
     public IScreen HostScreen { get; }
 
     [Reactive] public int OngoingProjectsCount { get; private set; }
     [Reactive] public int CompletedProjectsCount { get; private set; }
     [Reactive] public int TotalEmployeesCount { get; private set; }
-    [Reactive] public bool IsLoading { get; private set; }
+
+    [Reactive] public ObservableCollection<Project> OngoingProjects { get; private set; } = [];
 
     public AdminDashboardViewModel(IScreen screen)
     {
@@ -34,23 +38,19 @@ public class AdminDashboardViewModel : ViewModelBase, IRoutableViewModel
 
     private async Task LoadDashboardDataAsync()
     {
-        try
-        {
-            IsLoading = true;
+        //TODO: add some error handling for when things are not able to load
+        var ongoingTask = _projectService.GetProjectCountByStatusAsync(ProjectStatusEnum.ProjectStatus.InProgress);
+        var completedTask = _projectService.GetProjectCountByStatusAsync(ProjectStatusEnum.ProjectStatus.Completed);
+        var employeesTask = _employeeService.GetAllEmployeeCountAsync();
 
-            var ongoingTask = _projectService.GetProjectCountByStatusAsync(ProjectStatusEnum.ProjectStatus.InProgress);
-            var completedTask = _projectService.GetProjectCountByStatusAsync(ProjectStatusEnum.ProjectStatus.Completed);
-            var employeesTask = _employeeService.GetAllEmployeeCountAsync();
+        var ongoingResponse = _projectService.GetProjectsByStatusAsync(ProjectStatusEnum.ProjectStatus.InProgress);
 
-            await Task.WhenAll(ongoingTask, completedTask, employeesTask);
+        await Task.WhenAll(ongoingTask, completedTask, employeesTask, ongoingResponse);
 
-            OngoingProjectsCount = await ongoingTask;
-            CompletedProjectsCount = await completedTask;
-            TotalEmployeesCount = await employeesTask;
-        }
-        finally
-        {
-            IsLoading = false;
-        }
+        OngoingProjectsCount = await ongoingTask;
+        CompletedProjectsCount = await completedTask;
+        TotalEmployeesCount = await employeesTask;
+        var projects = ongoingResponse.Result.Models.Take(6).ToList();
+        OngoingProjects = new ObservableCollection<Project>(projects);
     }
 }
