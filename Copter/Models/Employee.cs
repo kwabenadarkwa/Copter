@@ -26,6 +26,10 @@ public class Employee : BaseModel
     [Column("firstName")]
     [JsonProperty("firstName")]
     public string FirstName { get; set; } = string.Empty;
+    
+    [Column("imageUrl")]
+    [JsonProperty("imageUrl")]
+    public string? ImageUrl { get; set; }
 
     [StringLength(MaximumNameCharacters, MinimumLength = MinimumNameCharacters,
         ErrorMessage = "Middle name must be between 2 and 120 characters")]

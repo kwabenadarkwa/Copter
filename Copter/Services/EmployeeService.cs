@@ -1,6 +1,7 @@
 using System.Linq;
 using Copter.Services.Enums;
 using Copter.Services.Interfaces;
+using Copter.Utils;
 using Supabase.Postgrest.Responses;
 
 namespace Copter.Services;
@@ -47,6 +48,7 @@ public class EmployeeService : IEmployeeService
 
     public async Task<Employee> CreateEmployeeAsync(Employee employee)
     {
+        employee.ImageUrl = ImageLinkGenerator.GenerateRandomAvatarUrl();
         var response = await _supabaseClient
             .From<Employee>()
             .Insert(employee);

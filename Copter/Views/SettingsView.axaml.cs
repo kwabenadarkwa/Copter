@@ -1,9 +1,11 @@
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
+using Avalonia.ReactiveUI;
+using Copter.ViewModels;
 
 namespace Copter.Views;
 
-public partial class SettingsView : UserControl
+public partial class SettingsView :  ReactiveUserControl<SettingsViewModel>
 {
     public SettingsView()
     {

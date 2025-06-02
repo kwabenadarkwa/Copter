@@ -4,7 +4,8 @@ using System.Linq;
 
 namespace Copter.Utils;
 
-public class ImageLinkGenerator
+
+public static class ImageLinkGenerator
 {
     private const string BaseUrl = "https://api.dicebear.com/9.x/bottts/svg";
 
@@ -58,13 +59,14 @@ public class ImageLinkGenerator
         "Gadget", "Servo", "Neural", "Quantum", "Logic", "Cyber", "Digital", "Nano"
     ];
 
-    private readonly Random _random = new Random();
+    private static readonly Random Random = new Random();
 
     /// <summary>
     /// Generates a random avatar URL using the DiceBear Bottts style
     /// </summary>
     /// <returns>A URL string for a random bot avatar</returns>
-    public string GenerateRandomAvatarUrl()
+    /// 
+    public static string GenerateRandomAvatarUrl()
     {
         const int maxProbability = 100;
         var parameters = new Dictionary<string, string>
@@ -75,7 +77,7 @@ public class ImageLinkGenerator
             { "face", GetRandomArrayItem(Faces) }
         };
 
-        if (_random.Next(maxProbability) < maxProbability - 20)
+        if (Random.Next(maxProbability) < maxProbability - 20)
         {
             parameters.Add("mouth", GetRandomArrayItem(Mouths));
         }
@@ -84,7 +86,7 @@ public class ImageLinkGenerator
             parameters.Add("mouthProbability", "0");
         }
 
-        if (_random.Next(maxProbability) < maxProbability - 30)
+        if (Random.Next(maxProbability) < maxProbability - 30)
         {
             parameters.Add("sides", GetRandomArrayItem(Sides));
         }
@@ -93,7 +95,7 @@ public class ImageLinkGenerator
             parameters.Add("sidesProbability", "0");
         }
 
-        if (_random.Next(maxProbability) < maxProbability - 20)
+        if (Random.Next(maxProbability) < maxProbability - 20)
         {
             parameters.Add("texture", GetRandomArrayItem(Textures));
         }
@@ -102,7 +104,7 @@ public class ImageLinkGenerator
             parameters.Add("textureProbability", "0");
         }
 
-        if (_random.Next(maxProbability) < maxProbability - 10)
+        if (Random.Next(maxProbability) < maxProbability - 10)
         {
             parameters.Add("top", GetRandomArrayItem(Tops));
         }
@@ -115,24 +117,24 @@ public class ImageLinkGenerator
     }
 
 
-    private string GenerateRandomSeed()
+    private static string GenerateRandomSeed()
     {
         const int maxProbability = 100;
-        if (_random.Next(maxProbability) < maxProbability - 50)
+        if (Random.Next(maxProbability) < maxProbability - 50)
         {
             return GetRandomArrayItem(SeedNames);
         }
 
         const string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-        var length = _random.Next(5, 12);
+        var length = Random.Next(5, 12);
 
         return new string(Enumerable.Repeat(chars, length)
-            .Select(s => s[_random.Next(s.Length)]).ToArray());
+            .Select(s => s[Random.Next(s.Length)]).ToArray());
     }
 
 
-    private string GetRandomArrayItem(string[] array)
+    private static string GetRandomArrayItem(string[] array)
     {
-        return array[_random.Next(array.Length)];
+        return array[Random.Next(array.Length)];
     }
 }
