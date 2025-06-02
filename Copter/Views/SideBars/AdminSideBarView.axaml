@@ -29,55 +29,114 @@
     </UserControl.Styles>
 
     <Border CornerRadius="10" ClipToBounds="True" Margin="8">
-        <StackPanel Background="{DynamicResource TertiaryColor}" Width="300">
-            <!-- Title -->
-            <StackPanel Orientation="Horizontal" Margin="20,20,20,40">
-                <Svg Path="avares://Copter/Assets/Images/app_logo.svg"
-                     Width="24"
-                     Height="24"
-                     Margin="0,0,10,0" />
-                <TextBlock Text="Copter"
-                           FontSize="24"
-                           FontWeight="Bold"
-                           FontFamily="{DynamicResource MontserratRegular}"
-                           Foreground="{DynamicResource SecondaryColor}" />
+        <Grid Background="{DynamicResource TertiaryColor}" Width="300">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Main Menu Items -->
+            <StackPanel Grid.Row="0">
+                <!-- Title -->
+                <StackPanel Orientation="Horizontal" Margin="20,20,20,40">
+                    <Svg Path="avares://Copter/Assets/Images/app_logo.svg"
+                         Width="24"
+                         Height="24"
+                         Margin="0,0,10,0" />
+                    <TextBlock Text="Copter"
+                               FontSize="24"
+                               FontWeight="Bold"
+                               FontFamily="{DynamicResource MontserratRegular}"
+                               Foreground="{DynamicResource SecondaryColor}" />
+                </StackPanel>
+
+                <!-- Dashboard Button -->
+                <Border Classes="menuItem" Tag="{Binding IsDashboardSelected}">
+                    <Button Command="{Binding NavigateToDashboardCommand}"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Left"
+                            Padding="20,10"
+                            Background="{StaticResource TransparentBrush}">
+                        <StackPanel Orientation="Horizontal">
+                            <Svg Path="avares://Copter/Assets/Images/house_line_bold.svg" />
+                            <TextBlock Text="Dashboard"
+                                       Classes="menuText"
+                                       Tag="{Binding IsDashboardSelected}"
+                                       Foreground="{DynamicResource PrimaryColor}"
+                                       Margin="10" />
+                        </StackPanel>
+                    </Button>
+                </Border>
+
+                <!-- Settings Button -->
+                <Border Classes="menuItem" Tag="{Binding IsSettingsSelected}">
+                    <Button Command="{Binding NavigateToSettingsCommand}"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Left"
+                            Padding="20,10"
+                            Background="{StaticResource TransparentBrush}">
+                        <StackPanel Orientation="Horizontal">
+                            <Svg Path="avares://Copter/Assets/Images/bold_gear_icon.svg" />
+                            <TextBlock Text="Settings"
+                                       Classes="menuText"
+                                       Tag="{Binding IsSettingsSelected}"
+                                       Foreground="{DynamicResource PrimaryColor}"
+                                       Margin="10" />
+                        </StackPanel>
+                    </Button>
+                </Border>
             </StackPanel>
 
-            <!-- Dashboard Button -->
-            <Border Classes="menuItem" Tag="{Binding IsDashboardSelected}">
-                <Button Command="{Binding NavigateToDashboardCommand}"
-                        HorizontalAlignment="Stretch"
-                        HorizontalContentAlignment="Left"
-                        Padding="20,10"
-                        Background="{StaticResource TransparentBrush}">
-                    <StackPanel Orientation="Horizontal">
-                        <Svg Path="avares://Copter/Assets/Images/house_line_bold.svg" />
-                        <TextBlock Text="Dashboard"
-                                   Classes="menuText"
-                                   Tag="{Binding IsDashboardSelected}"
-                                   Foreground="{DynamicResource PrimaryColor}"
-                                   Margin="10" />
-                    </StackPanel>
-                </Button>
-            </Border>
+            <!-- User Profile Section (Bottom) -->
+            <Border Grid.Row="1"
+                    BorderBrush="{DynamicResource PrimaryColor}"
+                    BorderThickness="0,1,0,0"
+                    Padding="20,15"
+                    Margin="10,0,10,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
 
-            <!-- Settings Button -->
-            <Border Classes="menuItem" Tag="{Binding IsSettingsSelected}">
-                <Button Command="{Binding NavigateToSettingsCommand}"
-                        HorizontalAlignment="Stretch"
-                        HorizontalContentAlignment="Left"
-                        Padding="20,10"
-                        Background="{StaticResource TransparentBrush}">
-                    <StackPanel Orientation="Horizontal">
-                        <Svg Path="avares://Copter/Assets/Images/bold_gear_icon.svg" />
-                        <TextBlock Text="Settings"
-                                   Classes="menuText"
-                                   Tag="{Binding IsSettingsSelected}"
+
+                    <Border Grid.Column="0"
+                            Width="40"
+                            Height="40"
+                            CornerRadius="20"
+                            Background="{DynamicResource SecondaryColor}"
+                            Margin="0,0,10,0">
+                        <TextBlock Text="AU"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   FontWeight="Bold"
+                                   Foreground="{DynamicResource TertiaryColor}" />
+                    </Border>
+
+
+                    <!-- User Name -->
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="Admin User"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource PrimaryColor}" />
+                        <TextBlock Text="Administrator"
+                                   FontSize="12"
                                    Foreground="{DynamicResource PrimaryColor}"
-                                   Margin="10" />
+                                   Opacity="0.7" />
                     </StackPanel>
-                </Button>
+
+                    <!-- Logout Button -->
+                    <Button Grid.Column="2"
+                            Background="{StaticResource TransparentBrush}"
+                            Padding="5"
+                            VerticalAlignment="Center">
+                        <TextBlock Text="Logout"
+                                   Foreground="{DynamicResource SecondaryColor}"
+                                   FontWeight="SemiBold" />
+                    </Button>
+                </Grid>
             </Border>
-        </StackPanel>
+        </Grid>
     </Border>
 </UserControl>
