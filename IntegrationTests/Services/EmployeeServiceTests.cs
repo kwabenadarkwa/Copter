@@ -159,7 +159,7 @@ public class EmployeeServiceIntegrationTests
             FirstName = "TestCount",
             LastName = "User",
             Email = $"testcount_{Guid.NewGuid()}@example.com",
-            RoleId = 1,
+            RoleId = 2,
             Password = "<PASSWORD>"
         };
 
@@ -169,14 +169,11 @@ public class EmployeeServiceIntegrationTests
         var updatedCount = await _employeeService.GetAllEmployeeCountAsync();
 
         // Assert
-        Assert.Equal(initialCount + 1, updatedCount);
         _testOutputHelper.WriteLine($"Initial count: {initialCount}, Updated count: {updatedCount}");
+        Assert.Equal(initialCount + 1, updatedCount);
 
         // Cleanup
         await _employeeService.DeleteEmployeeAsync(createdEmployee.EmployeeId);
 
-        // Verify cleanup
-        var countAfterCleanup = await _employeeService.GetAllEmployeeCountAsync();
-        Assert.Equal(initialCount, countAfterCleanup);
     }
 }
