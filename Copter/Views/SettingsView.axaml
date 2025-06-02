@@ -2,7 +2,10 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Copter.ViewModels"
+             xmlns:enums="clr-namespace:Copter.Services.Enums"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="850"
+             x:DataType="vm:SettingsViewModel"
              x:Class="Copter.Views.SettingsView">
     <Grid Background="White" Margin="20">
         <!-- Header Row -->
@@ -28,27 +31,36 @@
                 BorderThickness="1"
                 CornerRadius="8"
                 Padding="20">
-            <StackPanel Spacing="15">
-                <!-- User Avatar -->
-                <Border Width="80"
-                        Height="80"
-                        CornerRadius="40"
-                        Background="LightGray"
-                        HorizontalAlignment="Center"
-                        Margin="0,0,0,10">
-                    <PathIcon
-                        Data="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"
-                        Width="40"
-                        Height="40"
-                        Foreground="Gray" />
+            <StackPanel Spacing="20">
+                <!-- Notification Message -->
+                <TextBlock Text="{Binding Message}"
+                           IsVisible="{Binding HasMessage}"
+                           HorizontalAlignment="Center"
+                           Foreground="{Binding MessageColor}"
+                           FontWeight="Medium"
+                           Margin="0,5" />
+
+
+                <!-- User Avatar - Oval shape -->
+                <Border Width="100"
+                        Height="130"
+                        CornerRadius="50 50 50 50"
+                        ClipToBounds="True"
+                        Margin="0,0,0,10"
+                        HorizontalAlignment="Center">
+                    <Svg Path="{Binding ImageUrl}"
+                         Stretch="Uniform"
+                         VerticalAlignment="Center" />
                 </Border>
+
 
                 <!-- First Name Input -->
                 <StackPanel>
                     <TextBlock Text="First Name" Margin="0,0,0,5" />
                     <Grid>
-                        <TextBox Text="Bae" BorderThickness="1" BorderBrush="LightGray" />
+                        <TextBox Text="{Binding FirstName}" BorderThickness="1" BorderBrush="LightGray" />
                         <Button Content="✕"
+                                Command="{Binding ClearFirstNameCommand}"
                                 HorizontalAlignment="Right"
                                 Background="Transparent"
                                 BorderThickness="0"
@@ -60,8 +72,9 @@
                 <StackPanel>
                     <TextBlock Text="Last Name" Margin="0,0,0,5" />
                     <Grid>
-                        <TextBox Text="Comes" BorderThickness="1" BorderBrush="LightGray" />
+                        <TextBox Text="{Binding LastName}" BorderThickness="1" BorderBrush="LightGray" />
                         <Button Content="✕"
+                                Command="{Binding ClearLastNameCommand}"
                                 HorizontalAlignment="Right"
                                 Background="Transparent"
                                 BorderThickness="0"
@@ -73,8 +86,9 @@
                 <StackPanel>
                     <TextBlock Text="Email" Margin="0,0,0,5" />
                     <Grid>
-                        <TextBox Text="bae@gmail.com" BorderThickness="1" BorderBrush="LightGray" />
+                        <TextBox Text="{Binding Email}" BorderThickness="1" BorderBrush="LightGray" />
                         <Button Content="✕"
+                                Command="{Binding ClearEmailCommand}"
                                 HorizontalAlignment="Right"
                                 Background="Transparent"
                                 BorderThickness="0"
@@ -86,8 +100,9 @@
                 <StackPanel>
                     <TextBlock Text="Password" Margin="0,0,0,5" />
                     <Grid>
-                        <TextBox PasswordChar="•" Text="password" BorderThickness="1" BorderBrush="LightGray" />
+                        <TextBox PasswordChar="•" Text="{Binding Password}" BorderThickness="1" BorderBrush="LightGray" />
                         <Button Content="✕"
+                                Command="{Binding ClearPasswordCommand}"
                                 HorizontalAlignment="Right"
                                 Background="Transparent"
                                 BorderThickness="0"
@@ -99,8 +114,9 @@
                 <StackPanel>
                     <TextBlock Text="Phone Number" Margin="0,0,0,5" />
                     <Grid>
-                        <TextBox BorderThickness="1" BorderBrush="LightGray" />
+                        <TextBox Text="{Binding PhoneNumber}" BorderThickness="1" BorderBrush="LightGray" />
                         <Button Content="✕"
+                                Command="{Binding ClearPhoneNumberCommand}"
                                 HorizontalAlignment="Right"
                                 Background="Transparent"
                                 BorderThickness="0"
@@ -109,19 +125,23 @@
                 </StackPanel>
 
                 <!-- Role Input -->
+
                 <StackPanel>
                     <TextBlock Text="Role" Margin="0,0,0,5" />
                     <ComboBox Name="RoleComboBox"
                               HorizontalAlignment="Stretch"
                               CornerRadius="4"
-                              BorderThickness="1">
-                        <ComboBoxItem>Employee</ComboBoxItem>
-                        <ComboBoxItem>Project Manager</ComboBoxItem>
+                              BorderThickness="1"
+                              SelectedIndex="{Binding SelectedRoleIndex}">
+                        <ComboBoxItem Content="Admin" />
+                        <ComboBoxItem Content="Project Manager" />
+                        <ComboBoxItem Content="Employee" />
                     </ComboBox>
                 </StackPanel>
 
                 <!-- Update Profile Button -->
                 <Button Content="Update Profile"
+                        Command="{Binding UpdateProfileCommand}"
                         HorizontalAlignment="Center"
                         Background="#fa8029"
                         Foreground="White"

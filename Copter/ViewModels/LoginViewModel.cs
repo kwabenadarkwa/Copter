@@ -49,7 +49,9 @@ public class LoginViewModel : ViewModelBase, IRoutableViewModel
 
             if (employee != null)
             {
-                // RouteBasedOnRoleId(employee.RoleId);
+                var authService = App.Services.GetRequiredService<IAuthService>();
+                await authService.SetCurrentEmployeeAsync(employee);
+                
                 await HostScreen.Router.Navigate.Execute(new AppContainerViewModel(HostScreen, employee.RoleId));
                 // await HostScreen.Router.Navigate.Execute(new DashboardViewModel(HostScreen));
                 Message = "Login successful!";
@@ -92,7 +94,7 @@ public class LoginViewModel : ViewModelBase, IRoutableViewModel
         catch (Exception e)
         {
             //TODO: handle exception
-            throw; 
+            throw;
         }
     }
 }

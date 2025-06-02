@@ -53,7 +53,7 @@ public class Employee : BaseModel
     [StringLength(120, MinimumLength = 8, ErrorMessage = "Password must be between 8 and 120 characters")]
     [Column("password")]
     [JsonProperty("password")]
-    public string Password { get; set; } = string.Empty;
+    public string? Password { get; set; } = string.Empty;
 
     [Phone(ErrorMessage = "Invalid phone number")]
     [Column("phoneNumber")]
