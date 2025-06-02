@@ -34,7 +34,7 @@ public partial class AdminDashboardView : ReactiveUserControl<AdminDashboardView
 
     private async void OnCreateEmployeeButtonClick(object sender, RoutedEventArgs e)
     {
-        var createEmployeeDialog = new CreateEmployeeView(_employeeService);
+        var createEmployeeDialog = new CreateEmployeeView(_employeeService,App.Services.GetRequiredService<IValidationService>());
         createEmployeeDialog.EmployeeCreated += OnEmployeeCreated!;
 
         var topLevel = TopLevel.GetTopLevel(this);

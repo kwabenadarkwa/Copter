@@ -17,14 +17,15 @@ namespace Copter.ViewModels
         private readonly IAuthService _authService;
         private readonly IEmployeeService _employeeService;
         private Employee? _originalEmployee;
+        private readonly IValidationService _validationService;
 
         public string UrlPathSegment => "settings";
         public IScreen HostScreen { get; }
 
-        [Reactive] public string? FirstName { get; set; }
-        [Reactive] public string? LastName { get; set; }
-        [Reactive] public string? Email { get; set; }
-        [Reactive] public string? Password { get; set; }
+        [Reactive] public string FirstName { get; set; }
+        [Reactive] public string LastName { get; set; }
+        [Reactive] public string Email { get; set; }
+        [Reactive] public string Password { get; set; }
         [Reactive] public string? PhoneNumber { get; set; }
         [Reactive] public string? ImageUrl { get; set; }
 
@@ -47,8 +48,8 @@ namespace Copter.ViewModels
             HostScreen = screen;
             _authService = App.Services.GetRequiredService<IAuthService>();
             _employeeService = App.Services.GetRequiredService<IEmployeeService>();
+            _validationService = App.Services.GetRequiredService<IValidationService>();
 
-            // Initialize available roles (excluding Admin for regular settings page)
 
             // Initialize clear commands
             ClearFirstNameCommand = ReactiveCommand.Create(() => FirstName = string.Empty);
@@ -116,14 +117,6 @@ namespace Copter.ViewModels
                     return;
                 }
 
-                if (string.IsNullOrWhiteSpace(FirstName) ||
-                    string.IsNullOrWhiteSpace(LastName) ||
-                    string.IsNullOrWhiteSpace(Email))
-                {
-                    Message = "Please fill in all required fields";
-                    IsSuccess = false;
-                    return;
-                }
 
                 int roleId = ((EmployeeRoleEnum.EmployeeRole)SelectedRoleIndex + 1) switch
                 {
@@ -131,6 +124,22 @@ namespace Copter.ViewModels
                     EmployeeRoleEnum.EmployeeRole.ProjectManager => (int)EmployeeRoleEnum.EmployeeRole.ProjectManager,
                     _ => (int)EmployeeRoleEnum.EmployeeRole.Employee
                 };
+
+                var validationResult = _validationService.ValidateEmployeeFields(
+                    FirstName,
+                    LastName,
+                    Email,
+                    Password,
+                    roleId,
+                    PhoneNumber
+                );
+
+                if (!validationResult.IsValid)
+                {
+                    Message = validationResult.ErrorMessage;
+                    IsSuccess = false;
+                    return;
+                }
 
                 var updatedEmployee = new Employee
                 {
