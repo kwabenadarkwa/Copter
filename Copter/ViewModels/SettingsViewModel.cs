@@ -93,7 +93,7 @@ namespace Copter.ViewModels
                 FirstName = _originalEmployee.FirstName;
                 LastName = _originalEmployee.LastName;
                 Email = _originalEmployee.Email;
-                Password = _originalEmployee.Password;
+                Password = string.Empty;
                 PhoneNumber = _originalEmployee.PhoneNumber;
                 ImageUrl = _originalEmployee.ImageUrl;
 

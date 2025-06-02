@@ -3,6 +3,7 @@ using Copter.Services.Enums;
 using Copter.Services.Interfaces;
 using Copter.Utils;
 using Supabase.Postgrest.Responses;
+using BCrypt.Net;
 
 namespace Copter.Services;
 
@@ -48,6 +49,7 @@ public class EmployeeService : IEmployeeService
 
     public async Task<Employee> CreateEmployeeAsync(Employee employee)
     {
+        employee.Password = BCrypt.Net.BCrypt.HashPassword(employee.Password);
         employee.ImageUrl = ImageLinkGenerator.GenerateRandomAvatarUrl();
         var response = await _supabaseClient
             .From<Employee>()
@@ -58,6 +60,14 @@ public class EmployeeService : IEmployeeService
 
     public async Task<Employee> UpdateEmployeeAsync(Employee employee)
     {
+        if (!string.IsNullOrEmpty(employee.Password))
+        {
+            if (!employee.Password.StartsWith("$2a$") && !employee.Password.StartsWith("$2b$"))
+            {
+                employee.Password = BCrypt.Net.BCrypt.HashPassword(employee.Password);
+            }
+        }
+
         var response = await _supabaseClient
                 .From<Employee>()
                 .Filter("employeeId", Constants.Operator.Equals, employee.EmployeeId)
@@ -79,9 +89,14 @@ public class EmployeeService : IEmployeeService
 
     public async Task<Employee?> LoginAsync(string email, string password)
     {
-        var employee = await _supabaseClient.From<Employee>().Filter("email", Constants.Operator.Equals, email)
-            .Filter("password", Constants.Operator.Equals, password).Single();
-        return employee;
+        var employee = await GetEmployeeByEmailAsync(email);
+
+        if (employee != null && BCrypt.Net.BCrypt.Verify(password, employee.Password))
+        {
+            return employee;
+        }
+
+        return null;
     }
 
     public async Task<int> GetAllEmployeeCountAsync()
