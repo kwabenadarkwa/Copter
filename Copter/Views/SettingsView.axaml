@@ -4,9 +4,24 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="850"
              x:Class="Copter.Views.SettingsView">
-    <Grid Background="White">
-        <Border Width="400" 
-                VerticalAlignment="Center" 
+    <Grid Background="White" Margin="20">
+        <!-- Header Row -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="Settings"
+                   FontSize="24"
+                   FontFamily="{DynamicResource MontserratRegular}"
+                   FontWeight="SemiBold"
+                   Foreground="#1f2124"
+                   Margin="0,0,0,20" />
+
+        <Border Grid.Row="1"
+                Width="400"
+                VerticalAlignment="Center"
                 HorizontalAlignment="Center"
                 Background="White"
                 BorderBrush="LightGray"
@@ -15,97 +30,104 @@
                 Padding="20">
             <StackPanel Spacing="15">
                 <!-- User Avatar -->
-                <Border Width="80" 
-                        Height="80" 
-                        CornerRadius="40" 
+                <Border Width="80"
+                        Height="80"
+                        CornerRadius="40"
                         Background="LightGray"
                         HorizontalAlignment="Center"
                         Margin="0,0,0,10">
-                    <PathIcon Data="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"
-                              Width="40"
-                              Height="40"
-                              Foreground="Gray"/>
+                    <PathIcon
+                        Data="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"
+                        Width="40"
+                        Height="40"
+                        Foreground="Gray" />
                 </Border>
-                
+
                 <!-- First Name Input -->
                 <StackPanel>
-                    <TextBlock Text="First Name" Margin="0,0,0,5"/>
+                    <TextBlock Text="First Name" Margin="0,0,0,5" />
                     <Grid>
-                        <TextBox Text="Bae" BorderThickness="1" BorderBrush="LightGray"/>
-                        <Button Content="✕" 
-                                HorizontalAlignment="Right" 
-                                Background="Transparent" 
+                        <TextBox Text="Bae" BorderThickness="1" BorderBrush="LightGray" />
+                        <Button Content="✕"
+                                HorizontalAlignment="Right"
+                                Background="Transparent"
                                 BorderThickness="0"
-                                Margin="0,0,5,0"/>
+                                Margin="0,0,5,0" />
                     </Grid>
                 </StackPanel>
-                
+
                 <!-- Last Name Input -->
                 <StackPanel>
-                    <TextBlock Text="Last Name" Margin="0,0,0,5"/>
+                    <TextBlock Text="Last Name" Margin="0,0,0,5" />
                     <Grid>
-                        <TextBox Text="Comes" BorderThickness="1" BorderBrush="LightGray"/>
-                        <Button Content="✕" 
-                                HorizontalAlignment="Right" 
-                                Background="Transparent" 
+                        <TextBox Text="Comes" BorderThickness="1" BorderBrush="LightGray" />
+                        <Button Content="✕"
+                                HorizontalAlignment="Right"
+                                Background="Transparent"
                                 BorderThickness="0"
-                                Margin="0,0,5,0"/>
+                                Margin="0,0,5,0" />
                     </Grid>
                 </StackPanel>
-                
+
                 <!-- Email Input -->
                 <StackPanel>
-                    <TextBlock Text="Email" Margin="0,0,0,5"/>
+                    <TextBlock Text="Email" Margin="0,0,0,5" />
                     <Grid>
-                        <TextBox Text="bae@gmail.com" BorderThickness="1" BorderBrush="LightGray"/>
-                        <Button Content="✕" 
-                                HorizontalAlignment="Right" 
-                                Background="Transparent" 
+                        <TextBox Text="bae@gmail.com" BorderThickness="1" BorderBrush="LightGray" />
+                        <Button Content="✕"
+                                HorizontalAlignment="Right"
+                                Background="Transparent"
                                 BorderThickness="0"
-                                Margin="0,0,5,0"/>
+                                Margin="0,0,5,0" />
                     </Grid>
                 </StackPanel>
-                
+
                 <!-- Password Input -->
                 <StackPanel>
-                    <TextBlock Text="Password" Margin="0,0,0,5"/>
+                    <TextBlock Text="Password" Margin="0,0,0,5" />
                     <Grid>
-                        <TextBox PasswordChar="•" Text="password" BorderThickness="1" BorderBrush="LightGray"/>
-                        <Button Content="✕" 
-                                HorizontalAlignment="Right" 
-                                Background="Transparent" 
+                        <TextBox PasswordChar="•" Text="password" BorderThickness="1" BorderBrush="LightGray" />
+                        <Button Content="✕"
+                                HorizontalAlignment="Right"
+                                Background="Transparent"
                                 BorderThickness="0"
-                                Margin="0,0,5,0"/>
+                                Margin="0,0,5,0" />
                     </Grid>
                 </StackPanel>
-                
+
                 <!-- Phone Number Input -->
                 <StackPanel>
-                    <TextBlock Text="Phone Number" Margin="0,0,0,5"/>
+                    <TextBlock Text="Phone Number" Margin="0,0,0,5" />
                     <Grid>
-                        <TextBox BorderThickness="1" BorderBrush="LightGray"/>
-                        <Button Content="✕" 
-                                HorizontalAlignment="Right" 
-                                Background="Transparent" 
+                        <TextBox BorderThickness="1" BorderBrush="LightGray" />
+                        <Button Content="✕"
+                                HorizontalAlignment="Right"
+                                Background="Transparent"
                                 BorderThickness="0"
-                                Margin="0,0,5,0"/>
+                                Margin="0,0,5,0" />
                     </Grid>
                 </StackPanel>
-                
+
                 <!-- Role Input -->
                 <StackPanel>
-                    <TextBlock Text="Role" Margin="0,0,0,5"/>
-                    <TextBox Text="comer" BorderThickness="1" BorderBrush="LightGray"/>
+                    <TextBlock Text="Role" Margin="0,0,0,5" />
+                    <ComboBox Name="RoleComboBox"
+                              HorizontalAlignment="Stretch"
+                              CornerRadius="4"
+                              BorderThickness="1">
+                        <ComboBoxItem>Employee</ComboBoxItem>
+                        <ComboBoxItem>Project Manager</ComboBoxItem>
+                    </ComboBox>
                 </StackPanel>
-                
+
                 <!-- Update Profile Button -->
-                <Button Content="Update Profile" 
+                <Button Content="Update Profile"
                         HorizontalAlignment="Center"
                         Background="#fa8029"
                         Foreground="White"
                         Padding="20,10"
                         CornerRadius="4"
-                        Margin="0,15,0,0"/>
+                        Margin="0,15,0,0" />
             </StackPanel>
         </Border>
     </Grid>
