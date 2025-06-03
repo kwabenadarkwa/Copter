@@ -3,6 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:Copter.ViewModels.SideBars"
+             xmlns:models="clr-namespace:Copter.Models"
              mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="550"
              x:DataType="vm:AdminSideBarViewModel"
              x:Class="Copter.Views.SideBars.AdminSideBarView">
@@ -99,45 +100,39 @@
                                Opacity="0.7"
                                Foreground="{DynamicResource LoginBackground}" />
 
-                    <Svg Grid.Column="1"
-                         Path="avares://Copter/Assets/Images/plus_circle_icon.svg"
-                         Width="20"
-                         Height="20" />
+                    <Button Grid.Column="1"
+                            Command="{Binding RefreshProjectsCommand}"
+                            Background="{StaticResource TransparentBrush}"
+                            Padding="0">
+                        <Svg Path="avares://Copter/Assets/Images/plus_circle_icon.svg"
+                             Width="20"
+                             Height="20" />
+                    </Button>
                 </Grid>
 
                 <!-- Projects List -->
-                <StackPanel Margin="20,0,20,0">
-                    <!-- Project 1 -->
-                    <StackPanel Orientation="Horizontal" Margin="0,8,0,8">
-                        <Svg Path="avares://Copter/Assets/Images/files.svg"
-                             Width="18"
-                             Height="18"
-                             Margin="0,0,10,0" />
-                        <TextBlock Text="Project Alpha"
-                                   Foreground="White" />
-                    </StackPanel>
+                <ItemsControl ItemsSource="{Binding OngoingProjects}" Margin="20,0,20,0">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="models:Project">
+                            <StackPanel Orientation="Horizontal" Margin="0,8,0,8">
+                                <Svg Path="avares://Copter/Assets/Images/files.svg"
+                                     Width="18"
+                                     Height="18"
+                                     Margin="0,0,10,0" />
+                                <TextBlock Text="{Binding Title}"
+                                           Foreground="White"
+                                           ToolTip.Tip="{Binding Description}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
 
-                    <!-- Project 2 -->
-                    <StackPanel Orientation="Horizontal" Margin="0,8,0,8">
-                        <Svg Path="avares://Copter/Assets/Images/files.svg"
-                             Width="18"
-                             Height="18"
-                             Margin="0,0,10,0" />
-                        <TextBlock Text="Project Beta"
-                                   Foreground="White" />
-                    </StackPanel>
-
-                    <!-- Project 3 -->
-                    <StackPanel Orientation="Horizontal" Margin="0,8,0,8">
-                        <Svg Path="avares://Copter/Assets/Images/files.svg"
-                             Width="18"
-                             Height="18"
-                             Margin="0,0,10,0" />
-                        <TextBlock Text="Project Gamma"
-                                   Foreground="White" />
-                    </StackPanel>
-                </StackPanel>
-
+                <TextBlock Text="No Projects"
+                           Foreground="White"
+                           Opacity="0.7"
+                           HorizontalAlignment="Center"
+                           Margin="0,10,0,10"
+                           IsVisible="{Binding HasNoProjects}" />
             </StackPanel>
 
             <!-- User Profile Section (Bottom) -->
