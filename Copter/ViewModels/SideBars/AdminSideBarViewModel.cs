@@ -26,36 +26,57 @@ public class AdminSideBarViewModel : ViewModelBase
     [Reactive] public string UserImageUrl { get; private set; } = string.Empty;
     [Reactive] public string UserInitials { get; private set; } = "AM";
     [Reactive] public ObservableCollection<Project> OngoingProjects { get; private set; } = new();
+    [Reactive] public Project? SelectedProject { get; set; }
 
     public ReactiveCommand<Unit, IObservable<IRoutableViewModel>> NavigateToDashboardCommand { get; }
     public ReactiveCommand<Unit, IObservable<IRoutableViewModel>> NavigateToSettingsCommand { get; }
     public ReactiveCommand<Unit, Unit> LogoutCommand { get; }
     public ReactiveCommand<Unit, Unit> RefreshProjectsCommand { get; }
     public ReactiveCommand<Unit, Unit> AddProjectCommand { get; }
+    public ReactiveCommand<Project, Unit> SelectProjectCommand { get; }
 
     public bool HasNoProjects => OngoingProjects.Count == 0;
 
     //TODO: refactor to use enums instead of strings
     public bool IsDashboardSelected => SelectedSection == "Dashboard";
     public bool IsSettingsSelected => SelectedSection == "Settings";
+    public bool IsProjectSelected => SelectedSection == "Project";
 
     public AdminSideBarViewModel(IScreen screen)
     {
         var screen1 = screen;
         _authService = App.Services.GetService<IAuthService>();
         _projectService = App.Services.GetService<IProjectService>();
+        var taskService = App.Services.GetService<ITaskService>();
+        var employeeService = App.Services.GetService<IEmployeeService>();
 
         LoadUserData();
 
-        // Initialize commands
         RefreshProjectsCommand = ReactiveCommand.CreateFromTask(LoadProjectsAsync);
         AddProjectCommand = ReactiveCommand.Create(OpenAddProjectDialog);
+
+        SelectProjectCommand = ReactiveCommand.Create<Project>(project =>
+        {
+            SelectedSection = "Project";
+            SelectedProject = project;
+
+            var projectInfoViewModel = new ProjectInfoViewModel(
+                screen1,
+                taskService!,
+                employeeService!);
+
+            _ = projectInfoViewModel.LoadProjectAsync(project);
+
+            // Navigate to the project info view
+            screen1.Router.Navigate.Execute(projectInfoViewModel);
+        });
 
         this.WhenAnyValue(x => x.SelectedSection)
             .Subscribe(_ =>
             {
                 this.RaisePropertyChanged(nameof(IsDashboardSelected));
                 this.RaisePropertyChanged(nameof(IsSettingsSelected));
+                this.RaisePropertyChanged(nameof(IsProjectSelected));
             });
 
         NavigateToDashboardCommand = ReactiveCommand.Create(() =>
@@ -78,7 +99,6 @@ public class AdminSideBarViewModel : ViewModelBase
             mainViewModel.Router.Navigate.Execute(new LoginViewModel(mainViewModel));
         });
 
-        // Load projects when the viewmodel is initialized
         _ = LoadProjectsAsync();
     }
 

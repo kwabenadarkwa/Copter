@@ -68,6 +68,7 @@ public static class Program
             Splat.Locator.CurrentMutable.Register(() => new LoginView(), typeof(IViewFor<LoginViewModel>));
             Splat.Locator.CurrentMutable.Register(() => new DashboardView(), typeof(IViewFor<DashboardViewModel>));
             Splat.Locator.CurrentMutable.Register(() => new SettingsView(), typeof(IViewFor<SettingsViewModel>));
+            Splat.Locator.CurrentMutable.Register(() => new ProjectInfoView(), typeof(IViewFor<ProjectInfoViewModel>));
 
             // Register the new container view
             Splat.Locator.CurrentMutable.Register(() => new AppContainerView(),

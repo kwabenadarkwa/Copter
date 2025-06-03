@@ -1,0 +1,115 @@
+using System;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Threading.Tasks;
+using Copter.Models;
+using Copter.Services.Interfaces;
+using ReactiveUI;
+using ReactiveUI.Fody.Helpers;
+using Task = System.Threading.Tasks.Task;
+
+namespace Copter.ViewModels;
+
+public class ProjectInfoViewModel : ViewModelBase, IRoutableViewModel
+{
+    private readonly ITaskService _taskService;
+    private readonly IEmployeeService _employeeService;
+
+    public string UrlPathSegment { get; } = Guid.NewGuid().ToString().Substring(0, 5);
+    public IScreen HostScreen { get; }
+
+    [Reactive] public string ProjectTitle { get; set; } = "No Project Selected";
+    [Reactive] public int CompletionPercentage { get; set; }
+    [Reactive] public ObservableCollection<TaskViewModel> NotStartedTasks { get; private set; } = new();
+    [Reactive] public ObservableCollection<TaskViewModel> InProgressTasks { get; private set; } = new();
+    [Reactive] public ObservableCollection<TaskViewModel> CompletedTasks { get; private set; } = new();
+
+    [Reactive] public bool HasNotStartedTasks { get; private set; }
+    [Reactive] public bool HasInProgressTasks { get; private set; }
+    [Reactive] public bool HasCompletedTasks { get; private set; }
+
+    [Reactive] public Project? CurrentProject { get; private set; }
+
+    private const int NotStartedStatusId = 1;
+    private const int InProgressStatusId = 2;
+    private const int CompletedStatusId = 3;
+
+    public ProjectInfoViewModel(IScreen screen, ITaskService taskService, IEmployeeService employeeService)
+    {
+        HostScreen = screen;
+        _taskService = taskService;
+        _employeeService = employeeService;
+    }
+
+    public async Task LoadProjectAsync(Project? project)
+    {
+        if (project == null) return;
+
+        CurrentProject = project;
+        ProjectTitle = project.Title;
+
+        NotStartedTasks.Clear();
+        InProgressTasks.Clear();
+        CompletedTasks.Clear();
+
+        var tasksResponse = await _taskService.GetTasksByProjectIdAsync(project.ProjectId);
+
+        if (tasksResponse?.Models == null) return;
+
+        var tasks = tasksResponse.Models;
+
+        int totalTasks = tasks.Count;
+        int completedTasksCount = tasks.Count(t => t.StatusId == CompletedStatusId);
+
+        CompletionPercentage = totalTasks > 0 ? (completedTasksCount * 100) / totalTasks : 0;
+
+        foreach (var task in tasks)
+        {
+            var taskVm = await CreateTaskViewModelAsync(task);
+
+            switch (task.StatusId)
+            {
+                case NotStartedStatusId:
+                    NotStartedTasks.Add(taskVm);
+                    break;
+                case InProgressStatusId:
+                    InProgressTasks.Add(taskVm);
+                    break;
+                case CompletedStatusId:
+                    CompletedTasks.Add(taskVm);
+                    break;
+            }
+        }
+
+        HasNotStartedTasks = NotStartedTasks.Count > 0;
+        HasInProgressTasks = InProgressTasks.Count > 0;
+        HasCompletedTasks = CompletedTasks.Count > 0;
+    }
+
+    private async Task<TaskViewModel> CreateTaskViewModelAsync(Models.Task task)
+    {
+        var employee = await _employeeService.GetEmployeeByIdAsync(task.EmployeeId);
+
+        return new TaskViewModel
+        {
+            TaskId = task.TaskId,
+            Title = task.Title,
+            Description = task.Description ?? "No description",
+            StatusId = task.StatusId,
+            EmployeeName = employee != null ? $"{employee.FirstName} {employee.LastName}" : "Unassigned",
+            EmployeeImageUrl = employee?.ImageUrl ?? string.Empty,
+            EmployeeInitials = employee != null ? $"{employee.FirstName[0]}{employee.LastName[0]}" : "UA"
+        };
+    }
+}
+
+public class TaskViewModel : ViewModelBase
+{
+    public int TaskId { get; set; }
+    public string Title { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
+    public int StatusId { get; set; }
+    public string EmployeeName { get; set; } = string.Empty;
+    public string EmployeeImageUrl { get; set; } = string.Empty;
+    public string EmployeeInitials { get; set; } = string.Empty;
+}

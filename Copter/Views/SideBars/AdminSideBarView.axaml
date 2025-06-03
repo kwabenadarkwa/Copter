@@ -113,15 +113,24 @@
                 <ItemsControl ItemsSource="{Binding OngoingProjects}" Margin="20,0,20,0">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <StackPanel Orientation="Horizontal" Margin="0,8,0,8">
-                                <Svg Path="avares://Copter/Assets/Images/files.svg"
-                                     Width="18"
-                                     Height="18"
-                                     Margin="0,0,10,0" />
-                                <TextBlock Text="{Binding Title}"
-                                           Foreground="White"
-                                           ToolTip.Tip="{Binding Description}" />
-                            </StackPanel>
+                            <Button
+                                Command="{Binding $parent[UserControl].((vm:AdminSideBarViewModel)DataContext).SelectProjectCommand}"
+                                CommandParameter="{Binding}"
+                                Background="Transparent"
+                                Padding="0"
+                                Margin="0,8,0,8"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Left">
+                                <StackPanel Orientation="Horizontal">
+                                    <Svg Path="avares://Copter/Assets/Images/files.svg"
+                                         Width="18"
+                                         Height="18"
+                                         Margin="0,0,10,0" />
+                                    <TextBlock Text="{Binding Title}"
+                                               Foreground="White"
+                                               ToolTip.Tip="{Binding Description}" />
+                                </StackPanel>
+                            </Button>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
