@@ -48,12 +48,13 @@ public class Task : BaseModel
     [JsonProperty("projectId")]
     public int ProjectId { get; set; }
 
-    [JsonIgnore]
-    public TaskStatus? Status { get; set; }
+    [Column("employeeId")]
+    [JsonProperty("employeeId")]
+    public int EmployeeId { get; set; }
 
-    [JsonIgnore]
-    public Project? Project { get; set; }
+    [JsonIgnore] public TaskStatus? Status { get; set; }
 
-    [JsonIgnore]
-    public ICollection<Message> Messages { get; set; } = new List<Message>();
+    [JsonIgnore] public Project? Project { get; set; }
+
+    [JsonIgnore] public ICollection<Message> Messages { get; set; } = new List<Message>();
 }

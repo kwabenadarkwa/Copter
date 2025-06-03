@@ -27,7 +27,6 @@
                        FontWeight="SemiBold"
                        VerticalAlignment="Center" />
 
-            <!-- Add Employee Button (styled like Create Employee) -->
             <Button Grid.Column="1"
                     Content="Add Employee ➕"
                     Foreground="{DynamicResource SecondaryColor}"
@@ -260,9 +259,7 @@
                                FontWeight="Medium"
                                Margin="0,0,0,10" />
 
-                    <!-- Task Cards would go here (empty in this case) -->
                     <StackPanel Grid.Row="1" Spacing="15">
-                        <!-- Empty column as specified in requirements -->
                     </StackPanel>
                 </Grid>
             </Grid>
