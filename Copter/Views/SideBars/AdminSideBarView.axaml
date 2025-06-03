@@ -3,7 +3,6 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:Copter.ViewModels.SideBars"
-             xmlns:models="clr-namespace:Copter.Models"
              mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="550"
              x:DataType="vm:AdminSideBarViewModel"
              x:Class="Copter.Views.SideBars.AdminSideBarView">
@@ -101,7 +100,7 @@
                                Foreground="{DynamicResource LoginBackground}" />
 
                     <Button Grid.Column="1"
-                            Command="{Binding RefreshProjectsCommand}"
+                            Command="{Binding AddProjectCommand}"
                             Background="{StaticResource TransparentBrush}"
                             Padding="0">
                         <Svg Path="avares://Copter/Assets/Images/plus_circle_icon.svg"
@@ -113,7 +112,7 @@
                 <!-- Projects List -->
                 <ItemsControl ItemsSource="{Binding OngoingProjects}" Margin="20,0,20,0">
                     <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="models:Project">
+                        <DataTemplate>
                             <StackPanel Orientation="Horizontal" Margin="0,8,0,8">
                                 <Svg Path="avares://Copter/Assets/Images/files.svg"
                                      Width="18"
@@ -127,7 +126,8 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
 
-                <TextBlock Text="No Projects"
+                <!-- Empty state message when no projects are available -->
+                <TextBlock Text="No ongoing projects available"
                            Foreground="White"
                            Opacity="0.7"
                            HorizontalAlignment="Center"

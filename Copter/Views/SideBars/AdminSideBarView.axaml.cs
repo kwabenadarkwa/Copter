@@ -1,19 +1,31 @@
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
-using Avalonia.ReactiveUI;
 using Copter.ViewModels.SideBars;
 
-namespace Copter.Views.SideBars;
-
-public partial class AdminSideBarView : ReactiveUserControl<AdminSideBarViewModel>
+namespace Copter.Views.SideBars
 {
-    public AdminSideBarView()
+    public partial class AdminSideBarView : UserControl
     {
-        InitializeComponent();
-    }
-    private void InitializeComponent()
-    {
-        AvaloniaXamlLoader.Load(this);
+        public AdminSideBarView()
+        {
+            InitializeComponent();
+
+            this.AttachedToVisualTree += (s, e) =>
+            {
+                if (DataContext is AdminSideBarViewModel viewModel)
+                {
+                    var topLevel = TopLevel.GetTopLevel(this);
+                    if (topLevel is Window window)
+                    {
+                        viewModel.SetParentWindow(window);
+                    }
+                }
+            };
+        }
+
+        private void InitializeComponent()
+        {
+            AvaloniaXamlLoader.Load(this);
+        }
     }
 }

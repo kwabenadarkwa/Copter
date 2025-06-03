@@ -1,0 +1,87 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="350" d:DesignHeight="500"
+        Width="400" Height="500"
+        x:Class="Copter.Views.Popups.CreateProjectView"
+        Title="Create Project"
+        WindowStartupLocation="CenterOwner"
+        Background="White"
+        CornerRadius="10">
+
+    <Border Padding="20">
+        <StackPanel Spacing="15">
+            <TextBlock Text="Create Project"
+                       FontSize="20"
+                       FontFamily="{DynamicResource JetBrainsMonoBold}"
+                       FontWeight="SemiBold"
+                       HorizontalAlignment="Center"
+                       Foreground="#1f2124"
+                       Margin="0,0,0,10" />
+
+            <!-- Error message -->
+            <TextBlock Name="ErrorMessageText"
+                       Foreground="Red"
+                       TextWrapping="Wrap"
+                       IsVisible="False"
+                       Margin="0,0,0,10" />
+
+            <!-- Title -->
+            <StackPanel Spacing="5">
+                <TextBlock Text="Title *" Foreground="#1f2124" />
+                <TextBox Name="TitleTextBox"
+                         Background="White"
+                         Foreground="Black"
+                         CornerRadius="4"
+                         BorderThickness="1" />
+            </StackPanel>
+
+            <!-- Description -->
+            <StackPanel Spacing="5">
+                <TextBlock Text="Description *" Foreground="#1f2124" />
+                <TextBox Name="DescriptionTextBox"
+                         Background="White"
+                         Foreground="Black"
+                         Height="100"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         CornerRadius="4"
+                         BorderThickness="1" />
+            </StackPanel>
+
+            <!-- Status -->
+            <StackPanel Spacing="5">
+                <TextBlock Text="Status *" Foreground="#1f2124" />
+                <ComboBox Name="StatusComboBox"
+                          Background="White"
+                          Foreground="Black"
+                          HorizontalAlignment="Stretch"
+                          CornerRadius="4"
+                          BorderThickness="1">
+                    <ComboBoxItem>Not Started</ComboBoxItem>
+                    <ComboBoxItem>In Progress</ComboBoxItem>
+                    <ComboBoxItem>Completed</ComboBoxItem>
+                </ComboBox>
+            </StackPanel>
+
+            <!-- Required fields note -->
+            <TextBlock Text="* Required fields"
+                       Foreground="#666666"
+                       FontSize="12"
+                       Margin="0,5,0,5" />
+
+            <!-- Add Button -->
+            <Button Name="AddButton"
+                    Content="Add"
+                    FontFamily="{DynamicResource MontserratMedium}"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Padding="0,10"
+                    Background="#fa8029"
+                    Foreground="White"
+                    CornerRadius="6"
+                    Margin="0,20,0,0" />
+        </StackPanel>
+    </Border>
+</Window>
