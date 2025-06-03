@@ -95,7 +95,7 @@
 
                     <TextBlock Grid.Column="0"
                                Text="Projects"
-                               FontSize="16"
+                               FontSize="15"
                                Opacity="0.7"
                                Foreground="{DynamicResource LoginBackground}" />
 
