@@ -61,8 +61,6 @@ public static class Program
             services.AddSupabaseServices(Configuration);
 
             services.AddSingleton<IScreen, MainViewModel>();
-            // services.AddTransient<LoginViewModel>();
-            // services.AddTransient<DashboardViewModel>();
 
 
             //TODO: should probably abstract this out to some function 

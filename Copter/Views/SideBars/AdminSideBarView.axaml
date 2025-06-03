@@ -100,34 +100,50 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
 
-
+                    <!-- User Avatar (Using SVG from ImageUrl or initials as fallback) -->
                     <Border Grid.Column="0"
                             Width="40"
                             Height="40"
                             CornerRadius="20"
                             Background="{DynamicResource SecondaryColor}"
-                            Margin="0,0,10,0">
-                        <TextBlock Text="AU"
+                            Margin="0,0,10,0"
+                            IsVisible="{Binding UserImageUrl, Converter={x:Static StringConverters.IsNullOrEmpty}}">
+                        <TextBlock Text="{Binding UserInitials}"
                                    HorizontalAlignment="Center"
                                    VerticalAlignment="Center"
                                    FontWeight="Bold"
                                    Foreground="{DynamicResource TertiaryColor}" />
                     </Border>
 
+                    <Border Grid.Column="0"
+                            Width="40"
+                            Height="40"
+                            CornerRadius="20"
+                            ClipToBounds="True"
+                            Margin="0,0,10,0"
+                            IsVisible="{Binding UserImageUrl, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                        <Svg Path="{Binding UserImageUrl}"
+                             Stretch="Uniform" />
+                    </Border>
 
                     <!-- User Name -->
                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                        <TextBlock Text="Admin User"
+                        <TextBlock Text="{Binding UserFullName}"
                                    FontWeight="SemiBold"
-                                   Foreground="{DynamicResource PrimaryColor}" />
-                        <TextBlock Text="Administrator"
+                                   Foreground="{DynamicResource PrimaryColor}"
+                                   TextTrimming="CharacterEllipsis"
+                                   ToolTip.Tip="{Binding UserFullName}" />
+                        <TextBlock Text="{Binding UserRole}"
                                    FontSize="12"
                                    Foreground="{DynamicResource PrimaryColor}"
-                                   Opacity="0.7" />
+                                   Opacity="0.7"
+                                   TextTrimming="CharacterEllipsis"
+                                   ToolTip.Tip="{Binding UserRole}" />
                     </StackPanel>
 
                     <!-- Logout Button -->
                     <Button Grid.Column="2"
+                            Command="{Binding LogoutCommand}"
                             Background="{StaticResource TransparentBrush}"
                             Padding="5"
                             VerticalAlignment="Center">
