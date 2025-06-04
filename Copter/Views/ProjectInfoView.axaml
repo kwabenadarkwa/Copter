@@ -74,6 +74,7 @@
                         Content="Tasks ➕"
                         Foreground="{DynamicResource SecondaryColor}"
                         Background="Transparent"
+                        Name="AddTaskButton"
                         FontFamily="{DynamicResource JetBrainsMonoRegular}"
                         BorderThickness="0"
                         Padding="10,5"
