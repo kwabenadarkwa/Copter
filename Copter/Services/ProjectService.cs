@@ -86,14 +86,38 @@ public class ProjectService : IProjectService
             .Filter("statusId", Constants.Operator.Equals, (int)status)
             .Get();
     }
-    
+
     public async Task<int> GetProjectCountByStatusAsync(ProjectStatusEnum.ProjectStatus status)
     {
         var response = await _supabaseClient
             .From<Project>()
             .Filter("statusId", Constants.Operator.Equals, (int)status)
             .Get();
-    
+
         return response.Models.Count;
+    }
+
+    public async Task<ModeledResponse<Employee>> GetNotProjectEmployeesAsync(int projectId)
+    {
+        var projectEmployees = await _supabaseClient
+            .From<ProjectEmployee>()
+            .Filter("projectId", Constants.Operator.Equals, projectId)
+            .Get();
+
+        var assignedEmployeeIds = projectEmployees.Models.Select(pe => pe.EmployeeId).ToList();
+
+        if (assignedEmployeeIds.Count == 0)
+        {
+            return await _supabaseClient
+                .From<Employee>()
+                .Get();
+        }
+
+        var notInFilter = string.Join(",", assignedEmployeeIds);
+
+        return await _supabaseClient
+            .From<Employee>()
+            .Not("employeeId", Constants.Operator.In, notInFilter)
+            .Get();
     }
 }

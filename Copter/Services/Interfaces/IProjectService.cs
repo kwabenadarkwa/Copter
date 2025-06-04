@@ -11,6 +11,7 @@ public interface IProjectService
     Task<Project?> GetProjectByIdAsync(int projectId);
     Task<Project> CreateProjectAsync(Project project);
     Task<ModeledResponse<Employee>> GetProjectEmployeesAsync(int projectId);   
+    Task<ModeledResponse<Employee>> GetNotProjectEmployeesAsync(int projectId);   
     Task<Project> UpdateProjectAsync(Project project);
     Task<bool> DeleteProjectAsync(int projectId);
     Task<ModeledResponse<Project>> GetProjectsByStatusAsync(ProjectStatusEnum.ProjectStatus status);

@@ -56,6 +56,7 @@ namespace Copter.Views.Popups
                 {
                     _errorMessageText.Text = $"Error initializing view: {ex.Message}";
                     _errorMessageText.IsVisible = true;
+                // Make the error visible to the user
                 }
             }
         }

@@ -1,0 +1,66 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="300"
+        Width="400" Height="300"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        x:Class="Copter.Views.Popups.AddEmployeeToProjectView"
+        Title="Add Employee to Project"
+        Background="White">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <TextBlock Grid.Row="0"
+                   Text="Add Employee"
+                   FontFamily="{DynamicResource JetBrainsMonoBold}"
+                   FontSize="24"
+                   HorizontalAlignment="Center"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,20" />
+
+        <!-- Form -->
+        <StackPanel Grid.Row="1" Spacing="15">
+            <!-- Employee Dropdown -->
+            <StackPanel>
+                <TextBlock Text="Select Employee"
+                           FontSize="14"
+                           FontWeight="Medium"
+                           Margin="0,0,0,5" />
+                <ComboBox x:Name="EmployeeComboBox"
+                          HorizontalAlignment="Stretch"
+                          Height="40"
+                          FontSize="14" 
+                          PlaceholderText="Select an employee" />
+            </StackPanel>
+
+            <!-- Error Message -->
+            <TextBlock x:Name="ErrorMessageText"
+                       Foreground="Red"
+                       IsVisible="False"
+                       TextWrapping="Wrap"
+                       Margin="0,10,0,0" />
+        </StackPanel>
+
+        <!-- Add Button -->
+        <Button x:Name="AddButton"
+                Grid.Row="2"
+                Content="Add Employee"
+                HorizontalAlignment="Stretch"
+                Height="45"
+                Background="#fa8029"
+                Foreground="White"
+                FontSize="16"
+                FontWeight="SemiBold"
+                HorizontalContentAlignment="Center"
+                VerticalContentAlignment="Center"
+                Margin="0,20,0,0" />
+    </Grid>
+</Window>
