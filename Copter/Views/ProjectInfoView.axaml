@@ -34,6 +34,7 @@
                     Foreground="{DynamicResource SecondaryColor}"
                     Background="Transparent"
                     FontFamily="{DynamicResource JetBrainsMonoRegular}"
+                    Name="AddEmployeeButton"
                     BorderThickness="0"
                     Padding="10,5"
                     Cursor="Hand" />

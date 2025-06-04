@@ -97,6 +97,7 @@ public class ProjectService : IProjectService
         return response.Models.Count;
     }
 
+
     public async Task<ModeledResponse<Employee>> GetNotProjectEmployeesAsync(int projectId)
     {
         var projectEmployees = await _supabaseClient
@@ -110,14 +111,15 @@ public class ProjectService : IProjectService
         {
             return await _supabaseClient
                 .From<Employee>()
+                .Not("roleId", Constants.Operator.In, new List<int> { 1, 2 })
                 .Get();
         }
 
-        var notInFilter = string.Join(",", assignedEmployeeIds);
-
-        return await _supabaseClient
+        var query = _supabaseClient
             .From<Employee>()
-            .Not("employeeId", Constants.Operator.In, notInFilter)
-            .Get();
+            .Not("employeeId", Constants.Operator.In, assignedEmployeeIds)
+            .Not("roleId", Constants.Operator.In, new List<int> { 1, 2 });
+
+        return await query.Get();
     }
 }
