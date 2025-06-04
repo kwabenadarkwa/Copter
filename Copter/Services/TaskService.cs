@@ -31,11 +31,11 @@ public class TaskService : ITaskService
             .Filter("projectId", Constants.Operator.Equals, projectId)
             .Get();
 
-        Console.WriteLine($"Found {tasks.Models.Count} tasks for project {projectId}:");
+        /*Console.WriteLine($"Found {tasks.Models.Count} tasks for project {projectId}:");
         foreach (var task in tasks.Models)
         {
             Console.WriteLine($"Task ID: {task.TaskId}, Title: {task.Title}, Status ID: {task.StatusId}");
-        }
+        }*/
 
 
         return tasks;

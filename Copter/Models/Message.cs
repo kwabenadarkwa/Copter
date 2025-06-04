@@ -11,6 +11,8 @@ using System.ComponentModel.DataAnnotations.Schema;
 [Table("Message")]
 public class Message : BaseModel
 {
+    private static readonly int? UnassignedEmployeeId = 0;
+
     [PrimaryKey("messageId")]
     [JsonProperty("messageId")]
     [Key]
@@ -32,6 +34,11 @@ public class Message : BaseModel
     [Column("taskId")]
     [JsonProperty("taskId")]
     public int TaskId { get; set; }
+
+    [Column("employeeId")]
+    [JsonProperty("employeeId")]
+    public int? EmployeeId { get; set; } = UnassignedEmployeeId;
+
 
     [JsonIgnore] public Task? Task { get; set; }
 }

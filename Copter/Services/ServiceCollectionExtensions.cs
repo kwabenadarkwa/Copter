@@ -14,15 +14,16 @@ public static class ServiceCollectionExtensions
     {
         var supabaseSettings = configuration.GetSection("Supabase");
         services.Configure<SupabaseSettings>(supabaseSettings);
-        
+
         services.AddSingleton<ISupabaseService, SupabaseService>();
         services.AddSingleton<IValidationService, ValidationService>();
         services.AddSingleton<IAuthService, AuthService>();
-        
+
         services.AddScoped<ITaskService, TaskService>();
         services.AddScoped<IProjectService, ProjectService>();
         services.AddScoped<IEmployeeService, EmployeeService>();
         services.AddScoped<IProjectEmployeeService, ProjectEmployeeService>();
+        services.AddScoped<IMessageService, MessageService>();
 
         return services;
     }
