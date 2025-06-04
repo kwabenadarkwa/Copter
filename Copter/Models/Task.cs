@@ -12,6 +12,8 @@ using System.ComponentModel.DataAnnotations.Schema;
 [Table("Task")]
 public class Task : BaseModel
 {
+    private static readonly int? UnassignedEmployeeId = 0;
+
     [PrimaryKey("taskId")]
     [JsonProperty("taskId")]
     [Key]
@@ -50,11 +52,12 @@ public class Task : BaseModel
 
     [Column("employeeId")]
     [JsonProperty("employeeId")]
-    public int EmployeeId { get; set; }
+    public int? EmployeeId { get; set; } = UnassignedEmployeeId;
 
     [JsonIgnore] public TaskStatus? Status { get; set; }
 
     [JsonIgnore] public Project? Project { get; set; }
+    [JsonIgnore] public Employee? Employee { get; set; }
 
     [JsonIgnore] public ICollection<Message> Messages { get; set; } = new List<Message>();
 }

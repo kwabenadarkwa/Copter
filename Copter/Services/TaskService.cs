@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 using Copter.Services.Interfaces;
 using Supabase.Postgrest;
@@ -25,9 +26,19 @@ public class TaskService : ITaskService
 
     public async Task<ModeledResponse<Models.Task>> GetTasksByProjectIdAsync(int projectId)
     {
-        return await _supabaseClient.From<Models.Task>()
+        Console.WriteLine($"Getting tasks for project {projectId}...");
+        var tasks = await _supabaseClient.From<Models.Task>()
             .Filter("projectId", Constants.Operator.Equals, projectId)
             .Get();
+
+        Console.WriteLine($"Found {tasks.Models.Count} tasks for project {projectId}:");
+        foreach (var task in tasks.Models)
+        {
+            Console.WriteLine($"Task ID: {task.TaskId}, Title: {task.Title}, Status ID: {task.StatusId}");
+        }
+
+
+        return tasks;
     }
 
     public async Task<Models.Task?> CreateTaskAsync(Models.Task task)

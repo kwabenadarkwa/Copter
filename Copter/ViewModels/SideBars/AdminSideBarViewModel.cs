@@ -67,7 +67,6 @@ public class AdminSideBarViewModel : ViewModelBase
 
             _ = projectInfoViewModel.LoadProjectAsync(project);
 
-            // Navigate to the project info view
             screen1.Router.Navigate.Execute(projectInfoViewModel);
         });
 

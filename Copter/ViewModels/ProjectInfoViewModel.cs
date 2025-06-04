@@ -52,9 +52,16 @@ public class ProjectInfoViewModel : ViewModelBase, IRoutableViewModel
         InProgressTasks.Clear();
         CompletedTasks.Clear();
 
+
         var tasksResponse = await _taskService.GetTasksByProjectIdAsync(project.ProjectId);
 
-        if (tasksResponse?.Models == null) return;
+        if (tasksResponse?.Models == null)
+        {
+            HasNotStartedTasks = false;
+            HasInProgressTasks = false;
+            HasCompletedTasks = false;
+            return;
+        }
 
         var tasks = tasksResponse.Models;
 
@@ -65,19 +72,28 @@ public class ProjectInfoViewModel : ViewModelBase, IRoutableViewModel
 
         foreach (var task in tasks)
         {
-            var taskVm = await CreateTaskViewModelAsync(task);
-
-            switch (task.StatusId)
+            try
             {
-                case NotStartedStatusId:
-                    NotStartedTasks.Add(taskVm);
-                    break;
-                case InProgressStatusId:
-                    InProgressTasks.Add(taskVm);
-                    break;
-                case CompletedStatusId:
-                    CompletedTasks.Add(taskVm);
-                    break;
+                var taskVm = await CreateTaskViewModelAsync(task);
+
+                switch (task.StatusId)
+                {
+                    case NotStartedStatusId:
+                        NotStartedTasks.Add(taskVm);
+                        break;
+                    case InProgressStatusId:
+                        InProgressTasks.Add(taskVm);
+                        break;
+                    case CompletedStatusId:
+                        CompletedTasks.Add(taskVm);
+                        break;
+                    default:
+                        break;
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error processing task {task.TaskId}: {ex.Message}");
             }
         }
 
@@ -88,18 +104,74 @@ public class ProjectInfoViewModel : ViewModelBase, IRoutableViewModel
 
     private async Task<TaskViewModel> CreateTaskViewModelAsync(Models.Task task)
     {
-        var employee = await _employeeService.GetEmployeeByIdAsync(task.EmployeeId);
+        Console.WriteLine($"Creating task view model for task {task.TaskId}");
+        Console.WriteLine($"Task title: {task.EmployeeId}");
+        Console.WriteLine($"Task description: {task.Description}");
 
-        return new TaskViewModel
+        if (task.EmployeeId is <= 0 or null)
         {
-            TaskId = task.TaskId,
-            Title = task.Title,
-            Description = task.Description ?? "No description",
-            StatusId = task.StatusId,
-            EmployeeName = employee != null ? $"{employee.FirstName} {employee.LastName}" : "Unassigned",
-            EmployeeImageUrl = employee?.ImageUrl ?? string.Empty,
-            EmployeeInitials = employee != null ? $"{employee.FirstName[0]}{employee.LastName[0]}" : "UA"
-        };
+            return new TaskViewModel
+            {
+                TaskId = task.TaskId,
+                Title = task.Title,
+                Description =
+                    string.IsNullOrEmpty(task.Description) ? "No description" : task.Description,
+                StatusId = task.StatusId,
+                EmployeeName = "Unassigned",
+                EmployeeImageUrl = string.Empty,
+                EmployeeInitials = "UA"
+            };
+        }
+
+        try
+        {
+            var employee = await _employeeService.GetEmployeeByIdAsync(task.EmployeeId!.Value);
+
+            if (employee == null)
+            {
+                Console.WriteLine($"Employee with ID {task.EmployeeId} not found for task {task.TaskId}");
+                return new TaskViewModel
+                {
+                    TaskId = task.TaskId,
+                    Title = task.Title,
+                    Description =
+                        string.IsNullOrEmpty(task.Description) ? "No description" : task.Description,
+                    StatusId = task.StatusId,
+                    EmployeeName = "Unassigned",
+                    EmployeeImageUrl = string.Empty,
+                    EmployeeInitials = "UA"
+                };
+            }
+
+            return new TaskViewModel
+            {
+                TaskId = task.TaskId,
+                Title = task.Title,
+                Description =
+                    string.IsNullOrEmpty(task.Description) ? "No description" : task.Description,
+                StatusId = task.StatusId,
+                EmployeeName = $"{employee.FirstName} {employee.LastName}",
+                EmployeeImageUrl = employee.ImageUrl ?? string.Empty,
+                EmployeeInitials = string.IsNullOrEmpty(employee.FirstName) || string.IsNullOrEmpty(employee.LastName)
+                    ? "UA"
+                    : $"{employee.FirstName[0]}{employee.LastName[0]}"
+            };
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error fetching employee for task {task.TaskId}: {ex.Message}");
+            return new TaskViewModel
+            {
+                TaskId = task.TaskId,
+                Title = task.Title,
+                Description =
+                    string.IsNullOrEmpty(task.Description) ? "No description" : task.Description,
+                StatusId = task.StatusId,
+                EmployeeName = "Unassigned",
+                EmployeeImageUrl = string.Empty,
+                EmployeeInitials = "UA"
+            };
+        }
     }
 }
 
