@@ -2,6 +2,7 @@ using System;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Windows.Input;
 using Copter.Models;
 using Copter.Services.Interfaces;
 using ReactiveUI;
@@ -14,6 +15,7 @@ public class ProjectInfoViewModel : ViewModelBase, IRoutableViewModel
 {
     private readonly ITaskService _taskService;
     private readonly IEmployeeService _employeeService;
+    private readonly IMessageService _messageService;
 
     public string UrlPathSegment { get; } = Guid.NewGuid().ToString().Substring(0, 5);
     public IScreen HostScreen { get; }
@@ -30,15 +32,29 @@ public class ProjectInfoViewModel : ViewModelBase, IRoutableViewModel
 
     [Reactive] public Project? CurrentProject { get; private set; }
 
+    public ICommand NavigateToTaskCommand { get; }
+
     private const int NotStartedStatusId = 1;
     private const int InProgressStatusId = 2;
     private const int CompletedStatusId = 3;
 
-    public ProjectInfoViewModel(IScreen screen, ITaskService taskService, IEmployeeService employeeService)
+    public ProjectInfoViewModel(IScreen screen, ITaskService taskService, IEmployeeService employeeService, IMessageService messageService)
     {
         HostScreen = screen;
         _taskService = taskService;
         _employeeService = employeeService;
+        _messageService = messageService;
+
+        NavigateToTaskCommand = ReactiveCommand.Create<int>(NavigateToTask);
+    }
+
+    private void NavigateToTask(int taskId)
+    {
+        var taskDetailViewModel = new TaskDetailViewModel(HostScreen, _taskService, _messageService, _employeeService,CurrentProject!);
+        
+        HostScreen.Router.Navigate.Execute(taskDetailViewModel).Subscribe();
+        
+        taskDetailViewModel.LoadTaskAsync(taskId).ConfigureAwait(false);
     }
 
     public async Task LoadProjectAsync(Project? project)
@@ -51,7 +67,6 @@ public class ProjectInfoViewModel : ViewModelBase, IRoutableViewModel
         NotStartedTasks.Clear();
         InProgressTasks.Clear();
         CompletedTasks.Clear();
-
 
         var tasksResponse = await _taskService.GetTasksByProjectIdAsync(project.ProjectId);
 
@@ -67,7 +82,7 @@ public class ProjectInfoViewModel : ViewModelBase, IRoutableViewModel
 
         int totalTasks = tasks.Count;
         int completedTasksCount = tasks.Count(t => t.StatusId == CompletedStatusId);
-
+        
         //TODO: set this to the project anytime it's updated in the database also make it such that the status of the project is updated as soon as one task is started
         
         CompletionPercentage = totalTasks > 0 ? (completedTasksCount * 100) / totalTasks : 0;

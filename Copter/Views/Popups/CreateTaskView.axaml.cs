@@ -136,7 +136,7 @@ namespace Copter.Views.Popups
                 0 => TaskStatusEnum.TaskStatus.NotStarted,
                 1 => TaskStatusEnum.TaskStatus.InProgress,
                 2 => TaskStatusEnum.TaskStatus.Completed,
-                _ => TaskStatusEnum.TaskStatus.NotStarted // Default to Not Started
+                _ => TaskStatusEnum.TaskStatus.NotStarted
             };
         }
 

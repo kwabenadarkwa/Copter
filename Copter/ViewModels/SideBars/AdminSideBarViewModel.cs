@@ -49,6 +49,7 @@ public class AdminSideBarViewModel : ViewModelBase
         _projectService = App.Services.GetService<IProjectService>();
         var taskService = App.Services.GetService<ITaskService>();
         var employeeService = App.Services.GetService<IEmployeeService>();
+        var messageService = App.Services.GetService<IMessageService>();
 
         LoadUserData();
 
@@ -63,7 +64,7 @@ public class AdminSideBarViewModel : ViewModelBase
             var projectInfoViewModel = new ProjectInfoViewModel(
                 screen1,
                 taskService!,
-                employeeService!);
+                employeeService!, messageService!);
 
             _ = projectInfoViewModel.LoadProjectAsync(project);
 
