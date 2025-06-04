@@ -68,6 +68,8 @@ public class ProjectInfoViewModel : ViewModelBase, IRoutableViewModel
         int totalTasks = tasks.Count;
         int completedTasksCount = tasks.Count(t => t.StatusId == CompletedStatusId);
 
+        //TODO: set this to the project anytime it's updated in the database also make it such that the status of the project is updated as soon as one task is started
+        
         CompletionPercentage = totalTasks > 0 ? (completedTasksCount * 100) / totalTasks : 0;
 
         foreach (var task in tasks)

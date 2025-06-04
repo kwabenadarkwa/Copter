@@ -1,0 +1,106 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="450" d:DesignHeight="500"
+        Width="450" Height="500"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        x:Class="Copter.Views.Popups.CreateTaskView"
+        Title="Add Task to Project">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <TextBlock Grid.Row="0"
+                   Text="Add Task"
+                   FontFamily="{DynamicResource JetBrainsMonoBold}"
+                   FontSize="24"
+                   HorizontalAlignment="Center"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,20" />
+
+        <!-- Form -->
+        <StackPanel Grid.Row="1" Spacing="15">
+            <!-- Title Input -->
+            <StackPanel>
+                <TextBlock Text="Title"
+                           FontSize="14"
+                           FontWeight="Medium"
+                           Margin="0,0,0,5" />
+                <TextBox x:Name="TitleTextBox"
+                         Watermark="Title"
+                         Height="40"
+                         FontSize="14" />
+            </StackPanel>
+
+            <!-- Description Input -->
+            <StackPanel>
+                <TextBlock Text="Description"
+                           FontSize="14"
+                           FontWeight="Medium"
+                           Margin="0,0,0,5" />
+                <TextBox x:Name="DescriptionTextBox"
+                         Watermark="Description"
+                         Height="100"
+                         TextWrapping="Wrap"
+                         AcceptsReturn="True"
+                         FontSize="14" />
+            </StackPanel>
+
+            <!-- Status Dropdown -->
+            <StackPanel>
+                <TextBlock Text="Status"
+                           FontSize="14"
+                           FontWeight="Medium"
+                           Margin="0,0,0,5" />
+                <ComboBox x:Name="StatusComboBox"
+                          HorizontalAlignment="Stretch"
+                          Height="40"
+                          FontSize="14">
+                    <ComboBoxItem Content="Not Started" />
+                    <ComboBoxItem Content="In Progress" />
+                    <ComboBoxItem Content="Completed" />
+                </ComboBox>
+            </StackPanel>
+
+            <!-- Assign Employees Dropdown -->
+            <StackPanel>
+                <TextBlock Text="Assign Employee"
+                           FontSize="14"
+                           FontWeight="Medium"
+                           Margin="0,0,0,5" />
+                <ComboBox x:Name="EmployeeComboBox"
+                          HorizontalAlignment="Stretch"
+                          Height="40"
+                          FontSize="14" />
+            </StackPanel>
+
+            <!-- Error Message -->
+            <TextBlock x:Name="ErrorMessageText"
+                       Foreground="Red"
+                       IsVisible="False"
+                       TextWrapping="Wrap"
+                       Margin="0,10,0,0" />
+        </StackPanel>
+
+        <!-- Add Button -->
+        <Button x:Name="AddButton"
+                Grid.Row="2"
+                Content="Add"
+                HorizontalAlignment="Stretch"
+                Height="45"
+                Background="#fa8029"
+                Foreground="White"
+                FontSize="16"
+                FontWeight="SemiBold"
+                HorizontalContentAlignment="Center"
+                VerticalContentAlignment="Center"
+                Margin="0,20,0,0" />
+    </Grid>
+</Window>
