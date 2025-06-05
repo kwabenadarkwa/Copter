@@ -32,6 +32,9 @@ public class TaskDetailViewModel : ViewModelBase, IRoutableViewModel
     [Reactive] public string AssigneeName { get; set; } = "Unassigned";
     [Reactive] public string AssigneeImageUrl { get; set; } = string.Empty;
     [Reactive] public string AssigneeInitials { get; set; } = "UA";
+
+    [Reactive] public int? AssigneeId { get; set; }
+    [Reactive] public string? AssigneeEmail { get; set; }
     [Reactive] public bool HasMessages { get; private set; }
 
     [Reactive] public bool IsNotStartedStatus { get; private set; }
@@ -88,6 +91,7 @@ public class TaskDetailViewModel : ViewModelBase, IRoutableViewModel
             TaskTitle = task.Title;
             TaskDescription = task.Description ?? "No description";
             StatusId = task.StatusId;
+            AssigneeId = task.EmployeeId;
             Console.WriteLine($"Task status is gotten: {task.StatusId}");
 
 
@@ -98,6 +102,7 @@ public class TaskDetailViewModel : ViewModelBase, IRoutableViewModel
                 {
                     AssigneeName = $"{employee.FirstName} {employee.LastName}";
                     AssigneeImageUrl = employee.ImageUrl ?? string.Empty;
+                    AssigneeEmail = employee.Email;
                     AssigneeInitials = string.IsNullOrEmpty(employee.FirstName) ||
                                        string.IsNullOrEmpty(employee.LastName)
                         ? "UA"
@@ -198,6 +203,29 @@ public class TaskDetailViewModel : ViewModelBase, IRoutableViewModel
         {
             await _taskService.UpdateTaskStatusAsync(TaskId, newStatusId);
             StatusId = newStatusId;
+
+            if (newStatusId is InProgressStatusId or CompletedStatusId &&
+                AssigneeId.HasValue && !string.IsNullOrEmpty(AssigneeEmail))
+            {
+                var sendGridService = App.Services.GetRequiredService<ISendGridService>();
+
+                if (newStatusId == InProgressStatusId)
+                {
+                    await sendGridService.SendTaskAssignmentEmailAsync(
+                        AssigneeEmail,
+                        AssigneeName,
+                        TaskTitle,
+                        ProjectName);
+                }
+                else
+                {
+                    await sendGridService.SendTaskCompletionEmailAsync(
+                        AssigneeEmail,
+                        AssigneeName,
+                        TaskTitle,
+                        ProjectName);
+                }
+            }
         }
         catch (Exception ex)
         {
@@ -211,6 +239,17 @@ public class TaskDetailViewModel : ViewModelBase, IRoutableViewModel
         {
             await _taskService.CompleteTaskAsync(TaskId);
             StatusId = CompletedStatusId;
+
+            if (AssigneeId.HasValue && !string.IsNullOrEmpty(AssigneeEmail))
+            {
+                var sendGridService = App.Services.GetRequiredService<ISendGridService>();
+
+                await sendGridService.SendTaskCompletionEmailAsync(
+                    AssigneeEmail,
+                    AssigneeName,
+                    TaskTitle,
+                    ProjectName);
+            }
         }
         catch (Exception ex)
         {
@@ -222,6 +261,18 @@ public class TaskDetailViewModel : ViewModelBase, IRoutableViewModel
     {
         try
         {
+            // Send deletion email notification before deleting the task
+            if (AssigneeId.HasValue && !string.IsNullOrEmpty(AssigneeEmail))
+            {
+                var sendGridService = App.Services.GetRequiredService<ISendGridService>();
+
+                await sendGridService.SendTaskDeletionEmailAsync(
+                    AssigneeEmail,
+                    AssigneeName,
+                    TaskTitle,
+                    ProjectName);
+            }
+
             var success = await _taskService.DeleteTaskAsync(TaskId);
             if (success)
             {

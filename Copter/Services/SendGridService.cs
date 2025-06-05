@@ -27,8 +27,40 @@ public class SendGridService : ISendGridService
             var subject = $"Task Assigned: {taskTitle}";
             var plainTextContent =
                 $"Hello {recipientName},\n\nYou have been assigned to task '{taskTitle}' in project '{projectName}'. The task is now In Progress.\n\nRegards,\nCopter Team";
-            var htmlContent =
-                $"<p>Hello {recipientName},</p><p>You have been assigned to task <strong>'{taskTitle}'</strong> in project <strong>'{projectName}'</strong>. The task is now <em>In Progress</em>.</p><p>Regards,<br>Copter Team</p>";
+
+            var htmlContent = $@"
+            <html>
+            <head>
+                <style>
+                    body {{ font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px; }}
+                    .header {{ background-color: #f39c12; padding: 20px; border-radius: 5px 5px 0 0; text-align: center; color: white; }}
+                    .content {{ background-color: #f9f9f9; padding: 20px; border-radius: 0 0 5px 5px; border: 1px solid #ddd; }}
+                    .footer {{ margin-top: 20px; font-size: 12px; color: #777; text-align: center; }}
+                    .task-info {{ background-color: #fff; padding: 15px; border-left: 4px solid #f39c12; margin: 15px 0; }}
+                    .emoji-large {{ font-size: 24px; margin-right: 10px; }}
+                </style>
+            </head>
+            <body>
+                <div class='header'>
+                    <h2>🚁 New Task Assignment 🚁</h2>
+                </div>
+                <div class='content'>
+                    <p>Hello {recipientName},</p>
+                    <p>You have been assigned to a new task in Copter:</p>
+                    <div class='task-info'>
+                        <p><strong>Task:</strong> {taskTitle}</p>
+                        <p><strong>Project:</strong> {projectName}</p>
+                        <p><strong>Status:</strong> <span style='color: #f39c12; font-weight: bold;'>In Progress</span> ⏳</p>
+                    </div>
+                    <p>Please log in to your Copter dashboard to view details and begin working on this task.</p>
+                    <p>Thank you for your commitment to the project!</p>
+                </div>
+                <div class='footer'>
+                    <p>This is an automated message from the Copter Project Management System. Please do not reply to this email.</p>
+                    <p>© {DateTime.Now.Year} Copter Team</p>
+                </div>
+            </body>
+            </html>";
 
             await SendEmailAsync(toEmail, recipientName, subject, plainTextContent, htmlContent);
         }
@@ -46,14 +78,98 @@ public class SendGridService : ISendGridService
             var subject = $"Task Completed: {taskTitle}";
             var plainTextContent =
                 $"Hello {recipientName},\n\nThe task '{taskTitle}' in project '{projectName}' has been marked as Completed.\n\nRegards,\nCopter Team";
-            var htmlContent =
-                $"<p>Hello {recipientName},</p><p>The task <strong>'{taskTitle}'</strong> in project <strong>'{projectName}'</strong> has been marked as <em>Completed</em>.</p><p>Regards,<br>Copter Team</p>";
+
+            var htmlContent = $@"
+            <html>
+            <head>
+                <style>
+                    body {{ font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px; }}
+                    .header {{ background-color: #27ae60; padding: 20px; border-radius: 5px 5px 0 0; text-align: center; color: white; }}
+                    .content {{ background-color: #f9f9f9; padding: 20px; border-radius: 0 0 5px 5px; border: 1px solid #ddd; }}
+                    .footer {{ margin-top: 20px; font-size: 12px; color: #777; text-align: center; }}
+                    .task-info {{ background-color: #fff; padding: 15px; border-left: 4px solid #27ae60; margin: 15px 0; }}
+                    .emoji-large {{ font-size: 24px; margin-right: 10px; }}
+                    .celebration {{ text-align: center; margin: 20px 0; font-size: 24px; }}
+                </style>
+            </head>
+            <body>
+                <div class='header'>
+                    <h2>🚁 Task Completed 🚁</h2>
+                </div>
+                <div class='content'>
+                    <p>Hello {recipientName},</p>
+                    <p>Great news! The following task has been completed:</p>
+                    <div class='task-info'>
+                        <p><strong>Task:</strong> {taskTitle}</p>
+                        <p><strong>Project:</strong> {projectName}</p>
+                        <p><strong>Status:</strong> <span style='color: #27ae60; font-weight: bold;'>Completed</span> ✅</p>
+                    </div>
+                    <div class='celebration'>
+                        🎉 🎊 🏆 🎯 
+                    </div>
+                    <p>Thank you for your hard work and dedication to the project!</p>
+                </div>
+                <div class='footer'>
+                    <p>This is an automated message from the Copter Project Management System. Please do not reply to this email.</p>
+                    <p>© {DateTime.Now.Year} Copter Team</p>
+                </div>
+            </body>
+            </html>";
 
             await SendEmailAsync(toEmail, recipientName, subject, plainTextContent, htmlContent);
         }
         catch (Exception ex)
         {
             Console.WriteLine($"Error sending completion email: {ex.Message}");
+        }
+    }
+
+    public async Task SendTaskDeletionEmailAsync(string toEmail, string recipientName, string taskTitle,
+        string projectName)
+    {
+        try
+        {
+            var subject = $"Task Deleted: {taskTitle}";
+            var plainTextContent =
+                $"Hello {recipientName},\n\nThe task '{taskTitle}' in project '{projectName}' has been deleted.\n\nRegards,\nCopter Team";
+
+            var htmlContent = $@"
+            <html>
+            <head>
+                <style>
+                    body {{ font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px; }}
+                    .header {{ background-color: #e74c3c; padding: 20px; border-radius: 5px 5px 0 0; text-align: center; color: white; }}
+                    .content {{ background-color: #f9f9f9; padding: 20px; border-radius: 0 0 5px 5px; border: 1px solid #ddd; }}
+                    .footer {{ margin-top: 20px; font-size: 12px; color: #777; text-align: center; }}
+                    .task-info {{ background-color: #fff; padding: 15px; border-left: 4px solid #e74c3c; margin: 15px 0; }}
+                    .emoji-large {{ font-size: 24px; margin-right: 10px; }}
+                </style>
+            </head>
+            <body>
+                <div class='header'>
+                    <h2>🚁 Task Deleted 🚁</h2>
+                </div>
+                <div class='content'>
+                    <p>Hello {recipientName},</p>
+                    <p>This is a notification that the following task has been deleted:</p>
+                    <div class='task-info'>
+                        <p><strong>Task:</strong> {taskTitle}</p>
+                        <p><strong>Project:</strong> {projectName}</p>
+                    </div>
+                    <p>If you believe this was done in error, please contact your project manager.</p>
+                </div>
+                <div class='footer'>
+                    <p>This is an automated message from the Copter Project Management System. Please do not reply to this email.</p>
+                    <p>© {DateTime.Now.Year} Copter Team</p>
+                </div>
+            </body>
+            </html>";
+
+            await SendEmailAsync(toEmail, recipientName, subject, plainTextContent, htmlContent);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error sending deletion email: {ex.Message}");
         }
     }
 

@@ -59,6 +59,7 @@ public static class Program
         {
             services.AddSingleton(Configuration);
             services.AddSupabaseServices(Configuration);
+            services.AddSendGridServices(Configuration);
 
             services.AddSingleton<IScreen, MainViewModel>();
 
