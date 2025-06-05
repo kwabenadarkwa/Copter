@@ -172,11 +172,13 @@
                                    Foreground="{DynamicResource TertiaryColor}" />
                     </Border>
 
+
                     <Border Grid.Column="0"
                             Width="40"
                             Height="40"
                             CornerRadius="20"
                             ClipToBounds="True"
+                            Background="{DynamicResource SecondaryColor}"
                             Margin="0,0,10,0"
                             IsVisible="{Binding UserImageUrl, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
                         <Svg Path="{Binding UserImageUrl}"
@@ -203,10 +205,10 @@
                             Command="{Binding LogoutCommand}"
                             Background="{StaticResource TransparentBrush}"
                             Padding="5"
-                            VerticalAlignment="Center">
-                        <TextBlock Text="Logout"
-                                   Foreground="{DynamicResource SecondaryColor}"
-                                   FontWeight="SemiBold" />
+                            ToolTip.Tip="Logout">
+                        <Svg Path="avares://Copter/Assets/Images/sign_out_bold.svg"
+                             Width="18"
+                             Height="18" />
                     </Button>
                 </Grid>
             </Border>

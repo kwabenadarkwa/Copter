@@ -259,18 +259,30 @@
                                             </Grid.ColumnDefinitions>
 
                                             <!-- User Avatar -->
+                                            <!-- User Avatar -->
                                             <Border Grid.Column="0"
                                                     Width="32"
                                                     Height="32"
                                                     CornerRadius="16"
                                                     Background="{DynamicResource SecondaryColor}"
-                                                    Margin="0,0,10,0">
+                                                    Margin="0,0,10,0"
+                                                    IsVisible="{Binding SenderImageUrl, Converter={x:Static StringConverters.IsNullOrEmpty}}">
                                                 <TextBlock Text="{Binding SenderInitials}"
                                                            HorizontalAlignment="Center"
                                                            VerticalAlignment="Center"
                                                            FontWeight="Bold"
                                                            FontSize="12"
                                                            Foreground="White" />
+                                            </Border>
+                                            <Border Grid.Column="0"
+                                                    Width="32"
+                                                    Height="32"
+                                                    CornerRadius="16"
+                                                    ClipToBounds="True"
+                                                    Margin="0,0,10,0"
+                                                    IsVisible="{Binding SenderImageUrl, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                                                <Svg Path="{Binding SenderImageUrl}"
+                                                     Stretch="Uniform" />
                                             </Border>
 
                                             <!-- Sender Name -->

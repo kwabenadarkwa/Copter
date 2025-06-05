@@ -139,6 +139,7 @@ public class TaskDetailViewModel : ViewModelBase, IRoutableViewModel
             {
                 var sender = "Unknown";
                 var initials = "UN";
+                var imageUrl = string.Empty;
 
                 if (message.EmployeeId is > 0)
                 {
@@ -149,6 +150,7 @@ public class TaskDetailViewModel : ViewModelBase, IRoutableViewModel
                         initials = string.IsNullOrEmpty(employee.FirstName) || string.IsNullOrEmpty(employee.LastName)
                             ? "UN"
                             : $"{employee.FirstName[0]}{employee.LastName[0]}";
+                        imageUrl = employee.ImageUrl ?? string.Empty;
                     }
                 }
 
@@ -158,6 +160,7 @@ public class TaskDetailViewModel : ViewModelBase, IRoutableViewModel
                     Text = message.MessageText,
                     SenderName = sender,
                     SenderInitials = initials,
+                    SenderImageUrl = imageUrl,
                     Timestamp = message.SendDate.ToString("h:mm tt, d MMMM")
                 });
             }
@@ -261,7 +264,6 @@ public class TaskDetailViewModel : ViewModelBase, IRoutableViewModel
     {
         try
         {
-            // Send deletion email notification before deleting the task
             if (AssigneeId.HasValue && !string.IsNullOrEmpty(AssigneeEmail))
             {
                 var sendGridService = App.Services.GetRequiredService<ISendGridService>();
@@ -292,5 +294,6 @@ public class MessageViewModel : ViewModelBase
     public string Text { get; set; } = string.Empty;
     public string SenderName { get; set; } = string.Empty;
     public string SenderInitials { get; set; } = string.Empty;
+    public string SenderImageUrl { get; set; } = string.Empty;
     public string Timestamp { get; set; } = string.Empty;
 }

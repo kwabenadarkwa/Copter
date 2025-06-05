@@ -18,6 +18,7 @@ public class AdminSideBarViewModel : ViewModelBase
 {
     private readonly IAuthService? _authService;
     private readonly IProjectService? _projectService;
+    private readonly IProjectEmployeeService? _projectEmployeeService;
     private Window? _parentWindow;
 
     [Reactive] public string SelectedSection { get; set; } = "Dashboard";
@@ -47,6 +48,7 @@ public class AdminSideBarViewModel : ViewModelBase
         var screen1 = screen;
         _authService = App.Services.GetService<IAuthService>();
         _projectService = App.Services.GetService<IProjectService>();
+        _projectEmployeeService = App.Services.GetService<IProjectEmployeeService>();
         var taskService = App.Services.GetService<ITaskService>();
         var employeeService = App.Services.GetService<IEmployeeService>();
         var messageService = App.Services.GetService<IMessageService>();
@@ -111,7 +113,8 @@ public class AdminSideBarViewModel : ViewModelBase
     {
         if (_parentWindow == null || _projectService == null) return;
 
-        var createProjectDialog = new CreateProjectView(_projectService);
+        var createProjectDialog = new CreateProjectView(_projectService, _authService!, _projectEmployeeService!);
+        ;
         createProjectDialog.ProjectCreated += (sender, project) =>
         {
             // Add the new project to the list if it's in progress

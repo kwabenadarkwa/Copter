@@ -4,7 +4,159 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              xmlns:vm="using:Copter.ViewModels.Dashboards"
+             xmlns:models="clr-namespace:Copter.Models"
              x:DataType="vm:ProjectManagerDashboardViewModel"
              x:Class="Copter.Views.Dashboards.ProjectManagerDashboardView">
-    Welcome to Avalonia Project Manager Dashboard
+
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto" Background="{DynamicResource PrimaryColor}" Margin="20">
+        <!-- Header Row -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,20">
+            <TextBlock Grid.Column="0"
+                       Text="Dashboard"
+                       FontSize="24"
+                       FontFamily="{DynamicResource MontserratRegular}"
+                       FontWeight="SemiBold"
+                       Foreground="#1f2124" />
+        </Grid>
+
+        <!-- Statistics Section -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="0,0,0,20">
+            <TextBlock Grid.Column="0"
+                       Text="Statistics"
+                       FontSize="18"
+                       FontFamily="{DynamicResource JetBrainsMonoBold}"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource SecondaryColor}" />
+        </Grid>
+
+        <!-- Statistics Cards -->
+        <Border Grid.Row="2"
+                BorderBrush="#e0e0e0"
+                BorderThickness="2"
+                CornerRadius="8"
+                Padding="20,50"
+                Margin="0,0,0,20">
+            <Grid ColumnDefinitions="*,*">
+                <!-- Ongoing Projects Stat -->
+                <StackPanel Grid.Column="0" Spacing="5">
+                    <TextBlock Text="{Binding OngoingProjectsCount}"
+                               FontSize="32"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               Foreground="{DynamicResource TertiaryColor}" />
+                    <TextBlock Text="Ongoing Projects"
+                               HorizontalAlignment="Center"
+                               Foreground="{DynamicResource TertiaryColor}" />
+                </StackPanel>
+
+                <!-- Projects Completed Stat -->
+                <StackPanel Grid.Column="1" Spacing="5">
+                    <TextBlock Text="{Binding CompletedProjectsCount}"
+                               FontSize="32"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               Foreground="{DynamicResource TertiaryColor}" />
+                    <TextBlock Text="Completed Projects"
+                               HorizontalAlignment="Center"
+                               Foreground="{DynamicResource TertiaryColor}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Ongoing Projects Section -->
+        <Grid Grid.Row="3">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Section Header -->
+            <TextBlock Grid.Row="0"
+                       Text="Ongoing Projects"
+                       FontSize="18"
+                       FontFamily="{DynamicResource JetBrainsMonoBold}"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource SecondaryColor}"
+                       Margin="0,0,0,20" />
+
+            <!-- Projects Cards -->
+            <Border Grid.Row="1"
+                    BorderBrush="#e0e0e0"
+                    BorderThickness="2"
+                    CornerRadius="8"
+                    MinHeight="200"
+                    Padding="20">
+                <Grid>
+                    <!-- No Projects Message -->
+                    <TextBlock Text="No ongoing projects at the moment"
+                               IsVisible="{Binding HasNoOngoingProjects}"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Foreground="#999999"
+                               FontStyle="Italic" />
+
+                    <!-- Projects List -->
+                    <ItemsControl ItemsSource="{Binding OngoingProjects}"
+                                  IsVisible="{Binding !HasNoOngoingProjects}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="3" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="models:Project">
+                                <Border Margin="10"
+                                        Background="White"
+                                        BorderBrush="#DDDDDD"
+                                        BorderThickness="1"
+                                        CornerRadius="8"
+                                        BoxShadow="0 2 4 0 #20000000">
+                                    <Grid Margin="15" RowDefinitions="Auto,*,Auto">
+                                        <!-- Project Title -->
+                                        <TextBlock Grid.Row="0"
+                                                   Text="{Binding Title}"
+                                                   FontWeight="SemiBold"
+                                                   FontSize="16"
+                                                   Margin="0,0,0,10"
+                                                   TextTrimming="CharacterEllipsis" />
+
+                                        <!-- Project Description -->
+                                        <TextBlock Grid.Row="1"
+                                                   Text="{Binding Description}"
+                                                   TextWrapping="Wrap"
+                                                   Foreground="#555555"
+                                                   Margin="0,0,0,10"
+                                                   MaxLines="3"
+                                                   TextTrimming="CharacterEllipsis" />
+
+                                        <!-- Project Dates -->
+                                        <Grid Grid.Row="2" ColumnDefinitions="*,*">
+                                            <StackPanel Grid.Column="0">
+                                                <TextBlock Text="Start Date"
+                                                           FontSize="12"
+                                                           Foreground="#888888" />
+                                                <TextBlock
+                                                    Text="{Binding StartDate, StringFormat='{}{0:MMM dd, yyyy}'}"
+                                                    FontSize="12"
+                                                    Foreground="#444444" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1">
+                                                <TextBlock Text="Completion Date"
+                                                           FontSize="12"
+                                                           Foreground="#888888" />
+                                                <TextBlock
+                                                    Text="{Binding CompletionDate, StringFormat='{}{0:MMM dd, yyyy}'}"
+                                                    FontSize="12"
+                                                    Foreground="#444444" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
 </UserControl>
