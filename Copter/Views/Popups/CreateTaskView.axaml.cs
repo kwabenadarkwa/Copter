@@ -4,6 +4,7 @@ using Avalonia.Markup.Xaml;
 using Copter.Models;
 using Copter.Services.Enums;
 using Copter.Services.Interfaces;
+using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,6 +16,7 @@ namespace Copter.Views.Popups
     {
         private readonly ITaskService _taskService;
         private readonly IProjectService _projectService;
+        private readonly ISendGridService _sendGridService;
         private readonly TextBox _titleTextBox;
         private readonly TextBox _descriptionTextBox;
         private readonly ComboBox _statusComboBox;
@@ -22,6 +24,7 @@ namespace Copter.Views.Popups
         private readonly Button _addButton;
         private readonly TextBlock _errorMessageText;
         private readonly int _projectId;
+        private readonly string _projectTitle;
         private List<Employee> _projectEmployees = new List<Employee>();
 
         public event EventHandler<Task>? TaskCreated;
@@ -33,6 +36,16 @@ namespace Copter.Views.Popups
             _taskService = taskService;
             _projectService = projectService;
             _projectId = projectId;
+            _projectTitle = projectTitle;
+
+            try
+            {
+                _sendGridService = App.Services.GetRequiredService<ISendGridService>();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error getting SendGridService: {ex.Message}");
+            }
 
             this.Title = $"Add Task to {projectTitle}";
 
@@ -56,7 +69,6 @@ namespace Copter.Views.Popups
                 {
                     _errorMessageText.Text = $"Error initializing view: {ex.Message}";
                     _errorMessageText.IsVisible = true;
-                // Make the error visible to the user
                 }
             }
         }
@@ -153,7 +165,8 @@ namespace Copter.Views.Popups
                     return;
                 }
 
-                int employeeId = _projectEmployees[_employeeComboBox.SelectedIndex].EmployeeId;
+                var selectedEmployee = _projectEmployees[_employeeComboBox.SelectedIndex];
+                int employeeId = selectedEmployee.EmployeeId;
 
                 var task = new Task
                 {
@@ -170,6 +183,9 @@ namespace Copter.Views.Popups
                 if (createdTask != null)
                 {
                     TaskCreated?.Invoke(this, createdTask);
+
+                    await SendTaskCreationEmailAsync(selectedEmployee, createdTask);
+
                     Close();
                 }
                 else
@@ -182,6 +198,43 @@ namespace Copter.Views.Popups
             {
                 _errorMessageText.Text = $"Error creating task: {ex.Message}";
                 _errorMessageText.IsVisible = true;
+            }
+        }
+
+        private async System.Threading.Tasks.Task SendTaskCreationEmailAsync(Employee employee, Task task)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(employee.Email))
+                {
+                    return;
+                }
+
+                string recipientName = $"{employee.FirstName} {employee.LastName}";
+
+                switch ((TaskStatusEnum.TaskStatus)task.StatusId)
+                {
+                    case TaskStatusEnum.TaskStatus.NotStarted:
+                        break;
+                    case TaskStatusEnum.TaskStatus.InProgress:
+                        await _sendGridService.SendTaskAssignmentEmailAsync(
+                            employee.Email,
+                            recipientName,
+                            task.Title,
+                            _projectTitle);
+                        break;
+                    case TaskStatusEnum.TaskStatus.Completed:
+                        await _sendGridService.SendTaskCompletionEmailAsync(
+                            employee.Email,
+                            recipientName,
+                            task.Title,
+                            _projectTitle);
+                        break;
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error sending task creation email: {ex.Message}");
             }
         }
     }
