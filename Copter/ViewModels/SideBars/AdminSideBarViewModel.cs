@@ -64,7 +64,7 @@ public class AdminSideBarViewModel : ViewModelBase
             var projectInfoViewModel = new ProjectInfoViewModel(
                 screen1,
                 taskService!,
-                employeeService!, messageService!);
+                employeeService!, messageService!, _projectService!);
 
             _ = projectInfoViewModel.LoadProjectAsync(project);
 

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using Copter.Models;
+using Copter.Services.Enums;
 using Copter.Services.Interfaces;
 using ReactiveUI;
 using ReactiveUI.Fody.Helpers;
@@ -16,6 +17,7 @@ public class ProjectInfoViewModel : ViewModelBase, IRoutableViewModel
     private readonly ITaskService _taskService;
     private readonly IEmployeeService _employeeService;
     private readonly IMessageService _messageService;
+    private readonly IProjectService _projectService;
 
     public string UrlPathSegment { get; } = Guid.NewGuid().ToString().Substring(0, 5);
     public IScreen HostScreen { get; }
@@ -38,22 +40,25 @@ public class ProjectInfoViewModel : ViewModelBase, IRoutableViewModel
     private const int InProgressStatusId = 2;
     private const int CompletedStatusId = 3;
 
-    public ProjectInfoViewModel(IScreen screen, ITaskService taskService, IEmployeeService employeeService, IMessageService messageService)
+    public ProjectInfoViewModel(IScreen screen, ITaskService taskService, IEmployeeService employeeService,
+        IMessageService messageService, IProjectService projectService)
     {
         HostScreen = screen;
         _taskService = taskService;
         _employeeService = employeeService;
         _messageService = messageService;
+        _projectService = projectService;
 
         NavigateToTaskCommand = ReactiveCommand.Create<int>(NavigateToTask);
     }
 
     private void NavigateToTask(int taskId)
     {
-        var taskDetailViewModel = new TaskDetailViewModel(HostScreen, _taskService, _messageService, _employeeService,CurrentProject!);
-        
+        var taskDetailViewModel =
+            new TaskDetailViewModel(HostScreen, _taskService, _messageService, _employeeService, CurrentProject!);
+
         HostScreen.Router.Navigate.Execute(taskDetailViewModel).Subscribe();
-        
+
         taskDetailViewModel.LoadTaskAsync(taskId).ConfigureAwait(false);
     }
 
@@ -82,10 +87,11 @@ public class ProjectInfoViewModel : ViewModelBase, IRoutableViewModel
 
         int totalTasks = tasks.Count;
         int completedTasksCount = tasks.Count(t => t.StatusId == CompletedStatusId);
-        
-        //TODO: set this to the project anytime it's updated in the database also make it such that the status of the project is updated as soon as one task is started
-        
+        int inProgressTasksCount = tasks.Count(t => t.StatusId == InProgressStatusId);
+
         CompletionPercentage = totalTasks > 0 ? (completedTasksCount * 100) / totalTasks : 0;
+
+        await UpdateProjectStatusAndCompletionRate(project, totalTasks, completedTasksCount, inProgressTasksCount);
 
         foreach (var task in tasks)
         {
@@ -119,12 +125,79 @@ public class ProjectInfoViewModel : ViewModelBase, IRoutableViewModel
         HasCompletedTasks = CompletedTasks.Count > 0;
     }
 
+    private async Task UpdateProjectStatusAndCompletionRate(Project project, int totalTasks, int completedTasksCount,
+        int inProgressTasksCount)
+    {
+        if (project == null) return;
+
+        var updatedProject = new Project
+        {
+            ProjectId = project.ProjectId,
+            Title = project.Title,
+            Description = project.Description,
+            StartDate = project.StartDate,
+            CompletionDate = project.CompletionDate,
+            StatusId = project.StatusId,
+            PercentageComplete = CompletionPercentage
+        };
+
+        if (totalTasks > 0)
+        {
+            if (completedTasksCount == totalTasks)
+            {
+                updatedProject.StatusId = (int)ProjectStatusEnum.ProjectStatus.Completed;
+
+                if (project.StatusId != (int)ProjectStatusEnum.ProjectStatus.Completed)
+                {
+                    updatedProject.CompletionDate = DateTime.Now;
+                }
+            }
+            else if (inProgressTasksCount > 0 || completedTasksCount > 0)
+            {
+                updatedProject.StatusId = (int)ProjectStatusEnum.ProjectStatus.InProgress;
+
+                if (project.StatusId == (int)ProjectStatusEnum.ProjectStatus.NotStarted && project.StartDate == null)
+                {
+                    updatedProject.StartDate = DateTime.Now;
+                }
+
+                if (project.StatusId == (int)ProjectStatusEnum.ProjectStatus.Completed)
+                {
+                    updatedProject.CompletionDate = null;
+                }
+            }
+            else
+            {
+                updatedProject.StatusId = (int)ProjectStatusEnum.ProjectStatus.NotStarted;
+                if (project.StatusId != (int)ProjectStatusEnum.ProjectStatus.NotStarted)
+                {
+                    updatedProject.StartDate = null;
+                    updatedProject.CompletionDate = null;
+                }
+            }
+        }
+
+        // Only update if there are changes
+        if (updatedProject.StatusId != project.StatusId ||
+            updatedProject.PercentageComplete != project.PercentageComplete ||
+            updatedProject.StartDate != project.StartDate ||
+            updatedProject.CompletionDate != project.CompletionDate)
+        {
+            try
+            {
+                await _projectService.UpdateProjectAsync(updatedProject);
+
+                CurrentProject = updatedProject;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error updating project status: {ex.Message}");
+            }
+        }
+    }
+
     private async Task<TaskViewModel> CreateTaskViewModelAsync(Models.Task task)
     {
-        Console.WriteLine($"Creating task view model for task {task.TaskId}");
-        Console.WriteLine($"Task title: {task.EmployeeId}");
-        Console.WriteLine($"Task description: {task.Description}");
-
         if (task.EmployeeId is <= 0 or null)
         {
             return new TaskViewModel

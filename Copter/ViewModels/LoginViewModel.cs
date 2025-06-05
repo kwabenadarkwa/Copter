@@ -51,9 +51,8 @@ public class LoginViewModel : ViewModelBase, IRoutableViewModel
             {
                 var authService = App.Services.GetRequiredService<IAuthService>();
                 await authService.SetCurrentEmployeeAsync(employee);
-                
+
                 await HostScreen.Router.Navigate.Execute(new AppContainerViewModel(HostScreen, employee.RoleId));
-                // await HostScreen.Router.Navigate.Execute(new DashboardViewModel(HostScreen));
                 Message = "Login successful!";
             }
             else
@@ -65,36 +64,6 @@ public class LoginViewModel : ViewModelBase, IRoutableViewModel
         {
             Message = "Login failed";
             Console.WriteLine(ex.Message);
-        }
-    }
-
-    private async void RouteBasedOnRoleId(int roleId)
-    {
-        try
-        {
-            switch ((EmployeeRole)roleId)
-            {
-                case EmployeeRole.Admin:
-                    Console.WriteLine("Routing to Admin");
-                    await HostScreen.Router.Navigate.Execute(new AdminDashboardViewModel(HostScreen));
-                    break;
-                case EmployeeRole.ProjectManager:
-                    Console.WriteLine("Project Manager");
-                    await HostScreen.Router.Navigate.Execute(new ProjectManagerDashboardViewModel(HostScreen));
-                    break;
-                case EmployeeRole.Employee:
-                    Console.WriteLine("Employee");
-                    await HostScreen.Router.Navigate.Execute(new EmployeeDashboardViewModel(HostScreen));
-                    break;
-                default:
-                    await HostScreen.Router.Navigate.Execute(new EmployeeDashboardViewModel(HostScreen));
-                    break;
-            }
-        }
-        catch (Exception e)
-        {
-            //TODO: handle exception
-            throw;
         }
     }
 }
