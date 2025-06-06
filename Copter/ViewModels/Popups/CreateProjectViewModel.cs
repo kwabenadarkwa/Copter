@@ -6,7 +6,6 @@ using Copter.Services.Enums;
 using Copter.Services.Interfaces;
 using ReactiveUI;
 using ReactiveUI.Fody.Helpers;
-using System.Threading.Tasks;
 using Task = System.Threading.Tasks.Task;
 
 namespace Copter.ViewModels.Popups
@@ -100,7 +99,6 @@ namespace Copter.ViewModels.Popups
                 Message = "Project created successfully!";
                 ProjectCreated?.Invoke(this, createdProject);
 
-                // Close the dialog after a short delay
                 await Task.Delay(1500);
                 CloseRequested?.Invoke(this, EventArgs.Empty);
             }

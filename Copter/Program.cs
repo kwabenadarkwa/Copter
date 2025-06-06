@@ -67,7 +67,6 @@ public static class Program
             //TODO: should probably abstract this out to some function 
             // Register view-viewmodel associations
             Splat.Locator.CurrentMutable.Register(() => new LoginView(), typeof(IViewFor<LoginViewModel>));
-            Splat.Locator.CurrentMutable.Register(() => new DashboardView(), typeof(IViewFor<DashboardViewModel>));
             Splat.Locator.CurrentMutable.Register(() => new SettingsView(), typeof(IViewFor<SettingsViewModel>));
             Splat.Locator.CurrentMutable.Register(() => new ProjectInfoView(), typeof(IViewFor<ProjectInfoViewModel>));
 
@@ -90,7 +89,7 @@ public static class Program
                 typeof(IViewFor<EmployeeDashboardViewModel>));
             Splat.Locator.CurrentMutable.Register(() => new ProjectManagerDashboardView(),
                 typeof(IViewFor<ProjectManagerDashboardViewModel>));
-            
+
             Splat.Locator.CurrentMutable.Register(() => new TaskDetailView(),
                 typeof(IViewFor<TaskDetailViewModel>));
 

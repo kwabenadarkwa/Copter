@@ -5,9 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using System.Reactive;
 using System.Reactive.Linq;
 using Copter.Services.Interfaces;
-using Copter.ViewModels.Dashboards;
 using ReactiveUI;
-using static Copter.Services.Enums.EmployeeRoleEnum;
 
 namespace Copter.ViewModels;
 

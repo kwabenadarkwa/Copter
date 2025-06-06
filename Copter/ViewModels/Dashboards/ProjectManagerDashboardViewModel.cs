@@ -42,7 +42,6 @@ namespace Copter.ViewModels.Dashboards
 
             try
             {
-                // Get all projects where the current user is assigned as a project manager
                 var employeeProjects = await _projectEmployeeService.GetEmployeeProjectsByIdAsync(currentEmployeeId);
                 var managedProjects = new ObservableCollection<Project>();
                 var completedManagedProjects = new ObservableCollection<Project>();
@@ -63,7 +62,6 @@ namespace Copter.ViewModels.Dashboards
                     }
                 }
 
-                // Update counts and project lists
                 OngoingProjectsCount = managedProjects.Count;
                 CompletedProjectsCount = completedManagedProjects.Count;
                 OngoingProjects = managedProjects;

@@ -34,6 +34,8 @@ namespace Copter.ViewModels
         [Reactive] public string? Message { get; set; }
         [Reactive] public bool HasMessage { get; set; }
         [Reactive] public bool IsSuccess { get; set; }
+
+        [Reactive] public bool IsAdmin { get; private set; }
         [Reactive] public IBrush MessageColor { get; set; } = new SolidColorBrush(Colors.Black);
 
         public ReactiveCommand<Unit, Unit> UpdateProfileCommand { get; }
@@ -50,18 +52,16 @@ namespace Copter.ViewModels
             _employeeService = App.Services.GetRequiredService<IEmployeeService>();
             _validationService = App.Services.GetRequiredService<IValidationService>();
 
+            IsAdmin = _authService.CurrentEmployee?.RoleId == 1;
 
-            // Initialize clear commands
             ClearFirstNameCommand = ReactiveCommand.Create(() => FirstName = string.Empty);
             ClearLastNameCommand = ReactiveCommand.Create(() => LastName = string.Empty);
             ClearEmailCommand = ReactiveCommand.Create(() => Email = string.Empty);
             ClearPasswordCommand = ReactiveCommand.Create(() => Password = string.Empty);
             ClearPhoneNumberCommand = ReactiveCommand.Create(() => PhoneNumber = string.Empty);
 
-            // Initialize update command
             UpdateProfileCommand = ReactiveCommand.CreateFromTask(UpdateProfileAsync);
 
-            // Message visibility and color handling
             this.WhenAnyValue(x => x.Message)
                 .ObserveOn(RxApp.MainThreadScheduler)
                 .Subscribe(message =>

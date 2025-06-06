@@ -37,7 +37,8 @@
                     Name="AddEmployeeButton"
                     BorderThickness="0"
                     Padding="10,5"
-                    Cursor="Hand" />
+                    Cursor="Hand"
+                    IsVisible="{Binding CanAddEmployees}" />
         </Grid>
 
         <!-- Middle Section with Completion Indicator -->
@@ -62,7 +63,7 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
-            <!-- Tasks Button (styled like Create Employee) -->
+            <!-- Tasks Header -->
             <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,10">
                 <TextBlock Grid.Column="0"
                            Text="Tasks"
@@ -79,7 +80,8 @@
                         FontFamily="{DynamicResource JetBrainsMonoRegular}"
                         BorderThickness="0"
                         Padding="10,5"
-                        Cursor="Hand" />
+                        Cursor="Hand"
+                        IsVisible="{Binding CanCreateTasks}" />
             </Grid>
 
             <!-- Task Columns -->

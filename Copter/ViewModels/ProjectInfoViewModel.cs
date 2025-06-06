@@ -18,6 +18,7 @@ public class ProjectInfoViewModel : ViewModelBase, IRoutableViewModel
     private readonly IEmployeeService _employeeService;
     private readonly IMessageService _messageService;
     private readonly IProjectService _projectService;
+    private readonly IAuthService _authService;
 
     public string UrlPathSegment { get; } = Guid.NewGuid().ToString().Substring(0, 5);
     public IScreen HostScreen { get; }
@@ -34,6 +35,9 @@ public class ProjectInfoViewModel : ViewModelBase, IRoutableViewModel
 
     [Reactive] public Project? CurrentProject { get; private set; }
 
+    [Reactive] public bool CanCreateTasks { get; private set; }
+    [Reactive] public bool CanAddEmployees { get; private set; }
+
     public ICommand NavigateToTaskCommand { get; }
 
     private const int NotStartedStatusId = 1;
@@ -41,13 +45,14 @@ public class ProjectInfoViewModel : ViewModelBase, IRoutableViewModel
     private const int CompletedStatusId = 3;
 
     public ProjectInfoViewModel(IScreen screen, ITaskService taskService, IEmployeeService employeeService,
-        IMessageService messageService, IProjectService projectService)
+        IMessageService messageService, IProjectService projectService, IAuthService authService)
     {
         HostScreen = screen;
         _taskService = taskService;
         _employeeService = employeeService;
         _messageService = messageService;
         _projectService = projectService;
+        _authService = authService;
 
         NavigateToTaskCommand = ReactiveCommand.Create<int>(NavigateToTask);
     }
@@ -55,7 +60,8 @@ public class ProjectInfoViewModel : ViewModelBase, IRoutableViewModel
     private void NavigateToTask(int taskId)
     {
         var taskDetailViewModel =
-            new TaskDetailViewModel(HostScreen, _taskService, _messageService, _employeeService, CurrentProject!);
+            new TaskDetailViewModel(HostScreen, _taskService, _messageService, _employeeService, CurrentProject!,
+                _authService);
 
         HostScreen.Router.Navigate.Execute(taskDetailViewModel).Subscribe();
 
@@ -74,6 +80,13 @@ public class ProjectInfoViewModel : ViewModelBase, IRoutableViewModel
         CompletedTasks.Clear();
 
         var tasksResponse = await _taskService.GetTasksByProjectIdAsync(project.ProjectId);
+
+
+        if (_authService.CurrentEmployee != null)
+        {
+            CanCreateTasks = _authService.CurrentEmployee.RoleId < 3;
+            CanAddEmployees = _authService.CurrentEmployee.RoleId < 3;
+        }
 
         if (tasksResponse?.Models == null)
         {

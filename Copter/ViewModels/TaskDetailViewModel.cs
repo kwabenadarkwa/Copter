@@ -17,6 +17,7 @@ public class TaskDetailViewModel : ViewModelBase, IRoutableViewModel
     private readonly ITaskService _taskService;
     private readonly IMessageService _messageService;
     private readonly IEmployeeService _employeeService;
+    private readonly IAuthService _authService;
 
     public string UrlPathSegment { get; } = Guid.NewGuid().ToString().Substring(0, 5);
     public IScreen HostScreen { get; }
@@ -40,6 +41,7 @@ public class TaskDetailViewModel : ViewModelBase, IRoutableViewModel
     [Reactive] public bool IsNotStartedStatus { get; private set; }
     [Reactive] public bool IsInProgressStatus { get; private set; }
     [Reactive] public bool IsCompletedStatus { get; private set; }
+    [Reactive] public bool CanChangeTaskStatus { get; private set; }
 
     public ICommand SendMessageCommand { get; }
     public ICommand ChangeStatusCommand { get; }
@@ -51,15 +53,21 @@ public class TaskDetailViewModel : ViewModelBase, IRoutableViewModel
     private const int CompletedStatusId = 3;
 
     public TaskDetailViewModel(IScreen screen, ITaskService taskService, IMessageService messageService,
-        IEmployeeService employeeService, Project project)
+        IEmployeeService employeeService, Project project, IAuthService authService)
     {
         HostScreen = screen;
         _taskService = taskService;
         _messageService = messageService;
         _employeeService = employeeService;
+        _authService = authService;
 
         SendMessageCommand = ReactiveCommand.CreateFromTask(SendMessageAsync);
-        ChangeStatusCommand = ReactiveCommand.CreateFromTask<int>(ChangeStatusAsync);
+        ChangeStatusCommand = ReactiveCommand.CreateFromTask<int>(async (statusId) =>
+        {
+            if (!CanChangeTaskStatus)
+                return;
+            await ChangeStatusAsync(statusId);
+        });
         CompleteTaskCommand = ReactiveCommand.CreateFromTask(CompleteTaskAsync);
         DeleteTaskCommand = ReactiveCommand.CreateFromTask(DeleteTaskAsync);
         ProjectName = project.Title;
@@ -108,6 +116,15 @@ public class TaskDetailViewModel : ViewModelBase, IRoutableViewModel
                         ? "UA"
                         : $"{employee.FirstName[0]}{employee.LastName[0]}";
                 }
+            }
+
+            if (_authService.CurrentEmployee != null)
+            {
+                bool isAdmin = _authService.CurrentEmployee.RoleId == 1;
+                bool isProjectManager = _authService.CurrentEmployee.RoleId == 2;
+                bool isAssignedToTask = task.EmployeeId == _authService.CurrentEmployee.EmployeeId;
+
+                CanChangeTaskStatus = isAdmin || isProjectManager || isAssignedToTask;
             }
 
             await LoadMessagesAsync();

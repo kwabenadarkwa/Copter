@@ -66,7 +66,7 @@ public class AdminSideBarViewModel : ViewModelBase
             var projectInfoViewModel = new ProjectInfoViewModel(
                 screen1,
                 taskService!,
-                employeeService!, messageService!, _projectService!);
+                employeeService!, messageService!, _projectService!, _authService!);
 
             _ = projectInfoViewModel.LoadProjectAsync(project);
 
@@ -117,7 +117,6 @@ public class AdminSideBarViewModel : ViewModelBase
         ;
         createProjectDialog.ProjectCreated += (sender, project) =>
         {
-            // Add the new project to the list if it's in progress
             if (project.StatusId == (int)ProjectStatusEnum.ProjectStatus.InProgress)
             {
                 OngoingProjects.Add(project);

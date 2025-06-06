@@ -3,7 +3,6 @@ using System.Collections.ObjectModel;
 using System.Reactive;
 using Avalonia.Controls;
 using Copter.Models;
-using Copter.Services.Enums;
 using Copter.Services.Interfaces;
 using Copter.ViewModels.Dashboards;
 using Copter.Views.Popups;
@@ -54,7 +53,6 @@ namespace Copter.ViewModels.SideBars
             var employeeService = App.Services.GetRequiredService<IEmployeeService>();
             var messageService = App.Services.GetRequiredService<IMessageService>();
 
-            // Add this property changed subscription for the selected section
             this.WhenAnyValue(x => x.SelectedSection)
                 .Subscribe(_ =>
                 {
@@ -86,7 +84,7 @@ namespace Copter.ViewModels.SideBars
                     taskService,
                     employeeService,
                     messageService,
-                    _projectService);
+                    _projectService, _authService);
 
                 _ = projectInfoViewModel.LoadProjectAsync(project);
 

@@ -2,7 +2,205 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             xmlns:vm="using:Copter.ViewModels.SideBars"
+             mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="550"
+             x:DataType="vm:EmployeeSideBarViewModel"
              x:Class="Copter.Views.SideBars.EmployeeSideBarView">
-    Welcome to Avalonia!
+
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="TransparentBrush" Color="Transparent" />
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <Style Selector="Border.menuItem[Tag=true]">
+            <Setter Property="BorderThickness" Value="4,0,0,0" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SecondaryColor}" />
+        </Style>
+        <Style Selector="Border.menuItem[Tag=false]">
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="BorderBrush" Value="{StaticResource TransparentBrush}" />
+        </Style>
+        <Style Selector="TextBlock.menuText[Tag=true]">
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style Selector="TextBlock.menuText[Tag=false]">
+            <Setter Property="FontWeight" Value="Normal" />
+        </Style>
+    </UserControl.Styles>
+
+    <Border CornerRadius="10" ClipToBounds="True" Margin="8">
+        <Grid Background="{DynamicResource TertiaryColor}" Width="300">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Main Menu Items -->
+            <StackPanel Grid.Row="0">
+                <!-- Title -->
+                <StackPanel Orientation="Horizontal" Margin="20,20,20,40">
+                    <Svg Path="avares://Copter/Assets/Images/app_logo.svg"
+                         Width="24"
+                         Height="24"
+                         Margin="0,0,10,0" />
+                    <TextBlock Text="Copter"
+                               FontSize="24"
+                               FontWeight="Bold"
+                               FontFamily="{DynamicResource MontserratRegular}"
+                               Foreground="{DynamicResource SecondaryColor}" />
+                </StackPanel>
+
+                <!-- Dashboard Button -->
+                <Border Classes="menuItem" Tag="{Binding IsDashboardSelected}">
+                    <Button Command="{Binding NavigateToDashboardCommand}"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Left"
+                            Padding="20,10"
+                            Background="{StaticResource TransparentBrush}">
+                        <StackPanel Orientation="Horizontal">
+                            <Svg Path="avares://Copter/Assets/Images/house_line_bold.svg" />
+                            <TextBlock Text="Dashboard"
+                                       Classes="menuText"
+                                       Tag="{Binding IsDashboardSelected}"
+                                       Foreground="{DynamicResource PrimaryColor}"
+                                       Margin="10" />
+                        </StackPanel>
+                    </Button>
+                </Border>
+
+                <!-- Settings Button -->
+                <Border Classes="menuItem" Tag="{Binding IsSettingsSelected}">
+                    <Button Command="{Binding NavigateToSettingsCommand}"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Left"
+                            Padding="20,10"
+                            Background="{StaticResource TransparentBrush}">
+                        <StackPanel Orientation="Horizontal">
+                            <Svg Path="avares://Copter/Assets/Images/bold_gear_icon.svg" />
+                            <TextBlock Text="Settings"
+                                       Classes="menuText"
+                                       Tag="{Binding IsSettingsSelected}"
+                                       Foreground="{DynamicResource PrimaryColor}"
+                                       Margin="10" />
+                        </StackPanel>
+                    </Button>
+                </Border>
+
+                <!-- Projects Divider -->
+                <Border Height="1"
+                        Background="#EEEEEE"
+                        Margin="20,20" />
+
+                <!-- Projects Section Header -->
+                <Grid Margin="20,0,20,10">
+                    <TextBlock Text="Projects"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource PrimaryColor}" />
+                </Grid>
+
+                <!-- Projects List -->
+                <Border Height="300"
+                        Margin="10,0">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <Grid>
+                            <!-- No Projects Message -->
+                            <TextBlock Text="No assigned projects"
+                                       IsVisible="{Binding HasNoProjects}"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Foreground="#999999"
+                                       FontStyle="Italic" />
+
+                            <!-- Projects List -->
+                            <ItemsControl ItemsSource="{Binding OngoingProjects}"
+                                          IsVisible="{Binding !HasNoProjects}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button
+                                            Command="{Binding $parent[UserControl].((vm:EmployeeSideBarViewModel)DataContext).SelectProjectCommand}"
+                                            CommandParameter="{Binding}"
+                                            Background="Transparent"
+                                            Padding="0"
+                                            Margin="0,8,0,8"
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Left">
+                                            <StackPanel Orientation="Horizontal">
+                                                <Svg Path="avares://Copter/Assets/Images/files.svg"
+                                                     Width="18"
+                                                     Height="18"
+                                                     Margin="0,0,10,0" />
+                                                <TextBlock Text="{Binding Title}"
+                                                           Foreground="White"
+                                                           ToolTip.Tip="{Binding Description}" />
+                                            </StackPanel>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Grid>
+                    </ScrollViewer>
+                </Border>
+            </StackPanel>
+
+            <!-- User Profile Section -->
+            <Grid Grid.Row="1" Margin="20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <!-- User Avatar -->
+                <Border Grid.Column="0"
+                        Width="40"
+                        Height="40"
+                        CornerRadius="20"
+                        ClipToBounds="True"
+                        Background="{DynamicResource SecondaryColor}"
+                        Margin="0,0,10,0">
+                    <Grid>
+                        <!-- Default Avatar with Initials -->
+                        <TextBlock Text="{Binding UserInitials}"
+                                   FontWeight="Bold"
+                                   FontSize="16"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   Foreground="White"
+                                   IsVisible="{Binding UserImageUrl, Converter={x:Static StringConverters.IsNullOrEmpty}}" />
+
+                        <!-- User Image if available -->
+                        <Svg Path="{Binding UserImageUrl}"
+                             IsVisible="{Binding UserImageUrl, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    </Grid>
+                </Border>
+
+                <!-- User Name and Role -->
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding UserFullName}"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource SecondaryColor}"
+                               TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{Binding UserRole}"
+                               FontSize="12"
+                               Foreground="#888888" />
+                </StackPanel>
+
+                <!-- Logout Button -->
+                <Button Grid.Column="2"
+                        Command="{Binding LogoutCommand}"
+                        Background="{StaticResource TransparentBrush}"
+                        Padding="5"
+                        ToolTip.Tip="Logout">
+                    <Svg Path="avares://Copter/Assets/Images/sign_out_bold.svg"
+                         Width="18"
+                         Height="18" />
+                </Button>
+            </Grid>
+        </Grid>
+    </Border>
 </UserControl>
