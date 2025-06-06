@@ -16,6 +16,8 @@ namespace Copter.Views
         private readonly ITaskService? _taskService;
         private readonly IProjectService? _projectService;
         private readonly IProjectEmployeeService? _projectEmployeeService;
+        private readonly ISendGridService _sendGridService;
+        private readonly IEmployeeService _employeeService;
 
         public ProjectInfoView()
         {
@@ -26,6 +28,8 @@ namespace Copter.Views
                 _taskService = App.Services.GetRequiredService<ITaskService>();
                 _projectService = App.Services.GetRequiredService<IProjectService>();
                 _projectEmployeeService = App.Services.GetRequiredService<IProjectEmployeeService>();
+                _sendGridService = App.Services.GetRequiredService<ISendGridService>();
+                _employeeService = App.Services.GetRequiredService<IEmployeeService>();
 
                 var addTaskButton = this.FindControl<Button>("AddTaskButton");
                 if (addTaskButton != null)
@@ -86,6 +90,8 @@ namespace Copter.Views
             var addEmployeeView = new AddEmployeeToProjectView(
                 _projectService,
                 _projectEmployeeService,
+                _sendGridService,
+                _employeeService,
                 projectId,
                 projectTitle
             );

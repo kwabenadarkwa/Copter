@@ -173,6 +173,54 @@ public class SendGridService : ISendGridService
         }
     }
 
+    public async Task SendProjectAssignmentEmailAsync(string toEmail, string recipientName, string projectName)
+    {
+        try
+        {
+            var subject = $"Project Assignment: {projectName}";
+            var plainTextContent =
+                $"Hello {recipientName},\n\nYou have been assigned to project '{projectName}'. Please log in to your Copter dashboard to view details and begin working on tasks within this project.\n\nRegards,\nCopter Team";
+
+            var htmlContent = $@"
+            <html>
+            <head>
+                <style>
+                    body {{ font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px; }}
+                    .header {{ background-color: #3498db; padding: 20px; border-radius: 5px 5px 0 0; text-align: center; color: white; }}
+                    .content {{ background-color: #f9f9f9; padding: 20px; border-radius: 0 0 5px 5px; border: 1px solid #ddd; }}
+                    .footer {{ margin-top: 20px; font-size: 12px; color: #777; text-align: center; }}
+                    .project-info {{ background-color: #fff; padding: 15px; border-left: 4px solid #3498db; margin: 15px 0; }}
+                    .emoji-large {{ font-size: 24px; margin-right: 10px; }}
+                </style>
+            </head>
+            <body>
+                <div class='header'>
+                    <h2>🚁 New Project Assignment 🚁</h2>
+                </div>
+                <div class='content'>
+                    <p>Hello {recipientName},</p>
+                    <p>We're excited to inform you that you have been assigned to a new project in Copter:</p>
+                    <div class='project-info'>
+                        <p><strong>Project:</strong> {projectName}</p>
+                    </div>
+                    <p>Please log in to your Copter dashboard to view project details and begin working on assigned tasks.</p>
+                    <p>Thank you for your commitment and contribution to the team!</p>
+                </div>
+                <div class='footer'>
+                    <p>This is an automated message from the Copter Project Management System. Please do not reply to this email.</p>
+                    <p>© {DateTime.Now.Year} Copter Team</p>
+                </div>
+            </body>
+            </html>";
+
+            await SendEmailAsync(toEmail, recipientName, subject, plainTextContent, htmlContent);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error sending project assignment email: {ex.Message}");
+        }
+    }
+
     private async Task SendEmailAsync(string toEmail, string toName, string subject, string plainTextContent,
         string htmlContent)
     {

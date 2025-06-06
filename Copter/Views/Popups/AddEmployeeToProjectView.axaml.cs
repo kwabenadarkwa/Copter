@@ -15,20 +15,32 @@ namespace Copter.Views.Popups
     {
         private readonly IProjectService _projectService;
         private readonly IProjectEmployeeService _projectEmployeeService;
+        private readonly ISendGridService _sendGridService;
+        private readonly IEmployeeService _employeeService;
         private readonly ComboBox _employeeComboBox;
         private readonly Button _addButton;
         private readonly TextBlock _errorMessageText;
         private readonly int _projectId;
+        private readonly string _projectTitle;
         private List<Employee> _availableEmployees = new List<Employee>();
 
         public event EventHandler<ProjectEmployee>? EmployeeAdded;
 
-        public AddEmployeeToProjectView(IProjectService projectService, IProjectEmployeeService projectEmployeeService, int projectId, string projectTitle)
+        public AddEmployeeToProjectView(
+            IProjectService projectService,
+            IProjectEmployeeService projectEmployeeService,
+            ISendGridService sendGridService,
+            IEmployeeService employeeService,
+            int projectId,
+            string projectTitle)
         {
             InitializeComponent();
             _projectService = projectService;
             _projectEmployeeService = projectEmployeeService;
+            _sendGridService = sendGridService;
+            _employeeService = employeeService;
             _projectId = projectId;
+            _projectTitle = projectTitle;
 
             this.Title = $"Add Employee to {projectTitle}";
 
@@ -130,7 +142,8 @@ namespace Copter.Views.Popups
                     return;
                 }
 
-                int employeeId = _availableEmployees[_employeeComboBox.SelectedIndex].EmployeeId;
+                Employee selectedEmployee = _availableEmployees[_employeeComboBox.SelectedIndex];
+                int employeeId = selectedEmployee.EmployeeId;
 
                 var projectEmployee = new ProjectEmployee
                 {
@@ -141,6 +154,27 @@ namespace Copter.Views.Popups
                 var addedEmployee = await _projectEmployeeService.AddEmployeeToProjectAsync(projectEmployee);
                 if (addedEmployee != null)
                 {
+                    // Send email notification to the employee
+                    try
+                    {
+                        // Get employee details to get email
+                        var employee = await _employeeService.GetEmployeeByIdAsync(employeeId);
+                        if (employee != null && !string.IsNullOrEmpty(employee.Email))
+                        {
+                            await _sendGridService.SendProjectAssignmentEmailAsync(
+                                employee.Email,
+                                $"{employee.FirstName} {employee.LastName}",
+                                _projectTitle);
+
+                            Console.WriteLine($"Project assignment email sent to {employee.Email}");
+                        }
+                    }
+                    catch (Exception emailEx)
+                    {
+                        // Log the error but don't stop the flow if email fails
+                        Console.WriteLine($"Error sending project assignment email: {emailEx.Message}");
+                    }
+
                     EmployeeAdded?.Invoke(this, addedEmployee);
                     Close();
                 }
