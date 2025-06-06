@@ -11,6 +11,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" /> <!-- New row for project employees -->
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
@@ -71,8 +72,99 @@
             </Border>
         </Grid>
 
+        <!-- Project Employees Section -->
+        <Grid Grid.Row="2" Margin="0,0,0,20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Team Header -->
+            <TextBlock Grid.Row="0"
+                       Text="Project Team"
+                       FontSize="18"
+                       FontFamily="{DynamicResource JetBrainsMonoBold}"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource SecondaryColor}"
+                       Margin="0,0,0,10" />
+
+            <!-- Team Members -->
+
+            <!-- Team Members -->
+            <ItemsControl Grid.Row="1"
+                          ItemsSource="{Binding ProjectEmployees}"
+                          IsVisible="{Binding HasProjectEmployees}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="#f8f9fa"
+                                BorderBrush="#e9ecef"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Padding="12"
+                                Margin="0,0,10,10"
+                                Width="200">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Employee Avatar -->
+                                <Border Grid.Column="0"
+                                        Width="40"
+                                        Height="40"
+                                        CornerRadius="20"
+                                        Background="{DynamicResource SecondaryColor}"
+                                        Margin="0,0,10,0"
+                                        IsVisible="{Binding ImageUrl, Converter={x:Static StringConverters.IsNullOrEmpty}}">
+                                    <TextBlock Text="{Binding Initials}"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               FontWeight="Bold"
+                                               FontSize="16"
+                                               Foreground="White" />
+                                </Border>
+                                <Border Grid.Column="0"
+                                        Width="40"
+                                        Height="40"
+                                        CornerRadius="20"
+                                        ClipToBounds="True"
+                                        Margin="0,0,10,0"
+                                        IsVisible="{Binding ImageUrl, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                                    <Svg Path="{Binding ImageUrl}"
+                                         Stretch="Uniform" />
+                                </Border>
+
+                                <!-- Employee Info -->
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="{Binding FullName}"
+                                               FontWeight="SemiBold"
+                                               TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{Binding Role}"
+                                               FontSize="12"
+                                               Opacity="0.7"
+                                               TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <!-- No team members message -->
+            <TextBlock Grid.Row="1"
+                       Text="No team members assigned to this project"
+                       Foreground="#666666"
+                       HorizontalAlignment="Center"
+                       IsVisible="{Binding !HasProjectEmployees}" />
+        </Grid>
+
         <!-- Task Columns Section -->
-        <Grid Grid.Row="2">
+        <Grid Grid.Row="3">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />

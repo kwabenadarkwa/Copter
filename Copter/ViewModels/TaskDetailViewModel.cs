@@ -29,6 +29,8 @@ public class TaskDetailViewModel : ViewModelBase, IRoutableViewModel
     [Reactive] public int StatusId { get; set; }
     [Reactive] public string NewMessage { get; set; } = string.Empty;
     [Reactive] public bool IsLoading { get; set; } = false;
+
+    [Reactive] public bool CanDeleteTask { get; private set; }
     [Reactive] public ObservableCollection<MessageViewModel> Messages { get; private set; } = new();
     [Reactive] public string AssigneeName { get; set; } = "Unassigned";
     [Reactive] public string AssigneeImageUrl { get; set; } = string.Empty;
@@ -125,6 +127,7 @@ public class TaskDetailViewModel : ViewModelBase, IRoutableViewModel
                 bool isAssignedToTask = task.EmployeeId == _authService.CurrentEmployee.EmployeeId;
 
                 CanChangeTaskStatus = isAdmin || isProjectManager || isAssignedToTask;
+                CanDeleteTask = isAdmin || isProjectManager || isAssignedToTask;
             }
 
             await LoadMessagesAsync();

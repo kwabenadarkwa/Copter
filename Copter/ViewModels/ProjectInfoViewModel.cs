@@ -40,6 +40,10 @@ public class ProjectInfoViewModel : ViewModelBase, IRoutableViewModel
     [Reactive] public bool CanCreateTasks { get; private set; }
     [Reactive] public bool CanAddEmployees { get; private set; }
 
+    // New properties for project employees
+    [Reactive] public ObservableCollection<EmployeeViewModel> ProjectEmployees { get; private set; } = new();
+    [Reactive] public bool HasProjectEmployees { get; private set; }
+
     public ICommand NavigateToTaskCommand { get; }
     public ICommand DeleteProjectCommand { get; }
 
@@ -82,9 +86,12 @@ public class ProjectInfoViewModel : ViewModelBase, IRoutableViewModel
         NotStartedTasks.Clear();
         InProgressTasks.Clear();
         CompletedTasks.Clear();
+        ProjectEmployees.Clear();
 
         var tasksResponse = await _taskService.GetTasksByProjectIdAsync(project.ProjectId);
 
+        // Load project employees
+        await LoadProjectEmployeesAsync(project.ProjectId);
 
         if (_authService.CurrentEmployee != null)
         {
@@ -140,6 +147,52 @@ public class ProjectInfoViewModel : ViewModelBase, IRoutableViewModel
         HasNotStartedTasks = NotStartedTasks.Count > 0;
         HasInProgressTasks = InProgressTasks.Count > 0;
         HasCompletedTasks = CompletedTasks.Count > 0;
+    }
+
+    private async Task LoadProjectEmployeesAsync(int projectId)
+    {
+        try
+        {
+            var employeesResponse = await _projectService.GetProjectEmployeesAsync(projectId);
+
+            if (employeesResponse?.Models == null || !employeesResponse.Models.Any())
+            {
+                HasProjectEmployees = false;
+                return;
+            }
+
+            foreach (var employee in employeesResponse.Models)
+            {
+                // Convert roleId to a readable string based on the actual enum values
+                string roleText = employee.RoleId switch
+                {
+                    (int)EmployeeRoleEnum.EmployeeRole.Admin => "Administrator",
+                    (int)EmployeeRoleEnum.EmployeeRole.ProjectManager => "Project Manager",
+                    (int)EmployeeRoleEnum.EmployeeRole.Employee => "Employee",
+                    _ => "Unknown Role"
+                };
+
+                var employeeVm = new EmployeeViewModel
+                {
+                    EmployeeId = employee.EmployeeId,
+                    FullName = $"{employee.FirstName} {employee.LastName}",
+                    Role = roleText,
+                    ImageUrl = employee.ImageUrl ?? string.Empty,
+                    Initials = string.IsNullOrEmpty(employee.FirstName) || string.IsNullOrEmpty(employee.LastName)
+                        ? "??"
+                        : $"{employee.FirstName[0]}{employee.LastName[0]}"
+                };
+
+                ProjectEmployees.Add(employeeVm);
+            }
+
+            HasProjectEmployees = ProjectEmployees.Count > 0;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error loading project employees: {ex.Message}");
+            HasProjectEmployees = false;
+        }
     }
 
     private async Task DeleteProjectAsync()
@@ -330,4 +383,13 @@ public class TaskViewModel : ViewModelBase
     public string EmployeeName { get; set; } = string.Empty;
     public string EmployeeImageUrl { get; set; } = string.Empty;
     public string EmployeeInitials { get; set; } = string.Empty;
+}
+
+public class EmployeeViewModel : ViewModelBase
+{
+    public int EmployeeId { get; set; }
+    public string FullName { get; set; } = string.Empty;
+    public string Role { get; set; } = string.Empty;
+    public string ImageUrl { get; set; } = string.Empty;
+    public string Initials { get; set; } = string.Empty;
 }

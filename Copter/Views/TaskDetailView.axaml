@@ -42,6 +42,7 @@
             </StackPanel>
 
             <!-- Delete Button -->
+
             <Button Grid.Column="1"
                     Content="Delete Task"
                     Foreground="White"
@@ -50,7 +51,9 @@
                     Command="{Binding DeleteTaskCommand}"
                     Padding="10,5"
                     CornerRadius="4"
-                    Cursor="Hand" />
+                    Cursor="Hand"
+                    IsVisible="{Binding CanDeleteTask}" />
+
         </Grid>
 
         <!-- Task Card Component -->
