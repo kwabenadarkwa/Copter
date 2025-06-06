@@ -14,6 +14,7 @@ using Copter.Views;
 using Copter.Views.Dashboards;
 using Copter.Views.SideBars;
 using ReactiveUI;
+using SkiaSharp;
 
 namespace Copter;
 
@@ -23,6 +24,7 @@ public static class Program
 
     public static void Main(string[] args)
     {
+        Console.WriteLine($"SkiaSharp Version: {typeof(SKObject).Assembly.GetName().Version.ToString()}");
         InitializeConfiguration();
 
         BuildAvaloniaApp()

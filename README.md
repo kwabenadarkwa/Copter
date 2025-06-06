@@ -77,14 +77,14 @@ project progress.
       - [x] Create the addition of employees page
       - [x] Create the page for viewing Tasks
 - [x] Send email on task creation and assignment, completion and updating and deletion
-- [ ] Create ProjectManager Section
+- [x] Create ProjectManager Section
   - [x] Route from login flow to ProjectManager section based on user role
-  - [ ] Create left side pane Control
-  - [ ] Create main pages for the projectmanager page
-- [ ] Create Employee Section
+  - [x] Create left side pane Control
+  - [x] Create main pages for the projectmanager page
+- [x] Create Employee Section
   - [x] Route from login flow to Employee section based on user role
-  - [ ] Create left side pane Control
-  - [ ] Create main pages for the projectmanager page
+  - [x] Create left side pane Control
+  - [x] Create main pages for the projectmanager page
 - [ ] Create a delete button for projects
 
 ## Questions
