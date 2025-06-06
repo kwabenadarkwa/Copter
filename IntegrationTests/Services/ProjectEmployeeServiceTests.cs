@@ -37,7 +37,7 @@ public class ProjectEmployeeServiceIntegrationTests
         var projectEmployee = new ProjectEmployee
         {
             ProjectId = 1,
-            EmployeeId = 1,
+            EmployeeId = 104,
         };
 
         var addedEmployee = await _projectEmployeeService.AddEmployeeToProjectAsync(projectEmployee);
@@ -63,7 +63,7 @@ public class ProjectEmployeeServiceIntegrationTests
         var projectEmployee = new ProjectEmployee
         {
             ProjectId = 1,
-            EmployeeId = 1,
+            EmployeeId = 104,
         };
 
         var addedEmployee = await _projectEmployeeService.AddEmployeeToProjectAsync(projectEmployee);
@@ -89,7 +89,7 @@ public class ProjectEmployeeServiceIntegrationTests
         var projectEmployee = new ProjectEmployee
         {
             ProjectId = 1,
-            EmployeeId = 1,
+            EmployeeId = 104,
         };
 
         // Act
@@ -112,7 +112,7 @@ public class ProjectEmployeeServiceIntegrationTests
         var projectEmployee = new ProjectEmployee
         {
             ProjectId = 1,
-            EmployeeId = 1,
+            EmployeeId = 104,
         };
 
         var addedEmployee = await _projectEmployeeService.AddEmployeeToProjectAsync(projectEmployee);
@@ -139,7 +139,7 @@ public class ProjectEmployeeServiceIntegrationTests
         var projectEmployee = new ProjectEmployee
         {
             ProjectId = 1,
-            EmployeeId = 1,
+            EmployeeId = 104,
         };
 
         var addedEmployee = await _projectEmployeeService.AddEmployeeToProjectAsync(projectEmployee);

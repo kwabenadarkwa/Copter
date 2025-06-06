@@ -38,6 +38,7 @@ public class TaskServiceIntegrationTests
             Title = "Test Task",
             Description = "Test Description",
             StatusId = 1,
+            EmployeeId = 104,
             ProjectId = 1,
             AssignmentDate = DateTime.UtcNow
         };
@@ -66,6 +67,7 @@ public class TaskServiceIntegrationTests
             Description = "Original Description",
             StatusId = 1,
             ProjectId = 1,
+            EmployeeId = 104,
             AssignmentDate = DateTime.UtcNow
         };
 
@@ -96,13 +98,15 @@ public class TaskServiceIntegrationTests
         {
             Title = "Project Task 1",
             ProjectId = projectId,
-            StatusId = 1
+            StatusId = 1,
+            EmployeeId = 104,
         };
         var task2 = new Copter.Models.Task
         {
             Title = "Project Task 2",
             ProjectId = projectId,
-            StatusId = 1
+            StatusId = 1,
+            EmployeeId = 104,
         };
 
         // Act
@@ -130,6 +134,7 @@ public class TaskServiceIntegrationTests
             Title = "Task to Complete",
             StatusId = 1,
             ProjectId = 1,
+            EmployeeId = 104,
             AssignmentDate = DateTime.UtcNow
         };
 
@@ -156,7 +161,8 @@ public class TaskServiceIntegrationTests
         {
             Title = "Status Update Task",
             StatusId = 1,
-            ProjectId = 1
+            ProjectId = 1,
+            EmployeeId = 104,
         };
 
         // Act
