@@ -6,6 +6,8 @@ using System.Windows.Input;
 using Copter.Models;
 using Copter.Services.Enums;
 using Copter.Services.Interfaces;
+using Copter.ViewModels.Dashboards;
+using Copter.ViewModels.SideBars;
 using ReactiveUI;
 using ReactiveUI.Fody.Helpers;
 using Task = System.Threading.Tasks.Task;
@@ -39,6 +41,7 @@ public class ProjectInfoViewModel : ViewModelBase, IRoutableViewModel
     [Reactive] public bool CanAddEmployees { get; private set; }
 
     public ICommand NavigateToTaskCommand { get; }
+    public ICommand DeleteProjectCommand { get; }
 
     private const int NotStartedStatusId = 1;
     private const int InProgressStatusId = 2;
@@ -55,6 +58,7 @@ public class ProjectInfoViewModel : ViewModelBase, IRoutableViewModel
         _authService = authService;
 
         NavigateToTaskCommand = ReactiveCommand.Create<int>(NavigateToTask);
+        DeleteProjectCommand = ReactiveCommand.CreateFromTask(DeleteProjectAsync);
     }
 
     private void NavigateToTask(int taskId)
@@ -136,6 +140,45 @@ public class ProjectInfoViewModel : ViewModelBase, IRoutableViewModel
         HasNotStartedTasks = NotStartedTasks.Count > 0;
         HasInProgressTasks = InProgressTasks.Count > 0;
         HasCompletedTasks = CompletedTasks.Count > 0;
+    }
+
+    private async Task DeleteProjectAsync()
+    {
+        if (CurrentProject == null) return;
+
+        try
+        {
+            await _projectService.DeleteProjectAsync(CurrentProject.ProjectId);
+
+            if (HostScreen is AppContainerViewModel appContainer)
+            {
+                if (appContainer.SideBarViewModel is AdminSideBarViewModel adminSidebar)
+                {
+                    adminSidebar.RefreshProjectsCommand.Execute().Subscribe();
+                }
+                else if (appContainer.SideBarViewModel is ProjectManagerSideBarViewModel pmSidebar)
+                {
+                    await pmSidebar.LoadProjectsAsync();
+                }
+
+                if (_authService.CurrentEmployee?.RoleId == (int)EmployeeRoleEnum.EmployeeRole.Admin)
+                {
+                    appContainer.Router.Navigate.Execute(new AdminDashboardViewModel(appContainer));
+                }
+                else if (_authService.CurrentEmployee?.RoleId == (int)EmployeeRoleEnum.EmployeeRole.ProjectManager)
+                {
+                    appContainer.Router.Navigate.Execute(new ProjectManagerDashboardViewModel(appContainer));
+                }
+            }
+            else
+            {
+                HostScreen.Router.NavigateBack.Execute();
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error deleting project: {ex.Message}");
+        }
     }
 
     private async Task UpdateProjectStatusAndCompletionRate(Project project, int totalTasks, int completedTasksCount,

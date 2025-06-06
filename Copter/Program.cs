@@ -93,6 +93,8 @@ public static class Program
             Splat.Locator.CurrentMutable.Register(() => new TaskDetailView(),
                 typeof(IViewFor<TaskDetailViewModel>));
 
+            Splat.Locator.CurrentMutable.Register(() => new EmployeesView(),
+                typeof(IViewFor<EmployeesViewModel>));
 
             var serviceProvider = services.BuildServiceProvider();
             App.Services = serviceProvider;

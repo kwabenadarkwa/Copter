@@ -19,6 +19,7 @@ public class AdminSideBarViewModel : ViewModelBase
     private readonly IAuthService? _authService;
     private readonly IProjectService? _projectService;
     private readonly IProjectEmployeeService? _projectEmployeeService;
+    private readonly IEmployeeService? _employeeService;
     private Window? _parentWindow;
 
     [Reactive] public string SelectedSection { get; set; } = "Dashboard";
@@ -31,6 +32,7 @@ public class AdminSideBarViewModel : ViewModelBase
 
     public ReactiveCommand<Unit, IObservable<IRoutableViewModel>> NavigateToDashboardCommand { get; }
     public ReactiveCommand<Unit, IObservable<IRoutableViewModel>> NavigateToSettingsCommand { get; }
+    public ReactiveCommand<Unit, IObservable<IRoutableViewModel>> NavigateToEmployeesCommand { get; }
     public ReactiveCommand<Unit, Unit> LogoutCommand { get; }
     public ReactiveCommand<Unit, Unit> RefreshProjectsCommand { get; }
     public ReactiveCommand<Unit, Unit> AddProjectCommand { get; }
@@ -42,6 +44,7 @@ public class AdminSideBarViewModel : ViewModelBase
     public bool IsDashboardSelected => SelectedSection == "Dashboard";
     public bool IsSettingsSelected => SelectedSection == "Settings";
     public bool IsProjectSelected => SelectedSection == "Project";
+    public bool IsEmployeesSelected => SelectedSection == "Employees";
 
     public AdminSideBarViewModel(IScreen screen)
     {
@@ -49,8 +52,8 @@ public class AdminSideBarViewModel : ViewModelBase
         _authService = App.Services.GetService<IAuthService>();
         _projectService = App.Services.GetService<IProjectService>();
         _projectEmployeeService = App.Services.GetService<IProjectEmployeeService>();
+        _employeeService = App.Services.GetService<IEmployeeService>();
         var taskService = App.Services.GetService<ITaskService>();
-        var employeeService = App.Services.GetService<IEmployeeService>();
         var messageService = App.Services.GetService<IMessageService>();
 
         LoadUserData();
@@ -66,7 +69,7 @@ public class AdminSideBarViewModel : ViewModelBase
             var projectInfoViewModel = new ProjectInfoViewModel(
                 screen1,
                 taskService!,
-                employeeService!, messageService!, _projectService!, _authService!);
+                _employeeService!, messageService!, _projectService!, _authService!);
 
             _ = projectInfoViewModel.LoadProjectAsync(project);
 
@@ -79,6 +82,7 @@ public class AdminSideBarViewModel : ViewModelBase
                 this.RaisePropertyChanged(nameof(IsDashboardSelected));
                 this.RaisePropertyChanged(nameof(IsSettingsSelected));
                 this.RaisePropertyChanged(nameof(IsProjectSelected));
+                this.RaisePropertyChanged(nameof(IsEmployeesSelected));
             });
 
         NavigateToDashboardCommand = ReactiveCommand.Create(() =>
@@ -91,6 +95,12 @@ public class AdminSideBarViewModel : ViewModelBase
         {
             SelectedSection = "Settings";
             return screen1.Router.Navigate.Execute(new SettingsViewModel(screen1));
+        });
+
+        NavigateToEmployeesCommand = ReactiveCommand.Create(() =>
+        {
+            SelectedSection = "Employees";
+            return screen1.Router.Navigate.Execute(new EmployeesViewModel(screen1, _employeeService!));
         });
 
         LogoutCommand = ReactiveCommand.CreateFromTask(async () =>

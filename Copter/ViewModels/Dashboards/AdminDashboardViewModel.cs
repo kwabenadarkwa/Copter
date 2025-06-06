@@ -23,6 +23,7 @@ public class AdminDashboardViewModel : ViewModelBase, IRoutableViewModel
     [Reactive] public int TotalEmployeesCount { get; private set; }
 
     [Reactive] public ObservableCollection<Project> OngoingProjects { get; private set; } = [];
+    [Reactive] public bool HasNoOngoingProjects { get; private set; } = false;
 
     public AdminDashboardViewModel(IScreen screen)
     {
@@ -52,5 +53,6 @@ public class AdminDashboardViewModel : ViewModelBase, IRoutableViewModel
         TotalEmployeesCount = await employeesTask;
         var projects = ongoingResponse.Result.Models.Take(6).ToList();
         OngoingProjects = new ObservableCollection<Project>(projects);
+        HasNoOngoingProjects = OngoingProjects.Count == 0;
     }
 }

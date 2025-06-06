@@ -68,6 +68,24 @@
                     </Button>
                 </Border>
 
+                <!-- Employees Button -->
+                <Border Classes="menuItem" Tag="{Binding IsEmployeesSelected}">
+                    <Button Command="{Binding NavigateToEmployeesCommand}"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Left"
+                            Padding="20,10"
+                            Background="{StaticResource TransparentBrush}">
+                        <StackPanel Orientation="Horizontal">
+                            <Svg Path="avares://Copter/Assets/Images/employees.svg" />
+                            <TextBlock Text="Employees"
+                                       Classes="menuText"
+                                       Tag="{Binding IsEmployeesSelected}"
+                                       Foreground="{DynamicResource PrimaryColor}"
+                                       Margin="10" />
+                        </StackPanel>
+                    </Button>
+                </Border>
+
                 <!-- Settings Button -->
                 <Border Classes="menuItem" Tag="{Binding IsSettingsSelected}">
                     <Button Command="{Binding NavigateToSettingsCommand}"

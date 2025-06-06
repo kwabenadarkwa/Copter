@@ -86,44 +86,99 @@
         </Border>
 
         <!-- Ongoing Projects Section -->
-        <StackPanel Grid.Row="3" Spacing="15">
-            <TextBlock Text="Ongoing Projects"
+        <Grid Grid.Row="3">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Section Header -->
+            <TextBlock Grid.Row="0"
+                       Text="Ongoing Projects"
                        FontSize="18"
                        FontWeight="SemiBold"
                        FontFamily="{DynamicResource JetBrainsMonoBold}"
                        Foreground="{DynamicResource SecondaryColor}"
-                       Margin="0,0,0,10" />
+                       Margin="0,0,0,20" />
 
-            <ItemsControl ItemsSource="{Binding OngoingProjects}">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <UniformGrid Columns="3" Rows="2" VerticalAlignment="Top" />
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
+            <!-- Projects Cards -->
+            <Border Grid.Row="1"
+                    BorderBrush="#e0e0e0"
+                    BorderThickness="2"
+                    CornerRadius="8"
+                    MinHeight="200"
+                    Padding="20">
+                <Grid>
+                    <!-- No Projects Message -->
+                    <TextBlock Text="No ongoing projects at the moment"
+                               IsVisible="{Binding HasNoOngoingProjects}"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Foreground="#999999"
+                               FontStyle="Italic" />
 
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate x:DataType="models:Project">
-                        <Border BorderBrush="#e0e0e0"
-                                BorderThickness="1"
-                                CornerRadius="8"
-                                Height="160"
-                                Margin="5"
-                                Padding="15">
-                            <StackPanel Spacing="8">
-                                <TextBlock Text="{Binding Title}"
-                                           FontSize="16"
-                                           FontWeight="SemiBold"
-                                           Foreground="#1f2124" />
-                                <TextBlock Text="{Binding Description}"
-                                           TextWrapping="Wrap"
-                                           Foreground="#1f2124"
-                                           MaxLines="4"
-                                           TextTrimming="WordEllipsis" />
-                            </StackPanel>
-                        </Border>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-        </StackPanel>
+                    <!-- Projects List -->
+                    <ItemsControl
+                        ItemsSource="{Binding OngoingProjects}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="3" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="models:Project">
+                                <Border Margin="10"
+                                        Background="White"
+                                        BorderBrush="#DDDDDD"
+                                        BorderThickness="1"
+                                        CornerRadius="8"
+                                        BoxShadow="0 2 4 0 #20000000">
+                                    <Grid Margin="15" RowDefinitions="Auto,*,Auto">
+                                        <!-- Project Title -->
+                                        <TextBlock Grid.Row="0"
+                                                   Text="{Binding Title}"
+                                                   FontWeight="SemiBold"
+                                                   FontSize="16"
+                                                   Margin="0,0,0,10"
+                                                   TextTrimming="CharacterEllipsis" />
+
+                                        <!-- Project Description -->
+                                        <TextBlock Grid.Row="1"
+                                                   Text="{Binding Description}"
+                                                   TextWrapping="Wrap"
+                                                   Foreground="#555555"
+                                                   Margin="0,0,0,10"
+                                                   MaxLines="3"
+                                                   TextTrimming="CharacterEllipsis" />
+
+                                        <!-- Project Dates -->
+                                        <Grid Grid.Row="2" ColumnDefinitions="*,*">
+                                            <StackPanel Grid.Column="0">
+                                                <TextBlock Text="Start Date"
+                                                           FontSize="12"
+                                                           Foreground="#888888" />
+                                                <TextBlock
+                                                    Text="{Binding StartDate, StringFormat='{}{0:MMM dd, yyyy}'}"
+                                                    FontSize="12"
+                                                    Foreground="#444444" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1">
+                                                <TextBlock Text="Completion Date"
+                                                           FontSize="12"
+                                                           Foreground="#888888" />
+                                                <TextBlock
+                                                    Text="{Binding CompletionDate, StringFormat='{}{0:MMM dd, yyyy}'}"
+                                                    FontSize="12"
+                                                    Foreground="#444444" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Grid>
+            </Border>
+        </Grid>
     </Grid>
 </UserControl>
