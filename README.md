@@ -29,64 +29,16 @@ project progress.
 - Once a task is marked as completed, the team _could_ get an email notification of the project completion.
 <!-- - There _could_ be integration with a github repository that closes an issue once a task is marked as complete -->
 
-## Project Deliverables
 
-- [x] A single Use case diagram
-- [ ] The Class diagram. This must reflect your chosen design pattern.
-  - [ ] Include all attributes, operations and associations derived from the above design.
-- [ ] A Sequence diagram for ONE use case/scenario of interest, or a State diagram for ONE class.
-  - [ ] Transitions should be consistent with the related sequence diagram.
-- [ ] Component Diagram
-- [ ] Deployment Diagram
-- [ ] Description and justification of chosen Design pattern.
-- [ ] List of functional requirements implemented in the system.
+## Application Outlook
+- Login Page
+![login_page](./images/login.png)
 
-## TODO
+- Dashboard Page
+![dashboard_view](./images/dashboard.png)
 
-- [x] Create Use Case Diagram
-- [x] Create Class Diagram
-- [x] Create Database Diagram
-- [x] Set up database in supabase
-- [x] Create tables on Supabase
-- [x] Figure out how to connect project to supabase and add the keys
-- [x] Write queries that would be needed for supabase tables
-- [x] Write tests for the services that you've written so far
-- [x] Write the rest of the services and write tests for them
-- [x] Write unit tests and add data annotation for validation to models
-- [x] Start planning the UI of the application
-- [x] Add fontsFlow
-- [x] Create Login Screen
-- [ ] Create Admin Section
-  - [x] Route from login flow to admin page based on user role
-  - [x] Create left side pane Control
-    - [x] Create the control without the projects section
-    - [x] Add a Projets section on the left side pane control
-  - [ ] Create main pages for the admin page based on controls
-    - [x] Create the dashboard page
-      - [x] Create Ui for the page
-      - [x] Write services for all actions that will take place on the page
-      - [x] Tie services into viewmodel for the page the display actual stats
-      - [ ] Add a section for showing all employees in the company
-    - [x] Create the settings page
-      - [x] Add the random photo generator thing to everyones profile when creation is happening
-      - [x] Create the settings page with the editable things
-    - [x] Create the user profile
-    - [x] Create the projects page
-      - [x] Create the initial page
-      - [x] Create the addition of tasks page
-      - [x] Create the addition of employees page
-      - [x] Create the page for viewing Tasks
-- [x] Send email on task creation and assignment, completion and updating and deletion
-- [x] Create ProjectManager Section
-  - [x] Route from login flow to ProjectManager section based on user role
-  - [x] Create left side pane Control
-  - [x] Create main pages for the projectmanager page
-- [x] Create Employee Section
-  - [x] Route from login flow to Employee section based on user role
-  - [x] Create left side pane Control
-  - [x] Create main pages for the projectmanager page
-- [ ] Create a delete button for projects
+- Settings Page
+![settings_page](./images/settings.png)
 
-## Questions
-
-- Who signs the SuperAdmin in?: I am the super admin
+- Projects View
+![projects_view](./images/project_view.png)
